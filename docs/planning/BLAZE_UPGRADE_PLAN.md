@@ -47,7 +47,7 @@
 | Hosting URL | https://rakta-bandhan2026.web.app |
 | Firebase config | `firebase.json` (rules → `backend/firestore.rules`, indexes → `backend/firestore.indexes.json`, hosting → `admin/frontend/build`), `.firebaserc` (default = `rakta-bandhan2026`) |
 | Client Firebase config | `lib/firebase_options.dart`, `android/app/google-services.json`, `admin/frontend/src/lib/firebase.ts` |
-| Git remotes | `origin` = `ashigupta1103/rakta-bandhan` (main repo, branch `master`). `fork` = `Yash13606/rakta-bandhan-app` is **broken** ("Repository not found"). Do not use it. |
+| Git remotes | `origin` = `Yash13606/rakta-bandhan` (main repo, branch `master`). `upstream` = `ashigupta1103/rakta-bandhan`, the main repo until 23 December 2026. |
 | Admin auth | An admin is any Auth user with a doc at `admins/{uid}`. The first admin was created by hand in the console. Credentials are **not** in this file; ask the user if you need to sign in. |
 
 Commands:

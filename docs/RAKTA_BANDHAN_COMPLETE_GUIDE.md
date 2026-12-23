@@ -883,7 +883,7 @@ bash tool/e2e_screenshots.sh build/e2e_donor integration_test/app_flow_test.dart
 
 ### Working agreements
 
-The owner performs every Firebase deployment and all real-device and external-service testing. Pull requests go to `master` of `ashigupta1103/rakta-bandhan` from a branch on the developer's fork. Local analysis, compile checks and small regression tests are development checks. CI mirrors `tool/preflight.sh`.
+The owner performs every Firebase deployment and all real-device and external-service testing. The main repository is `Yash13606/rakta-bandhan` (since 23 December 2026; before that, `ashigupta1103/rakta-bandhan`). Pull requests go to its `master` branch. Local analysis, compile checks and small regression tests are development checks. CI mirrors `tool/preflight.sh`.
 
 ---
 
