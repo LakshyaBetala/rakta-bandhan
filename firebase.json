@@ -12,6 +12,24 @@
         "**/.*",
         "**/node_modules/**"
       ],
+      "headers": [
+        {
+          "source": "**",
+          "headers": [
+            {
+              "key": "X-Robots-Tag",
+              "value": "noindex"
+            }
+          ]
+        }
+      ],
+      "redirects": [
+        {
+          "regex": "/legal/(privacy|terms|community-guidelines|delete-account)(?:\\.html)?",
+          "destination": "https://raktabandhan.com/legal/:1",
+          "type": 301
+        }
+      ],
       "rewrites": [
         {
           "source": "**",

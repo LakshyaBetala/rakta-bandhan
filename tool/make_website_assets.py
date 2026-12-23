@@ -49,10 +49,26 @@ def hands():
 def previews():
     """1200 x 630 link previews: the title, the mark and the address."""
     os.makedirs(f'{PUBLIC}/og', exist_ok=True)
-    titles = {'home': 'Need blood? See who can give.', 'need-blood': 'Need blood now: what to do first'}
+    # The file name is the page's address with / turned into -.
+    titles = {
+        'home': 'Need blood? See who can give.',
+        'need-blood': 'Need blood now: what to do first',
+        'blood-banks-chennai': 'Blood banks in Chennai, with phone numbers',
+        'blog': 'Read this before you need it',
+        'about': 'Two strangers, one bond',
+        'partner': 'Help more people find a donor',
+        'support': 'Help and contact',
+        'legal-privacy': 'Privacy policy',
+        'legal-terms': 'Terms of use',
+        'legal-community-guidelines': 'Community guidelines',
+        'legal-delete-account': 'Delete your account and data',
+    }
     for path in glob.glob('website/src/content/blog/*.md'):
         with open(path, encoding='utf-8') as f:
-            title = re.search(r'^title: *"?(.+?)"?$', f.read(), re.M).group(1)
+            text = f.read()
+        if re.search(r'^draft: true', text, re.M):
+            continue  # not published, and our two fonts have no Tamil letters
+        title = re.search(r'^title: *"?(.+?)"?$', text, re.M).group(1)
         titles[f'blog-{os.path.splitext(os.path.basename(path))[0]}'] = title
     fonts = 'assets/google_fonts'
     small = ImageFont.truetype(f'{fonts}/Barlow-Medium.ttf', 32)

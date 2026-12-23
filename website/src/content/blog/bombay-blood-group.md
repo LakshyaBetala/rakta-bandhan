@@ -33,4 +33,4 @@ Full matching tests at the blood centre can catch this. It is one more reason ne
 
 ## What our app can do
 
-Rakta Bandhan matches the eight common groups. It cannot search for Bombay group donors, and you should not enter O for someone who has it. Call the blood bank and the rare donor registry instead.
+Rakta Bandhan matches the eight common groups. It cannot search for Bombay group donors, and you should not enter O for someone who has it. Call [the blood bank](/blood-banks-chennai) and the rare donor registry instead.

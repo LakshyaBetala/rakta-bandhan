@@ -4,49 +4,92 @@ import { Font } from 'astro:assets';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { EMAIL } from '../lib/site';
 
 interface Props {
   title: string;
   description: string;
-  /** Social preview in public/og/, made by tool/make_website_assets.py. Falls back to the home one. */
-  image?: string;
   article?: { published: Date; updated?: Date };
+  /** What kind of page this is, for search engines. */
+  type?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
+  /** The page's short name, after "Rakta Bandhan" and any parent, for search engines. */
+  crumbs?: [name: string, path: string][];
+  lang?: string;
   noindex?: boolean;
 }
 
-const { title, description, image = 'home', article, noindex = false } = Astro.props;
+const { title, description, article, type = 'WebPage', crumbs = [], lang = 'en-IN', noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1'), Astro.site).href;
+// The link preview for /blog/x is public/og/blog-x.png, made by tool/make_website_assets.py.
+const image = new URL(canonical).pathname.slice(1).replaceAll('/', '-') || 'home';
 const og = new URL(`/og/${existsSync(`public/og/${image}.png`) ? image : 'home'}.png`, Astro.site).href;
 
-const publisher = {
-  '@type': 'NGO',
-  '@id': `${Astro.site}#org`,
-  name: 'Rakta Bandhan',
-  url: Astro.site!.href,
-  logo: new URL('/icon-512.png', Astro.site).href,
-  description: 'A free app that connects people who need blood with willing, compatible donors nearby. Starting in Chennai, India.',
-  parentOrganization: { '@type': 'Organization', name: 'Madras Cosmos Charitable Trust' },
-  areaServed: 'India',
+const home = Astro.site!.href;
+const org = { '@id': `${home}#org` };
+const page = {
+  '@id': canonical,
+  url: canonical,
+  description,
+  isPartOf: { '@id': `${home}#website` },
+  inLanguage: lang,
+  ...(crumbs.length > 0 && { breadcrumb: { '@id': `${canonical}#breadcrumb` } }),
 };
-const jsonLd = article
-  ? {
-      '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
-      headline: title,
-      description,
-      image: og,
-      mainEntityOfPage: canonical,
-      datePublished: article.published.toISOString(),
-      dateModified: (article.updated ?? article.published).toISOString(),
-      author: publisher,
-      publisher,
-      inLanguage: 'en-IN',
-    }
-  : { '@context': 'https://schema.org', ...publisher };
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${home}#website`,
+      name: 'Rakta Bandhan',
+      alternateName: ['RaktaBandhan', 'raktabandhan.com'],
+      url: home,
+      publisher: org,
+    },
+    {
+      '@type': 'NGO',
+      '@id': `${home}#org`,
+      name: 'Rakta Bandhan',
+      url: home,
+      logo: new URL('/icon-512.png', home).href,
+      description: 'A free app that connects people who need blood with willing, compatible donors nearby. Starting in Chennai, India.',
+      email: EMAIL,
+      address: { '@type': 'PostalAddress', addressLocality: 'Chennai', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
+      areaServed: 'India',
+      parentOrganization: { '@type': 'NGO', name: 'Madras Cosmos Charitable Trust' },
+    },
+    article
+      ? {
+          '@type': 'BlogPosting',
+          ...page,
+          headline: title,
+          image: og,
+          mainEntityOfPage: canonical,
+          datePublished: article.published.toISOString(),
+          dateModified: (article.updated ?? article.published).toISOString(),
+          author: org,
+          publisher: org,
+        }
+      : { '@type': type, ...page, name: title, about: org },
+    ...(crumbs.length > 0
+      ? [
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${canonical}#breadcrumb`,
+            itemListElement: [['Rakta Bandhan', '/'], ...crumbs].map(([name, path], i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name,
+              item: new URL(path, home).href,
+            })),
+          },
+        ]
+      : []),
+  ],
+};
 ---
 
 <!doctype html>
-<html lang="en-IN">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -60,13 +103,14 @@ const jsonLd = article
     <link rel="alternate" type="application/rss+xml" title="Rakta Bandhan blog" href="/rss.xml" />
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:site_name" content="Rakta Bandhan" />
-    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale" content={lang.replace('-', '_')} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={og} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
     <meta name="twitter:card" content="summary_large_image" />
     <Font cssVariable="--font-newsreader" preload={[{ style: 'normal' }]} />
     <Font cssVariable="--font-barlow" preload={[{ weight: '400' }]} />

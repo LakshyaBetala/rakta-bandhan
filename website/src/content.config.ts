@@ -14,6 +14,7 @@ const blog = defineCollection({
     featured: z.boolean().default(false),
     // Health articles list where each fact comes from.
     sources: z.array(z.object({ name: z.string(), url: z.url() })).default([]),
+    lang: z.enum(['en-IN', 'ta-IN']).default('en-IN'),
     draft: z.boolean().default(false),
   }),
 });

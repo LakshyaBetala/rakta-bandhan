@@ -30,7 +30,7 @@ The Indian rule does not give its reason. The UK’s blood service also asks wom
 
 ## Platelets are different
 
-Platelets can be given through a machine that returns the rest of your blood. For a single platelet donation the gap is at least 48 hours, with no more than two a week, four a month and 24 a year. A double donation needs at least 7 days. After giving whole blood, wait 28 days before you give platelets. The blood centre will tell you which applies to you.
+Platelets can be given through a machine that returns the rest of your blood. For a single platelet donation the gap is at least 48 hours, with no more than two a week, four a month and 24 a year. A double donation needs at least 7 days. After giving whole blood, wait 28 days before you give platelets. The blood centre will tell you which applies to you. [How platelet donation works](/blog/platelet-donation-india).
 
 ## What our app does
 

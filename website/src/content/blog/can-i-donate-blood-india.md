@@ -18,7 +18,7 @@ Most healthy adults can give blood. The rules exist to protect two people: you, 
 - You are 18 to 65 years old. If it is your first time, you are not over 60.
 - You weigh at least 45 kg.
 - Your haemoglobin is at least 12.5 g/dl. The blood centre checks this with a quick test.
-- You feel well today and you have eaten. Do not donate while fasting.
+- You feel well today and you have eaten. Do not donate while fasting. [What to eat before and after](/blog/before-and-after-donating-blood).
 - You have not been drinking alcohol.
 
 ## How long to wait

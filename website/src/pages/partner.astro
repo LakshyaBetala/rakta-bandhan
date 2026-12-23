@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { mailto } from '../lib/site';
+import { APP_IS_LIVE, mailto } from '../lib/site';
 
 const ways = [
   ['Hospitals and blood banks', 'Tell families about the app at the moment they need it, and tell us what your team needs from a donor who walks in.', 'Hospital or blood bank'],
@@ -11,8 +11,9 @@ const ways = [
 ---
 
 <Base
-  title="Partner with Rakta Bandhan: hospitals, clubs, colleges, companies"
+  title="Partner with us: hospitals, clubs, colleges | Rakta Bandhan"
   description="Help bring a free blood donor app to your hospital, club, college or city. Write to the Rotary club team in Chennai that runs it."
+  crumbs={[['Partner with us', '/partner']]}
 >
   <div class="page wrap">
     <h1>Help more people find a donor</h1>
@@ -28,6 +29,22 @@ const ways = [
         ))
       }
     </ul>
+    <div class="start">
+      <h2>How it starts</h2>
+      <div>
+        <ol>
+          <li><strong>You write to us.</strong> Tell us your city, your organisation and what you have in mind. Two lines are enough.</li>
+          <li><strong>We talk.</strong> We agree what each side will do, who the contact person is and when to begin.</li>
+          <li><strong>We put it in writing.</strong> We use your name or logo only after that, and only the way you agreed.</li>
+        </ol>
+        <p>
+          We are starting in Chennai, and the Android app {APP_IS_LIVE ? 'is on Google Play' : 'is being prepared for Google Play'}. If you are in another city, write anyway, because a club or hospital that is ready to help is how we choose where to open next.
+        </p>
+        <p>
+          Planning a donation camp? <a href="/blog/organise-blood-donation-camp">This guide</a> explains who can hold one, what the blood centre brings and what you arrange. If you run a blood centre in Chennai, please check your entry in <a href="/blood-banks-chennai">our list of blood banks</a>.
+        </p>
+      </div>
+    </div>
     <div class="terms">
       <h2>What we will not do</h2>
       <p>We do not sell blood, donor details or places in the queue. Partners never see phone numbers or addresses. We only name a partner here once they have agreed in writing.</p>
@@ -40,7 +57,7 @@ const ways = [
     margin-top: clamp(40px, 6vw, 72px);
   }
 
-  li {
+  .ways li {
     display: grid;
     gap: 10px 72px;
     padding-block: 30px;
@@ -52,15 +69,34 @@ const ways = [
     line-height: 1.2;
   }
 
-  li p {
+  .ways li p {
     max-width: 52ch;
     color: var(--ink-2);
   }
 
-  li a {
+  .ways li a {
     width: fit-content;
     padding-block: 8px;
     font-weight: 600;
+  }
+
+  .start {
+    display: grid;
+    gap: 14px 72px;
+    padding-block: 30px clamp(32px, 5vw, 56px);
+    border-top: 1px solid var(--border);
+  }
+
+  .start div {
+    display: grid;
+    gap: 18px;
+    max-width: 58ch;
+  }
+
+  .start ol {
+    display: grid;
+    gap: 10px;
+    padding-left: 1.3em;
   }
 
   .terms {
@@ -76,11 +112,12 @@ const ways = [
   }
 
   @media (min-width: 900px) {
-    li {
+    .start,
+    .ways li {
       grid-template-columns: 5fr 6fr;
     }
 
-    li h2 {
+    .ways li h2 {
       grid-row: span 2;
     }
   }

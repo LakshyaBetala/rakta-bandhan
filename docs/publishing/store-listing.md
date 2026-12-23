@@ -9,7 +9,8 @@ If app behaviour changes, update all four together.
 
 ## Listing copy
 
-**App name:** Rakta Bandhan
+**App name (Play, 30 characters):** Rakta Bandhan: Blood Donors
+**App name (iOS):** Rakta Bandhan
 **Subtitle (iOS, 30 characters):** Find blood donors near you
 **Short description (Play, 80 characters):** Reach blood donors nearby in minutes. Chat and call without sharing numbers.
 
@@ -52,7 +53,7 @@ Deploy Hosting first; see the README. The pages come from the in-app text.
 
 | Field | URL |
 |---|---|
-| Privacy policy (both stores) | `https://raktabandhan.com/legal/privacy.html` (fallback `https://rakta-bandhan-india.web.app/legal/privacy.html`) |
+| Privacy policy (both stores) | `https://raktabandhan.com/legal/privacy.html` |
 | Terms (optional field / EULA link) | `https://raktabandhan.com/legal/terms.html` |
 | Community guidelines | `https://raktabandhan.com/legal/community-guidelines.html` |
 | Play "Delete account URL" | `https://raktabandhan.com/legal/delete-account.html` |

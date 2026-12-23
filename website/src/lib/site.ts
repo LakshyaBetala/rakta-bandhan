@@ -20,7 +20,7 @@ export const appLink = APP_IS_LIVE
 
 export const nav = [
   { label: 'How it works', href: '/#how' },
-  { label: 'Safety', href: '/#safety' },
+  { label: 'Blood banks', href: '/blood-banks-chennai' },
   { label: 'Blog', href: '/blog' },
   { label: 'About', href: '/about' },
 ];

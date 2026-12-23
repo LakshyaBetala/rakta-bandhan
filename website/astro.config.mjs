@@ -1,12 +1,30 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { readFileSync } from 'node:fs';
+
+/** The date a page last changed, for search engines. Only where we really know it. */
+const lastChanged = (path) => {
+  const [file, date] = path.startsWith('/blog/')
+    ? [`./src/content${path}.md`, /^(?:updated|published): (\S+)/gm]
+    : path === '/blood-banks-chennai'
+      ? ['./src/lib/blood-centres.ts', /CHECKED = new Date\('(.+?)'/g]
+      : [];
+  return file && [...readFileSync(file, 'utf8').matchAll(date)].map((m) => m[1]).sort().at(-1);
+};
 
 export default defineConfig({
   site: 'https://raktabandhan.com',
   // /about is about.html on disk, which Cloudflare serves without a slash.
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      serialize(item) {
+        const lastmod = lastChanged(new URL(item.url).pathname);
+        return lastmod ? { ...item, lastmod } : item;
+      },
+    }),
+  ],
   // Keep every script in a file, so the Content-Security-Policy in
   // public/_headers can refuse inline scripts.
   vite: { build: { assetsInlineLimit: 0 } },

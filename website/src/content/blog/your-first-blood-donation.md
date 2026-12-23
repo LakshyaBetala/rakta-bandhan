@@ -16,11 +16,11 @@ sources:
     url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10284355/
 ---
 
-Almost everyone is a little nervous the first time. It helps to know what is coming.
+Almost everyone is a little nervous the first time. It helps to know what is coming. If something in particular worries you, [these answers](/blog/is-it-safe-to-donate-blood) may help.
 
 ## Before you go
 
-- Eat a proper meal and drink water. Do not come fasting.
+- Eat a proper meal and drink water. Do not come fasting. [What to eat, before and after](/blog/before-and-after-donating-blood).
 - Do not drink alcohol.
 - Wear sleeves that roll up.
 - Check [the rules on who can donate](/blog/can-i-donate-blood-india), so you do not make the trip for nothing.
@@ -47,4 +47,4 @@ Most people feel normal. In a study of 3,514 donors at a Delhi hospital, about 5
 
 The centre tests every unit for HIV, hepatitis B, hepatitis C, syphilis and malaria before it can be used. Then it goes to someone you will probably never meet.
 
-You can [donate again](/blog/how-often-can-you-donate-blood) in 90 days if you are a man, or 120 if you are a woman.
+You can [donate again](/blog/how-often-can-you-donate-blood) in 90 days if you are a man, or 120 if you are a woman. In Chennai, [these are the places to go](/blood-banks-chennai#donate).

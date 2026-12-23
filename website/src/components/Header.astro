@@ -7,6 +7,7 @@ import { nav } from '../lib/site';
 const here = Astro.url.pathname.replace(/\.html$/, '');
 const isCurrent = (href: string) => here === href || here.startsWith(`${href}/`);
 const more = [
+  { label: 'Safety', href: '/#safety' },
   { label: 'Partner with us', href: '/partner' },
   { label: 'Help and contact', href: '/support' },
 ];

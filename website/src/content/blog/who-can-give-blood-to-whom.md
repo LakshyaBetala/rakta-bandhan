@@ -44,11 +44,11 @@ There is one rare exception. People with the [Bombay blood group](/blog/bombay-b
 
 ## Why O− is precious
 
-O− patients can only receive O−. In a study of about 9,700 donors at five blood banks across India, only about 5 in 100 had any negative blood group. If you are O−, or any negative group, please register somewhere and answer when you are asked.
+O− patients can only receive O−. In a study of about 9,700 donors at five blood banks across India, only about 5 in 100 had any negative blood group. If you are O−, or any negative group, please register somewhere and answer when you are asked. [More about negative blood groups](/blog/negative-blood-groups-india).
 
 ## Plasma works the other way round
 
-For A, B, AB and O, plasma works in reverse: plasma from an AB donor can go to patients of any of these groups. If the hospital asks for plasma or platelets, ask them which groups they accept.
+For A, B, AB and O, plasma works in reverse: plasma from an AB donor can go to patients of any of these groups. If the hospital asks for plasma or platelets, ask them which groups they accept. [How platelet donation works](/blog/platelet-donation-india).
 
 ## A1, A2 and other small print
 

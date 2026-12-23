@@ -32,7 +32,7 @@ const body = pick(/<main>([\s\S]*)<\/main>/)
   .replace(/href="\/legal\/([a-z-]+)\.html/g, 'href="/legal/$1');
 ---
 
-<Base title={`${title} | Rakta Bandhan`} description={Astro.props.description}>
+<Base title={`${title} | Rakta Bandhan blood donor app`} description={Astro.props.description} crumbs={[[title, `/legal/${Astro.params.doc}`]]}>
   <div class="page wrap legal prose" set:html={body} />
 </Base>
 

@@ -49,4 +49,4 @@ You do not have to type it. [Our request writer](/need-blood#write) fills in the
 
 Send one more message to the same groups: "We have a donor, thank you. Please stop sharing." It saves the next person a wasted trip.
 
-If anyone asks for money to donate, say no. Blood is not for sale in India. A blood centre may charge for processing it, and will give you a bill.
+If anyone asks for money to donate, say no. Blood is not for sale in India. A blood centre may charge for processing it, and will give you a bill. [What it should cost](/blog/blood-charges-india), and [what to do if they insist on a replacement donor](/blog/replacement-donor-blood).

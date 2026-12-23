@@ -1,0 +1,176 @@
+---
+import Base from '../layouts/Base.astro';
+import { CENTRES, CHECKED, type Kind } from '../lib/blood-centres';
+import { formatDate } from '../lib/site';
+
+const groups: [Kind, string, string][] = [
+  ['government', 'Government hospitals', 'Start here if the patient is in a government hospital. The state council says blood is free for them.'],
+  ['charitable', 'Trusts and voluntary centres', 'Not tied to one hospital, so they are often worth calling second.'],
+  ['private', 'Private hospitals and centres', 'Many serve their own patients first. Ask whether they give blood to patients elsewhere.'],
+];
+// "044 2829 6525" for a landline, "98949 47090" for a mobile.
+const show = (n: string) => (n.startsWith('0') ? n.replace(/(...)(....)(....)/, '$1 $2 $3') : n.replace(/(.....)(.....)/, '$1 $2'));
+const dial = (n: string) => `tel:+91${n.replace(/^0/, '')}`;
+const day = CHECKED.toISOString().slice(0, 10);
+---
+
+<Base
+  title="Blood banks in Chennai, with phone numbers | Rakta Bandhan"
+  description={`${CENTRES.length} blood banks in Chennai by area, with phone numbers from the government’s list. What to ask when you call, what it costs, and where to donate.`}
+  crumbs={[['Need blood now', '/need-blood'], ['Blood banks in Chennai', '/blood-banks-chennai']]}
+>
+  <div class="page wrap">
+    <h1>Blood banks in Chennai</h1>
+    <p class="lead">
+      {CENTRES.length} centres, {CENTRES.filter((c) => c.phones.length > 0).length} of them with a phone number. The list comes from <a class="whole" href="https://eraktkosh.mohfw.gov.in/" rel="noopener">e-RaktKosh</a>, the health ministry’s service, as it stood on <time datetime={day}>{formatDate(CHECKED)}</time>.
+    </p>
+
+    <div class="note">
+      <h2>Before you call</h2>
+      <ul>
+        <li>Ask the patient’s hospital first. It arranges blood for its patients and knows exactly what is needed.</li>
+        <li>Always call before you travel. Numbers change, and stock changes by the hour.</li>
+        <li>Have the blood group, the part of blood (red cells, platelets or plasma) and the number of units ready.</li>
+        <li>Ask which papers to bring. You normally need the hospital’s request form and a blood sample from the patient.</li>
+        <li>No answer? Try the Tamil Nadu blood council’s free helpline: <a href="tel:18004191800">1800 419 1800</a> or <a href="tel:1097">1097</a>.</li>
+      </ul>
+    </div>
+
+    <p class="jump small">
+      Jump to: {groups.map(([kind, title], i) => <>{i > 0 && ', '}<a href={`#${kind}`}>{title.toLowerCase()}</a></>)} or <a href="#donate">where to donate</a>.
+    </p>
+
+    {
+      groups.map(([kind, title, hint]) => (
+        <section id={kind}>
+          <h2>{title}</h2>
+          <p class="hint">{hint}</p>
+          <ul class="centres">
+            {CENTRES.filter((c) => c.kind === kind).map((c) => (
+              <li>
+                <div>
+                  <h3>{c.name}</h3>
+                  {c.area && <p>{c.area}</p>}
+                </div>
+                <p class="phones">
+                  {c.phones.length > 0 ? c.phones.map((n) => <a href={dial(n)}>{show(n)}</a>) : <span>No complete number listed</span>}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+
+    <div class="prose after">
+      <h2 id="stock">Which one has blood right now?</h2>
+      <p>
+        <a href="https://eraktkosh.mohfw.gov.in/eraktkoshPortal/#/publicPages/bloodAvailabilitySearch" rel="noopener">The live search on e-RaktKosh</a> shows stock by blood group. Choose Tamil Nadu, then Chennai. Centres type it in themselves, so treat it as a hint and call to confirm.
+      </p>
+
+      <h2 id="cost">What it costs</h2>
+      <p>
+        Blood is free for patients in Tamil Nadu’s government hospitals. When a private hospital’s patient gets blood from a government centre, the state council says there is a service charge of ₹500. Other centres charge for processing. <a href="/blog/blood-charges-india">See the national rates</a>, and ask for a bill.
+      </p>
+
+      <h2 id="donate">Where to donate blood in Chennai</h2>
+      <p>
+        You can walk into a government blood centre and donate for free, and the trusts above also take donors. Call first to ask for the best time. <a href="/blog/can-i-donate-blood-india">Check that you can donate</a>, then read <a href="/blog/your-first-blood-donation">what happens on the day</a>.
+      </p>
+
+      <h2 id="wrong">Is something wrong here?</h2>
+      <p>
+        If a number does not work or a centre is missing, please <a href="/support">tell us</a>. We are not a blood bank, we do not hold blood, and no centre paid to be here.
+      </p>
+
+      <h2>Where this comes from</h2>
+      <ul>
+        <li><a href="https://eraktkosh.mohfw.gov.in/" rel="noopener">e-RaktKosh, Ministry of Health and Family Welfare</a>, for names, areas and numbers</li>
+        <li><a href="https://www.iswarya.com/blood-bank" rel="noopener">Iswarya Hospital</a>, for its own number</li>
+        <li><a href="https://www.tnsbtc.in/en/request-blood" rel="noopener">Tamil Nadu State Blood Transfusion Council</a>, for charges, papers and the helpline</li>
+      </ul>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .note {
+    margin-top: clamp(32px, 5vw, 52px);
+    padding: clamp(24px, 4vw, 40px);
+    border-radius: var(--radius-lg);
+    background: var(--sand);
+  }
+
+  .note ul {
+    display: grid;
+    gap: 10px;
+    max-width: 66ch;
+    margin-top: 14px;
+    padding-left: 1.2em;
+    list-style: disc;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    line-height: 1.2;
+  }
+
+  .whole {
+    white-space: nowrap;
+  }
+
+  .jump {
+    margin-top: 28px;
+  }
+
+  section {
+    margin-top: clamp(44px, 6vw, 72px);
+    scroll-margin-top: 96px;
+  }
+
+  .hint {
+    max-width: 58ch;
+    margin-block: 8px 22px;
+    color: var(--ink-2);
+  }
+
+  .centres li {
+    display: grid;
+    gap: 2px 32px;
+    padding-block: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .centres h3 {
+    font: 600 1.125rem/1.35 var(--sans);
+    letter-spacing: 0;
+  }
+
+  .centres li p {
+    color: var(--ink-2);
+  }
+
+  .phones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+  }
+
+  .phones a {
+    padding-block: 10px;
+    color: var(--ink);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .after {
+    margin-top: clamp(44px, 6vw, 72px);
+  }
+
+  @media (min-width: 900px) {
+    .centres li {
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+    }
+  }
+</style>
