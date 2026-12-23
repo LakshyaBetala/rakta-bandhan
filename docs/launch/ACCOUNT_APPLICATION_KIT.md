@@ -42,9 +42,9 @@ Google cannot create an organisation account without a D-U-N-S, and this app nee
 
 ## 4. The public website raktabandhan.com (needed by Google and Apple)
 The site is in `website/` and runs on Cloudflare, where the domain's DNS already is. The admin console stays on the Firebase `.web.app` address.
-1. Cloudflare (Workers & Pages → `raktabandhan-website` → Settings → Builds) is connected to `Yash13606/rakta-bandhan`. Every push to `master` builds `website/` and publishes it to the free test address, `https://raktabandhan-website.raktabandhan.workers.dev`.
+1. Cloudflare (Workers & Pages → `raktabandhan-website` → Settings → Builds) is connected to `Yash13606/rakta-bandhan`. Every push to `master` builds `website/` and publishes it to `https://raktabandhan.com` (also `www.` and the older `https://raktabandhan-website.raktabandhan.workers.dev`).
 2. To publish by hand instead: `cd website && npx wrangler login` with the Rakta Bandhan Cloudflare account, then `npm run deploy`.
-3. When the site is approved, turn on the `routes` in `website/wrangler.jsonc` and push. That connects the domain. Then check `https://raktabandhan.com`, `/support`, `/legal/privacy.html` and `/legal/delete-account.html`. Use these URLs in the Play and Apple forms.
+3. Use `https://raktabandhan.com`, `/support`, `/legal/privacy.html` and `/legal/delete-account.html` in the Play and Apple forms. The legal pages show a draft banner until the lawyer approves them (`kLegalApproved`).
 4. The day the app is public on Google Play, set `APP_IS_LIVE = true` in `website/src/lib/site.ts` and push.
 
 ## 5. Google Play organisation account (the day the D-U-N-S arrives)

@@ -5,11 +5,11 @@
   // The Rakta Bandhan account, the same one as edge/wrangler.toml.
   "account_id": "6201e4d84a008753d32f482a2f1912d1",
   "compatibility_date": "2026-12-01",
-  // The free test address. To go live, once the owner says so, add:
-  // "routes": [
-  //   { "pattern": "raktabandhan.com", "custom_domain": true },
-  //   { "pattern": "www.raktabandhan.com", "custom_domain": true }
-  // ],
+  "routes": [
+    { "pattern": "raktabandhan.com", "custom_domain": true },
+    { "pattern": "www.raktabandhan.com", "custom_domain": true }
+  ],
+  // The first test address, raktabandhan-website.raktabandhan.workers.dev, still opens.
   "workers_dev": true,
   "assets": {
     "directory": "./dist",
