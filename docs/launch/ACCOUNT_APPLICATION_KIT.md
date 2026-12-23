@@ -43,8 +43,8 @@ Google cannot create an organisation account without a D-U-N-S, and this app nee
 ## 4. The public website raktabandhan.com (needed by Google and Apple)
 The site is in `website/` and runs on Cloudflare, where the domain's DNS already is. The admin console stays on the Firebase `.web.app` address.
 1. Once: `cd website && npx wrangler login` with the Rakta Bandhan Cloudflare account.
-2. `npm run deploy` builds the site and publishes it. Do this again after any change.
-3. Check `https://raktabandhan.com`, `/support`, `/legal/privacy.html` and `/legal/delete-account.html`. Use these URLs in the Play and Apple forms.
+2. `npm run deploy` builds the site and publishes it to the free test address, `https://raktabandhan-website.raktabandhan.workers.dev`.
+3. When the site is approved, turn on the `routes` in `website/wrangler.jsonc` and deploy again. That connects the domain. Then check `https://raktabandhan.com`, `/support`, `/legal/privacy.html` and `/legal/delete-account.html`. Use these URLs in the Play and Apple forms.
 4. The day the app is public on Google Play, set `APP_IS_LIVE = true` in `website/src/lib/site.ts` and deploy again.
 
 ## 5. Google Play organisation account (the day the D-U-N-S arrives)
