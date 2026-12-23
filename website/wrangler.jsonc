@@ -5,7 +5,7 @@
   // The Rakta Bandhan account, the same one as edge/wrangler.toml.
   "account_id": "6201e4d84a008753d32f482a2f1912d1",
   "compatibility_date": "2026-12-01",
-  // www.raktabandhan.com belongs to the small redirect Worker in www/.
+  // www.raktabandhan.com is forwarded here by a redirect rule in the Cloudflare dashboard.
   "routes": [{ "pattern": "raktabandhan.com", "custom_domain": true }],
   // The first test address, raktabandhan-website.raktabandhan.workers.dev, still opens.
   "workers_dev": true,

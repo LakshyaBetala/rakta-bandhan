@@ -33,7 +33,7 @@ One page per question, so that our own pages do not compete with each other.
   organisation, the kind of page and where it sits.
 - `sitemap-index.xml` lists every page. Articles and the blood bank list carry the date they changed, so set
   `updated:` in an article when its facts change.
-- `www.raktabandhan.com` forwards to `raktabandhan.com` (`website/www/`). The admin address tells search
+- `www.raktabandhan.com` forwards to `raktabandhan.com` (a redirect rule in Cloudflare; leave it on). The admin address tells search
   engines to stay out, and its old `/legal/` pages forward here (`firebase.json`).
 - `npm run indexnow` in `website/` tells Bing about changes. Run it after publishing. Google reads the sitemap.
 - `/llms.txt` is a plain list for AI assistants. Google ignores it.
