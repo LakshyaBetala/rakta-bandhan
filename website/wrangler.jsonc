@@ -7,7 +7,9 @@
   "compatibility_date": "2026-12-01",
   "routes": [
     { "pattern": "raktabandhan.com", "custom_domain": true },
-    { "pattern": "www.raktabandhan.com", "custom_domain": true }
+    // A route, not a custom domain: www already has a DNS record (a CNAME to
+    // raktabandhan.com from GoDaddy), and Cloudflare refuses a custom domain over it.
+    { "pattern": "www.raktabandhan.com/*", "zone_name": "raktabandhan.com" }
   ],
   // The first test address, raktabandhan-website.raktabandhan.workers.dev, still opens.
   "workers_dev": true,
