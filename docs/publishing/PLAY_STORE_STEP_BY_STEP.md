@@ -83,7 +83,7 @@ cd admin/frontend && npm ci && npm run build && cd ../..
 firebase deploy --project rakta-bandhan-india --only firestore:indexes
 # wait until Firestore → Indexes shows every index Enabled (three are new on `requests`)
 firebase deploy --project rakta-bandhan-india --only firestore:rules,functions,hosting:admin
-cd website && npm ci && npm run deploy && cd ..   # raktabandhan.com, on Cloudflare
+# The website needs no command: Cloudflare publishes it on every push to master.
 ```
 Accept the Artifact Registry clean-up policy if asked. The new rules require the new app build: older test APKs can no longer raise requests, so uninstall them from test phones. This adds one scheduled function, `resolveStuckMatches` (hourly).
 

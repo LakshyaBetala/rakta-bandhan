@@ -39,7 +39,7 @@ python tool/make_app_icons.py      # regenerate launcher icons from assets/brand
 python tool/make_store_graphics.py <Newsreader.ttf> <Barlow-Medium.ttf>   # Play 512 icon + 1024x500 feature graphic → docs/publishing/store-assets/
 
 cd admin/frontend && npm run dev | npm run build | npm run lint   # oxlint
-cd website && npm run dev | npm test | npm run check | npm run deploy   # raktabandhan.com on Cloudflare
+cd website && npm run dev | npm test | npm run check | npm run deploy   # the website; a push to master also publishes it (Cloudflare Builds)
 python tool/make_website_assets.py   # website icons, link previews (rerun after adding an article) and app screens
 ```
 
