@@ -94,5 +94,7 @@
 	<!-- Only standard, exempt encryption (HTTPS, WebRTC DTLS-SRTP). -->
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>UIUserInterfaceStyle</key>
+	<string>Light</string>
 </dict>
 </plist>

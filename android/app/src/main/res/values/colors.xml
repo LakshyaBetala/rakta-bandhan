@@ -2,4 +2,6 @@
 <resources>
     <!-- Accent for push notifications (matches COLOR in functions/src/index.ts). -->
     <color name="notification_accent">#B3261E</color>
+    <!-- Cream ground (AppColors.warmGround): the window before the first Flutter frame. -->
+    <color name="launch_ground">#FCF8F2</color>
 </resources>
