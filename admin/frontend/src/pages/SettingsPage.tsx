@@ -10,7 +10,7 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 
-type Key = 'email_verified_required' | 'phone_required' | 'server_jobs';
+type Key = 'email_verified_required' | 'whatsapp_enabled' | 'phone_required' | 'server_jobs';
 
 const SWITCHES: { key: Key; title: string; what: string; warning: string }[] = [
   {
@@ -22,11 +22,17 @@ const SWITCHES: { key: Key; title: string; what: string; warning: string }[] = [
       'Turn this on once members have the app version that signs in with an emailed code. Someone still signed in with an old password account has no proven email, so they could not post requests, photos or stories until they sign in again.',
   },
   {
+    key: 'whatsapp_enabled',
+    title: 'WhatsApp codes',
+    what: 'Members can confirm their phone number with a code sent on WhatsApp (Personal information).',
+    warning: 'Turn this on only after functions/scripts/setup-whatsapp.mjs has run and a test code has arrived. Each code costs a little.',
+  },
+  {
     key: 'phone_required',
     title: 'Require a verified phone',
     what: 'A member needs a verified phone number to raise a request or accept one.',
     warning:
-      'Phone verification is not live yet, so turning this on would stop every member from raising or accepting requests.',
+      'Turn this on only when WhatsApp codes are on and work, and members have an app version that asks for the code. Otherwise nobody can raise or accept a request.',
   },
   {
     key: 'server_jobs',

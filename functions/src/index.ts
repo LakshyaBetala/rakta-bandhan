@@ -637,5 +637,6 @@ export const onBroadcast = onDocumentCreated('broadcasts/{id}', async (event) =>
 // Storage cleanup here: the app asks the Worker to delete a photo with its post.
 
 export { requestLoginCode, verifyLoginCode, deleteMyAuthAccount } from './login';
+export { requestPhoneCode, verifyPhoneCode } from './whatsapp';
 export { onDonorUpdated, onDonorDeleted } from './accounts';
 export { onReplyCreated } from './support';

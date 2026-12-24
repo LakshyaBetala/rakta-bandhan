@@ -17,6 +17,7 @@ import {
   parseReviewEmails,
   reviewCodeFor,
   sendRefusal,
+  whatsappMessage,
 } from '../otp';
 
 test('emails are normalised and validated', () => {
@@ -96,4 +97,11 @@ test('the review code applies only to a listed address and only when it is 6 dig
   for (const bad of [undefined, '', '12345', '1234567', 'abcdef', 246810]) {
     assert.equal(reviewCodeFor('review-a@example.com', list, bad), null, `configured=${String(bad)}`);
   }
+});
+
+test('the WhatsApp message carries the code twice and the number without a plus', () => {
+  const m = whatsappMessage('+919876543210', '042137', 'rakta_phone_code');
+  assert.equal(m.to, '919876543210');
+  assert.equal(m.template.name, 'rakta_phone_code');
+  assert.deepEqual(m.template.components.map((c) => [c.type, c.parameters[0].text]), [['body', '042137'], ['button', '042137']]);
 });

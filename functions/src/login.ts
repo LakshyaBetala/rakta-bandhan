@@ -173,7 +173,8 @@ export const verifyLoginCode = onCall({ secrets: [REVIEW_CODE] }, async (req) =>
     case 'no_code':
       throw new HttpsError('failed-precondition', 'This code has already been used or replaced. Ask for a new one.');
     case 'expired':
-      throw new HttpsError('deadline-exceeded', 'This code has expired. Ask for a new one.');
+      // Not 'deadline-exceeded': the app reads that as a lost connection.
+      throw new HttpsError('failed-precondition', 'This code has expired. Ask for a new one.');
     case 'too_many_attempts':
       throw new HttpsError('resource-exhausted', 'Too many wrong tries. Ask for a new code.');
     case 'wrong_code':

@@ -12,6 +12,7 @@ import '../widgets/meeting_safely_sheet.dart';
 import '../widgets/place_link.dart';
 import '../widgets/loading_button.dart';
 import 'accept_result_screen.dart';
+import 'phone_code_screen.dart';
 import '../widgets/rb_icon.dart';
 
 String _timeAgo(DateTime time) {
@@ -125,6 +126,11 @@ class _RequestDetailScreenState extends State<RequestDetailScreen> {
         ),
       );
       setState(() => _isAccepting = false);
+      return;
+    }
+    if (!mounted) return;
+    if (!await ensurePhoneConfirmed(context)) {
+      if (mounted) setState(() => _isAccepting = false);
       return;
     }
     if (!mounted) return;

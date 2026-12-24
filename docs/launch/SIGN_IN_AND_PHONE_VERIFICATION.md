@@ -91,9 +91,16 @@ The owner chose **Resend** on 2026-12-24 (it replaces the Amazon SES plan of Oct
 ### How it plugs into the existing code (no redesign needed)
 - The rules already have the switch: `phoneAllowed()` checks `donors/{uid}.phone_verified_for == phone` when `config/features.phone_required` is true, and clients can never write `phone_verified_for` themselves.
 - **Truecaller:** the app gets an authorization code plus a PKCE verifier from the Truecaller SDK. A new callable `verifyPhoneTruecaller` exchanges them with Truecaller for the verified number, normalises it (`normalizeIndianMobile` in `otp.ts`) and writes `phone` and `phone_verified_for` with the Admin SDK.
-- **WhatsApp:** reuse the email-code machinery. `otp.ts` already has a `Channel` type and per-destination limits. Add channel `'whatsapp'`: `requestPhoneCode` sends the template through the Graph API, and `verifyPhoneCode` sets `phone_verified_for`.
+- **WhatsApp (built 25 December 2026, switched off):** `functions/src/whatsapp.ts` has `requestPhoneCode` and `verifyPhoneCode`; the app shows "Confirm" under Personal information when `config/features.whatsapp_enabled` is on, and asks before raising or accepting a request when `phone_required` is on (`lib/screens/phone_code_screen.dart`). Tested on the emulators only: no real message has been sent yet.
 - **One number, one account:** keep `phone_index/{sha256(phone)} → uid` in the same transaction, so a number verified on one account can't be verified on another without releasing it first.
 - When both are live and tested: flip `phone_required = true`.
+
+### Switching WhatsApp on
+1. [business.facebook.com](https://business.facebook.com): create a business portfolio for Madras Cosmos Charitable Trust. Set its currency to INR, add a payment card, and start business verification with the trust's papers (without it: 250 messages a day).
+2. [developers.facebook.com](https://developers.facebook.com): create an app, add **WhatsApp**, and add a phone number that is **not** in use on WhatsApp (delete WhatsApp from it first; it can no longer be used in the normal WhatsApp app).
+3. Business settings → System users → add one, give it the app and the WhatsApp account, and generate a token with `whatsapp_business_messaging`, `whatsapp_business_management` and `business_management`. Pick the longest expiry on offer and note the date.
+4. Copy the token and run `node functions/scripts/setup-whatsapp.mjs --phone <phone number ID> --waba <WhatsApp Business account ID>`. It makes the message template, saves the token and deploys.
+5. Admin → Settings → turn on **WhatsApp codes**, then confirm your own number in the app. Turn on **Require a verified phone** only after that works and members have this app version.
 
 ### What the owner needs for 1.1
 - A Truecaller developer account (free), with the package `com.raktabandhan.app` and the **Play app-signing SHA-1** (Play Console → App integrity, after the first upload).

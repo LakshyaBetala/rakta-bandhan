@@ -21,6 +21,7 @@ import '../widgets/rb_ui.dart';
 import '../widgets/state_card.dart';
 import 'donor_details_screen.dart';
 import 'location_picker_screen.dart';
+import 'phone_code_screen.dart';
 import '../widgets/rb_icon.dart';
 
 enum _MapPermissionState { checking, prompt, granted, denied }
@@ -304,6 +305,10 @@ class _FindDonorsScreenState extends State<FindDonorsScreen> {
     );
     if (!confirmed || !mounted || _sendingDonorId != null) return;
     setState(() => _sendingDonorId = donorId);
+    if (!await ensurePhoneConfirmed(context)) {
+      if (mounted) setState(() => _sendingDonorId = null);
+      return;
+    }
     try {
       // The search centre is only a valid request location if it's a real
       // fix or a searched place — never the default-city fallback.

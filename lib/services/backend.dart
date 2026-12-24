@@ -320,6 +320,29 @@ class Backend {
     await _functions.httpsCallable('deleteMyAuthAccount').call<Map<String, dynamic>>();
   }
 
+  /// Phone confirmation by WhatsApp: is it switched on, and is it needed
+  /// before raising or accepting a request? (`config/features`)
+  Future<({bool available, bool required})> phoneCheck() async {
+    final f = (await _db.doc('config/features').get()).data() ?? const {};
+    return (available: f['whatsapp_enabled'] == true, required: f['phone_required'] == true);
+  }
+
+  /// The number on this profile was confirmed with a code. Changing the
+  /// number undoes it; only the server writes `phone_verified_for`.
+  static bool phoneConfirmed(Map<String, dynamic>? donor) =>
+      donor?['phone'] is String && donor!['phone'] != '' && donor['phone_verified_for'] == donor['phone'];
+
+  /// Sends a code on WhatsApp to the number on this profile. Returns the
+  /// seconds to wait before "Resend", or null when it is already confirmed.
+  Future<int?> requestPhoneCode() async {
+    final result = await _functions.httpsCallable('requestPhoneCode').call<Map<String, dynamic>>();
+    if (result.data['alreadyConfirmed'] == true) return null;
+    return (result.data['resendAfterS'] as num?)?.toInt() ?? 30;
+  }
+
+  Future<void> verifyPhoneCode(String code) =>
+      _functions.httpsCallable('verifyPhoneCode').call<Map<String, dynamic>>({'code': code.trim()});
+
   /// Human wording for sign-in errors. The sign-in functions already send
   /// a readable message; anything else gets a generic one. Never echoes a
   /// raw exception.

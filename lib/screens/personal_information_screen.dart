@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 import '../services/backend.dart';
 import '../services/phone_privacy.dart';
 import 'location_picker_screen.dart';
+import 'phone_code_screen.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/blood_group_droplet.dart';
@@ -23,6 +24,14 @@ class PersonalInformationScreen extends StatefulWidget {
 
 class _PersonalInformationScreenState extends State<PersonalInformationScreen> {
   late final Future<String?> _publicArea = Backend.instance.myPublicArea();
+  late final Future<bool> _whatsApp = Backend.instance.phoneCheck().then((c) => c.available, onError: (Object _) => false);
+  bool _confirming = false;
+
+  Future<void> _confirmPhone(String phone) async {
+    setState(() => _confirming = true);
+    await confirmPhoneOnWhatsApp(context, phone: phone);
+    if (mounted) setState(() => _confirming = false);
+  }
 
   static const _months = [
     'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
@@ -202,6 +211,30 @@ class _PersonalInformationScreenState extends State<PersonalInformationScreen> {
                         _card([
                           _row(RbGlyph.droplet, 'Blood group', bloodGroup, emphasise: true),
                           _row(RbGlyph.phone, 'Mobile number', maskPhone(phone)),
+                          if (Backend.phoneConfirmed(data))
+                            _row(RbGlyph.checkCircle, 'Number check', 'Confirmed on WhatsApp', valueColor: AppColors.warmGreenText, iconBg: AppColors.warmGreenBg, iconColor: AppColors.warmGreenText)
+                          else
+                            FutureBuilder<bool>(
+                              future: _whatsApp,
+                              builder: (context, snap) => snap.data != true
+                                  ? const SizedBox.shrink()
+                                  : Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                                      child: Row(
+                                        children: [
+                                          const Expanded(
+                                            child: Text('Not confirmed yet. We’ll send a code on WhatsApp.', style: TextStyle(fontSize: 12.5, color: AppColors.textSecondary)),
+                                          ),
+                                          TextButton(
+                                            onPressed: _confirming ? null : () => _confirmPhone(phone),
+                                            child: _confirming
+                                                ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
+                                                : const Text('Confirm'),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                            ),
                           _row(
                             RbGlyph.calendar,
                             'Member since',

@@ -18,8 +18,10 @@ String friendlyAuthError(Object e) {
     debugPrint('sign-in failed: functions/${e.code}');
     final m = (e.message ?? '').trim();
     final readable = m.contains(' ') && m != m.toUpperCase();
-    const machine = {'internal', 'unknown', 'not-found', 'unimplemented', 'unavailable', 'deadline-exceeded', 'resource-exhausted', 'cancelled', 'data-loss'};
-    if (readable && !machine.contains(e.code)) return m;
+    const machine = {'internal', 'unknown', 'not-found', 'unimplemented', 'deadline-exceeded', 'cancelled', 'data-loss'};
+    // The network layer uses these two as well; our own sentences end in a full stop.
+    const shared = {'unavailable', 'resource-exhausted'};
+    if (readable && !machine.contains(e.code) && (!shared.contains(e.code) || (m.endsWith('.') && !m.contains(':')))) return m;
     return switch (e.code) {
       'not-found' || 'unimplemented' => 'Sign-in isn’t available right now. Please try again in a little while.',
       'unavailable' || 'deadline-exceeded' => 'We couldn’t reach Rakta Bandhan. Check your connection and try again.',

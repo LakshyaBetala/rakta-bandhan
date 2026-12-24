@@ -19,7 +19,7 @@ export const MAX_ATTEMPTS = 5;
  */
 export const MAX_SENDS_PER_IP_HOUR = 100;
 
-export type Channel = 'email' | 'sms';
+export type Channel = 'email' | 'sms' | 'whatsapp';
 
 export function normalizeEmail(raw: unknown): string | null {
   if (typeof raw !== 'string') return null;
@@ -28,7 +28,7 @@ export function normalizeEmail(raw: unknown): string | null {
   return email;
 }
 
-/** Indian mobile numbers only, as +91XXXXXXXXXX (for the SMS channel later). */
+/** Indian mobile numbers only, as +91XXXXXXXXXX. */
 export function normalizeIndianMobile(raw: unknown): string | null {
   if (typeof raw !== 'string') return null;
   const digits = raw.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
@@ -70,6 +70,28 @@ export function sameHash(a: string, b: string): boolean {
 /** Document id for a destination — never the raw email or number. */
 export function destinationKey(channel: Channel, destination: string): string {
   return createHash('sha256').update(`${channel}:${destination}`).digest('hex').slice(0, 40);
+}
+
+/**
+ * Meta's authentication template with a copy-code button: the code goes in
+ * twice, once in the text and once in the button.
+ */
+export function whatsappMessage(mobile: string, code: string, template: string) {
+  const parameters = [{ type: 'text', text: code }];
+  return {
+    messaging_product: 'whatsapp',
+    recipient_type: 'individual',
+    to: mobile.replace('+', ''),
+    type: 'template',
+    template: {
+      name: template,
+      language: { code: 'en' },
+      components: [
+        { type: 'body', parameters },
+        { type: 'button', sub_type: 'url', index: '0', parameters },
+      ],
+    },
+  };
 }
 
 export function dayKey(now: number): string {

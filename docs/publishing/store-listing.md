@@ -151,7 +151,7 @@ Tracking: **No** (no IDFA, no data brokers, no cross-app tracking).
 > 2. On device B (already registered), the request appears on the Request tab. Tap "View request" › Accept.
 > 3. Both devices are now matched. Tap Message to chat, or the phone icon for an in-app voice call.
 >
-> **Phone number:** collected at registration and kept private; it is not verified yet, and the app never calls it verified.
+> **Phone number:** collected at registration and kept private; it is not verified at launch. When WhatsApp codes are switched on, a member can confirm it, and only then does their own profile say so.
 > **Account deletion:** My Page › Settings › Delete my account.
 > **Report and block:** in any chat, tap the header or the ··· menu.
 > **Microphone** is used only for in-app voice calls between matched users. **Location** is used only while the app is open, to show nearby requests and donors. The **camera or photo library** is used only for the optional ID-proof photo, optional profile photo and optional community post photos; **photo saving** only when the user taps Save on their donation certificate.

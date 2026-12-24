@@ -11,20 +11,65 @@ import 'entry_route.dart';
 import 'login_screen.dart';
 import '../widgets/rb_icon.dart';
 
-/// "Enter the code we emailed you." Six boxes over one real text field, so
-/// typing, pasting the whole code, and the keyboard's one-time-code
-/// suggestion all work. It submits by itself on the sixth digit.
-class LoginCodeScreen extends StatefulWidget {
+/// "Enter the code we emailed you", then into the app.
+class LoginCodeScreen extends StatelessWidget {
   final String email;
   final int resendAfterSeconds;
 
   const LoginCodeScreen({super.key, required this.email, this.resendAfterSeconds = 30});
 
   @override
-  State<LoginCodeScreen> createState() => _LoginCodeScreenState();
+  Widget build(BuildContext context) => CodeEntryScreen(
+        destination: email,
+        icon: RbGlyph.mail,
+        backTooltip: 'Change email',
+        help: 'Can’t find it? Check your spam or promotions folder.',
+        note: 'The code shows in the email’s subject line. It works for 10 minutes.',
+        resendAfterSeconds: resendAfterSeconds,
+        onResend: () => Backend.instance.requestLoginCode(email),
+        onVerify: (code) async {
+          await Backend.instance.verifyLoginCode(email, code);
+          final next = await signedInDestination();
+          if (!context.mounted) return;
+          Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (_) => next), (route) => false);
+        },
+      );
 }
 
-class _LoginCodeScreenState extends State<LoginCodeScreen> {
+/// Entering a 6-digit code sent to [destination]. Six boxes over one real text
+/// field, so typing, pasting the whole code, and the keyboard's one-time-code
+/// suggestion all work. It submits by itself on the sixth digit.
+class CodeEntryScreen extends StatefulWidget {
+  final String destination;
+  final RbGlyph icon;
+  final String backTooltip;
+  final String help;
+  final String note;
+  final int resendAfterSeconds;
+
+  /// Sends a new code; returns the seconds to wait before the next one.
+  final Future<int> Function() onResend;
+
+  /// Checks the code and moves on. Throws when the code is refused.
+  final Future<void> Function(String code) onVerify;
+
+  const CodeEntryScreen({
+    super.key,
+    required this.destination,
+    required this.icon,
+    required this.backTooltip,
+    required this.help,
+    required this.note,
+    required this.onResend,
+    required this.onVerify,
+    this.resendAfterSeconds = 30,
+  });
+
+  @override
+  State<CodeEntryScreen> createState() => _CodeEntryScreenState();
+}
+
+class _CodeEntryScreenState extends State<CodeEntryScreen> {
   static const _length = 6;
   final _code = TextEditingController();
   final _focus = FocusNode();
@@ -71,10 +116,7 @@ class _LoginCodeScreenState extends State<LoginCodeScreen> {
       _error = null;
     });
     try {
-      await Backend.instance.verifyLoginCode(widget.email, code);
-      final next = await signedInDestination();
-      if (!mounted) return;
-      Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (_) => next), (route) => false);
+      await widget.onVerify(code);
     } catch (e) {
       if (!mounted) return;
       HapticFeedback.mediumImpact();
@@ -93,7 +135,7 @@ class _LoginCodeScreenState extends State<LoginCodeScreen> {
       _error = null;
     });
     try {
-      final wait = await Backend.instance.requestLoginCode(widget.email);
+      final wait = await widget.onResend();
       if (!mounted) return;
       _code.clear();
       _startCountdown(wait);
@@ -121,7 +163,7 @@ class _LoginCodeScreenState extends State<LoginCodeScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          tooltip: 'Change email',
+          tooltip: widget.backTooltip,
           icon: const RbIcon(RbGlyph.back, color: AppColors.textPrimaryWarm),
           onPressed: () => Navigator.pop(context),
         ),
@@ -139,7 +181,7 @@ class _LoginCodeScreenState extends State<LoginCodeScreen> {
                   height: 60,
                   decoration: const BoxDecoration(color: AppColors.primaryLightTint, shape: BoxShape.circle),
                   alignment: Alignment.center,
-                  child: const RbIcon(RbGlyph.mail, size: 24, color: AppColors.primary),
+                  child: RbIcon(widget.icon, size: 24, color: AppColors.primary),
                 ),
               ),
               const SizedBox(height: 16),
@@ -150,16 +192,16 @@ class _LoginCodeScreenState extends State<LoginCodeScreen> {
                   style: const TextStyle(fontSize: 14, color: AppColors.textSecondary, height: 1.5),
                   children: [
                     const TextSpan(text: 'We sent a 6-digit code to\n'),
-                    TextSpan(text: widget.email, style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.textPrimaryWarm)),
+                    TextSpan(text: widget.destination, style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.textPrimaryWarm)),
                   ],
                 ),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 6),
-              const Text(
-                'Can’t find it? Check your spam or promotions folder.',
+              Text(
+                widget.help,
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 13, color: AppColors.textSecondary, height: 1.4),
+                style: const TextStyle(fontSize: 13, color: AppColors.textSecondary, height: 1.4),
               ),
               const SizedBox(height: 28),
               CodeBoxes(controller: _code, focusNode: _focus, length: _length, hasError: _error != null, onCompleted: _verify),
@@ -189,7 +231,7 @@ class _LoginCodeScreenState extends State<LoginCodeScreen> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'The code shows in the email’s subject line. It works for 10 minutes.',
+                        widget.note,
                         style: const TextStyle(fontSize: 12.5, color: AppColors.textSecondary, height: 1.45),
                       ),
                     ),

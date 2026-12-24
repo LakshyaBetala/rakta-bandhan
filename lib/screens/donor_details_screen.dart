@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../services/backend.dart';
 import 'location_picker_screen.dart';
+import 'phone_code_screen.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../theme/app_theme.dart';
@@ -67,6 +68,10 @@ class _DonorDetailsScreenState extends State<DonorDetailsScreen> {
     );
     if (!confirmed || !mounted) return;
     setState(() => _isSending = true);
+    if (!await ensurePhoneConfirmed(context)) {
+      if (mounted) setState(() => _isSending = false);
+      return;
+    }
     try {
       // The request's location is where donors will travel — real GPS or
       // an explicit pin, never a guessed default.

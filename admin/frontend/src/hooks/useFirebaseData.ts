@@ -361,6 +361,7 @@ export function useTestimonialSubmissions() {
 export interface FeatureFlags {
   email_verified_required?: boolean;
   phone_required?: boolean;
+  whatsapp_enabled?: boolean;
   server_jobs?: boolean;
   updated_at?: { toDate: () => Date };
   updated_by?: string;

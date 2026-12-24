@@ -10,6 +10,7 @@ import '../widgets/blood_group_droplet.dart';
 import '../widgets/loading_button.dart';
 import 'matching_screen.dart';
 import 'location_picker_screen.dart';
+import 'phone_code_screen.dart';
 import '../widgets/rb_icon.dart';
 
 enum _LocationState { idle, checking, denied, error }
@@ -166,6 +167,10 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
   Future<void> _handleSubmit() async {
     if (!_canSubmit || _isSubmitting) return;
     setState(() => _isSubmitting = true);
+    if (!await ensurePhoneConfirmed(context)) {
+      if (mounted) setState(() => _isSubmitting = false);
+      return;
+    }
     try {
       double lat, lng;
       if (_selectedLat != null && _selectedLng != null) {
