@@ -22,3 +22,6 @@
 - Sign-in emails go out through Resend from `no-reply@raktabandhan.com`; the public contact address stays raktabandhan2026@gmail.com.
 - All demo sign-in is removed: no password mode, no `123456`, no `EMAIL_CODE_LIVE` build flag.
 - At the owner's request the agent brought the live Firebase project up to `master`: all 15 functions, the Firestore rules (they were from 4 October) and 3 missing indexes. `verifyLoginCode` and `deleteMyAuthAccount` were answering 403 to the app and were re-created.
+- WhatsApp codes for phone numbers: built and switched off until the owner has a Meta business account (steps: SIGN_IN_AND_PHONE_VERIFICATION.md).
+- The D-U-N-S number has arrived (owner, 25 December).
+- On 25 December, with the owner's approval, the agent let the sign-in function's identity sign its own tokens (without it a correct code still failed), put `rakta-bandhan-edge` back on Cloudflare (it had disappeared; its TURN secrets must be set again), turned on the five auto-delete rules, 7-day undo history and delete protection, created `config/app` and `config/features` (`server_jobs` and `email_verified_required` on), made the Google Maps key and the upload key, and proved sign-in and photos against the live servers with a reviewer address.

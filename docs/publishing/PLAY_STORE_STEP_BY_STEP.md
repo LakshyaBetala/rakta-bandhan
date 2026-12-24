@@ -4,6 +4,8 @@ For the owner. Every step is in order; nothing here needs code changes. Decision
 
 **Target: public on Play by the end of November 2026.** It works if the D-U-N-S is applied for **this week**. The public listing needs the organisation account, and Google files blood donation under *Medical* health features, which only organisation accounts may publish. The personal-account route is no faster and would likely be refused (step 0.1).
 
+**Done by 25 December 2026:** D-U-N-S number, domain, Resend, upload key (0.7; the owner still has to copy `C:\Users\<you>\rakta-keys` to two safe places), budget alert, steps 1.2 to 1.6, the Maps key in 1.8, `email_verified_required` (2.3) and `REVIEW_EMAILS` (2.4; the seed script runs just before Play review). **Next:** the Play organisation account (0.2b), a new TURN key, the two-phone test (2.1).
+
 | By | What | Steps |
 |---|---|---|
 | **Thu 29 Oct** | Apply for D-U-N-S · buy raktabandhan.com, DNS to Cloudflare · Resend account and domain · keystore · budget alert | 0.1, 0.4–0.7 |
