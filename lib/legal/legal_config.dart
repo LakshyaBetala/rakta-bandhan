@@ -7,8 +7,8 @@ library;
 
 const kLegalApproved = false;
 
-const kLegalVersion = '1.2';
-const kLegalEffectiveDate = '28 October 2026';
+const kLegalVersion = '1.3';
+const kLegalEffectiveDate = '24 December 2026';
 
 /// The data fiduciary (DPDP Act, 2023) — the organisation responsible.
 /// Rakta Bandhan is a service project of this trust, managed by Rotary Club

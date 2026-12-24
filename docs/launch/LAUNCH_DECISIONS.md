@@ -14,7 +14,7 @@ Legend: **Built** = done in the code in this pass · **You** = owner/club action
 | A5 | Google Cloud budget Rs 3,000/month, alerts at 50/90/100% to 2 emails; Cloudflare usage notification | You |
 | A6 | Rotate the TURN key just before launch | You |
 | A7 | Stay on the Workers free plan at 5,000 monthly users (≈ 25–30k of 100k requests a day); move to Workers Paid ($5) only if daily requests pass ≈ 70k | You |
-| A8 | `raktabandhan.com` on GoDaddy (owner, buying 2026-10-29). DNS on Cloudflare (free) for Email Routing and the SES records | You |
+| A8 | `raktabandhan.com` on GoDaddy (owner, buying 2026-10-29). DNS on Cloudflare (free) for the Resend records | You |
 | A9 | support@, privacy@, grievance@ forwarded to 2 club members (Cloudflare Email Routing) | You |
 | A10 | Authenticator 2-step on every account, printed backup codes with the secretary, a second owner everywhere | You |
 | A11 | Wipe test data and test users right before the public build; empty test photos in R2 | You |
@@ -24,10 +24,10 @@ Legend: **Built** = done in the code in this pass · **You** = owner/club action
 ## B. Sign-in, email check, phone check
 | ID | Decision | Status |
 |---|---|---|
-| B1 | **Option B, emailed 6-digit code via Amazon SES** (owner, 2026-10-28). Code complete; build with `EMAIL_CODE_LIVE=true` | Built; You: SES + secret |
+| B1 | **Option B, emailed 6-digit code** (owner, 2026-10-28), sent by Resend since 2026-12-24. Code complete; build with `EMAIL_CODE_LIVE=true` | Built; You: Resend account + key |
 | B2 | Set `email_verified_required = true` after the store build signs in on 2 phones | You |
 | B3 | Simulated phone-code screen removed; the number is collected and never called "verified" | Built |
-| B4 | **Amazon SES (Mumbai)** with DKIM, a custom MAIL FROM and DMARC on raktabandhan.com; ≈ Rs 150–250/month. Sender `no-reply@raktabandhan.com` is set in `functions/.env` | You |
+| B4 | **Resend** (owner, 2026-12-24; Amazon SES before that) with DKIM, SPF and DMARC on raktabandhan.com; free up to 100 emails a day, then $20/month. Sender `no-reply@raktabandhan.com` is set in `functions/.env` | You |
 | B5 | "Check spam" line and a 30 s resend on the code screen | Built |
 | B6 | Phone verification in v1.1: Truecaller first, WhatsApp OTP fallback (`SIGN_IN_AND_PHONE_VERIFICATION.md`) | Later |
 | B7 | 2–3 admins, long unique passwords, weekly audit-log check | You |
@@ -207,7 +207,7 @@ All 28 steps stay as written on the readiness page; run them on the internal-tes
 
 ## Questions only the club can answer
 
-Answered 2026-10-28: no D-U-N-S (apply now, see A1/A2); contact email raktabandhan2026@gmail.com; operator Madras Cosmos Charitable Trust / Rotary Club of Madras Cosmos; domain raktabandhan.com; email via Amazon SES.
+Answered 2026-10-28: no D-U-N-S (apply now, see A1/A2); contact email raktabandhan2026@gmail.com; operator Madras Cosmos Charitable Trust / Rotary Club of Madras Cosmos; domain raktabandhan.com; email via Resend (changed from Amazon SES on 2026-12-24).
 
 Still open:
 1. ~~Grievance Officer~~: Adarsh Betala (set 2026-10-29). Trust phone +91 70109 63979.

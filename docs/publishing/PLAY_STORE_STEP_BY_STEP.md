@@ -6,7 +6,7 @@ For the owner. Every step is in order; nothing here needs code changes. Decision
 
 | By | What | Steps |
 |---|---|---|
-| **Thu 29 Oct** | Apply for D-U-N-S · buy raktabandhan.com, DNS to Cloudflare · AWS account, SES domain + production-access request · keystore · budget alert | 0.1, 0.4–0.7 |
+| **Thu 29 Oct** | Apply for D-U-N-S · buy raktabandhan.com, DNS to Cloudflare · Resend account and domain · keystore · budget alert | 0.1, 0.4–0.7 |
 | **Sat 31 Oct** | Backend deployed (indexes → rules/functions/hosting), TTL, backups, `config` switches · first release APK to 15–20 Rotary testers on Firebase App Distribution | 1.2–1.9, 0.2 |
 | **1–14 Nov** | Two-phone tests (section P), fixes, rebuilds · doctor + lawyer sign-off · Grievance Officer name · screenshots + call video · testers register as the first donors and post 5–8 announcements | 2.1–2.8 |
 | **~5–10 Nov** | D-U-N-S arrives via the Apple route (chase D&B India on day 6, or buy their 5-day D-U-N-SFile service) → organisation Play account (Google verifies the organisation, allow 2–5 days) | 0.2b |
@@ -40,7 +40,7 @@ So the account to open is the **organisation account, the day the D-U-N-S arrive
 - **Email Routing** (free): `support@`, `privacy@`, `grievance@raktabandhan.com` → `raktabandhan2026@gmail.com` and one more member.
 - one place for the email records in 0.5.
 
-**0.5 Email sign-in codes with Amazon SES.** Follow `docs/launch/SIGN_IN_AND_PHONE_VERIFICATION.md` §1, "Setting up Amazon SES on raktabandhan.com": verify the domain, request production access (24–48 h), create SMTP credentials and set the `SMTP_URL` secret. `MAIL_FROM` is already `no-reply@raktabandhan.com`.
+**0.5 Email sign-in codes with Resend.** Follow `docs/launch/SIGN_IN_AND_PHONE_VERIFICATION.md` §1, "Setting up Resend on raktabandhan.com": verify the domain, create a sending key and run `node functions/scripts/set-resend-key.mjs`. `MAIL_FROM` is already `no-reply@raktabandhan.com`.
 
 **0.6 Budget alerts.** Google Cloud console → Billing → Budgets & alerts → Rs 3,000/month, alerts at 50/90/100% to 2 emails. Cloudflare → Notifications → usage alert. Calendar alarm: **move the free trial to a paid account before 25 Jan 2027** (Billing → Upgrade; nothing is lost).
 
@@ -163,7 +163,7 @@ Never add `SHOW_ERRORS`. Output: `build/app/outputs/bundle/release/app-release.a
 ## Launch day
 
 - Cloudflare Workers can stay on the **free plan** at 5,000 monthly users (≈ 25–30k requests a day of the 100k limit). Check Workers → Metrics weekly; switch to Workers Paid ($5) only if daily requests pass ≈ 70k.
-- SES production access confirmed (SES → Account dashboard shows "Production").
+- Email limit: Resend's free plan stops at 100 emails a day, which blocks new sign-ins. Move to Pro ($20 a month) before the public announcement, or keep the launch small.
 - **Rotate the TURN key:** Cloudflare → Realtime → TURN → new key → `cd edge && npx wrangler secret put TURN_KEY_ID` and `TURN_API_TOKEN` → delete the old key.
 - **Alerts:** Cloud Monitoring → Alerting → policy on Cloud Functions executions with status ≠ ok (> 5 in 10 min) → email 2 people. UptimeRobot (free) on `https://rakta-bandhan-edge.raktabandhan.workers.dev/health` and the hosting URL.
 - The inbox people from `docs/launch/OPERATIONS.md` start their 9 am / 6 pm checks. Admins register in the app with their admin email so they receive critical-request alerts.

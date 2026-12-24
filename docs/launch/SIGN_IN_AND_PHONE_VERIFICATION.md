@@ -1,6 +1,6 @@
 # Sign-in and phone verification (final, 2026-10-28)
 
-How a person proves who they are in Rakta Bandhan: first their email (at launch), then their phone (version 1.1). The email part is fully coded. Once the domain and Amazon SES are set up, it needs no more code: one secret, one setting, one deploy and one build flag.
+How a person proves who they are in Rakta Bandhan: first their email (at launch), then their phone (version 1.1). The email part is fully coded. Once the domain and Resend are set up, it needs no more code: one secret, one setting, one deploy and one build flag.
 
 ## 1. Email: the 6-digit code (launch)
 
@@ -17,7 +17,7 @@ requestLoginCode({ email })                      functions/src/login.ts
   │  code = crypto.randomInt → 6 digits
   │  store ONLY sha256(pepper | email | code) in login_codes/{sha256(email)},
   │        expires in 10 min, attempts = 0      (no client can read login_codes)
-  │  send the email over SMTP_URL (Amazon SES, Mumbai)
+  │  send the email over SMTP_URL (Resend)
   ▼
 App: code screen, "Can't find it? Check spam", Resend button after 30 s
   ▼
@@ -45,25 +45,17 @@ The database rules treat `login == 'email_otp'` as proof of the email (`isVerifi
 - **Provider-agnostic:** the server speaks plain SMTP, so Resend, Amazon SES, Brevo or Zoho ZeptoMail can be swapped by changing one secret. No code changes.
 - **Store reviewers** can't read an email, so `REVIEW_EMAILS` + `REVIEW_CODE` give them a fixed code for two addresses only.
 
-### Setting up Amazon SES on raktabandhan.com (owner, about 1 hour + AWS approval)
-The team picked **Amazon SES (Mumbai, `ap-south-1`)**: about Rs 150–250 a month at launch volume (cost-estimate.md). The code needs no change; all of this is console work.
+### Setting up Resend on raktabandhan.com (owner, about 15 minutes)
+The owner chose **Resend** on 2026-12-24 (it replaces the Amazon SES plan of October). The code needs no change.
 
-1. **Domain on Cloudflare DNS.** After buying `raktabandhan.com` on GoDaddy, add it to Cloudflare (free plan) and paste Cloudflare's two nameservers into GoDaddy → My Products → the domain → DNS → Nameservers → "I'll use my own". It takes up to a few hours.
-2. **AWS account** for the club (aws.amazon.com, a club email, 2-step login on the root user). Region selector → **Asia Pacific (Mumbai)**.
-3. **SES → Identities → Create identity → Domain → `raktabandhan.com`**, Easy DKIM (RSA 2048). Under **Custom MAIL FROM domain** enter `bounce.raktabandhan.com`. SES then shows 3 DKIM CNAMEs plus an MX and a TXT for `bounce`. Add all of them in Cloudflare DNS (**DNS only**, grey cloud). Also add a TXT `_dmarc` → `v=DMARC1; p=none; rua=mailto:raktabandhan2026@gmail.com`. The identity turns "Verified", usually within an hour.
-4. **Request production access** (SES → Account dashboard → Request production access): *Transactional*, website `https://raktabandhan.com`, use case "one-time sign-in codes for a free blood-donation app run by Rotary Club of Madras Cosmos; only users who request a code receive mail; bounces and complaints are handled automatically", expected volume about 20,000 a month. Until approved (usually 24–48 h) SES only mails addresses you verified yourself, which is fine for testing.
-5. **SES → SMTP settings → Create SMTP credentials.** You get an SMTP username and password **once**: save them in the password manager.
-6. **Build the secret value.** The password often contains `/` or `+`, which must be URL-encoded (`/` → `%2F`, `+` → `%2B`, `=` → `%3D`):
-   ```
-   smtps://<SMTP username>:<URL-encoded SMTP password>@email-smtp.ap-south-1.amazonaws.com:465
-   ```
-   Then: `firebase functions:secrets:set SMTP_URL --project rakta-bandhan-india` and paste it.
-7. **Sender:** `functions/.env` already has `MAIL_FROM="Rakta Bandhan <no-reply@raktabandhan.com>"`. Set `REVIEW_EMAILS=<two review addresses>` there, and `firebase functions:secrets:set REVIEW_CODE` (6 digits).
-8. `firebase deploy --only functions --project rakta-bandhan-india`, then build the app with `--dart-define=EMAIL_CODE_LIVE=true` (full command in `docs/publishing/PLAY_STORE_STEP_BY_STEP.md`).
-9. **Test:** sign in with a Gmail and an Outlook address. The code should arrive within a minute and not in spam. SES → Reputation metrics should show 0% bounces/complaints.
-10. **Mailboxes:** Cloudflare → Email → Email Routing: `support@`, `privacy@` and `grievance@raktabandhan.com` → `raktabandhan2026@gmail.com` (plus a second member). When that works, change `kLegalContactEmail` to `support@raktabandhan.com` and re-export the legal pages.
+1. **Account:** sign up at https://resend.com with the project's Gmail and turn on 2-step login.
+2. **Domain:** Domains → Add domain → `raktabandhan.com`, region **Tokyo (ap-northeast-1)**, the closest to India on offer. Choose the automatic setup and sign in to Cloudflare. It adds an MX and a TXT record on `send` and a TXT record on `resend._domainkey`. If a record has to be typed by hand, keep it **DNS only** (grey cloud). The domain already has a `_dmarc` record; never add a second one.
+3. **Leave open and click tracking off** (the default): sign-in codes don't need it, and the privacy policy doesn't mention it.
+4. **Key:** API Keys → Create → permission **Sending access**, domain `raktabandhan.com`. Press the copy button. Never paste it in a chat, a document or Git.
+5. **Connect it:** `node functions/scripts/set-resend-key.mjs`. It reads the key from the clipboard, sends a test email, saves the key as the `SMTP_URL` secret, updates the functions that use it and asks the live server for a real code. A wrong key changes nothing. The key alone is not enough: the live functions also need the current sender address from `functions/.env`, which only a deploy brings (`firebase deploy --only functions:requestLoginCode --project rakta-bandhan-india`). On 2026-12-24 the live server was still the build of 26 October and sent from the old placeholder `no-reply@raktabandhan.org`, which Resend refuses.
+6. **Test on a phone** with the store build (`--dart-define=EMAIL_CODE_LIVE=true`), once with a Gmail and once with an Outlook address. The code should arrive within a minute and not in spam.
 
-**Fallback:** if SES is slow to approve, Resend's free plan (100 a day) or Brevo's (300 a day) can carry testing through the same `SMTP_URL` secret: `smtps://resend:<api key>@smtp.resend.com:465`.
+**Limits:** the free plan sends **100 emails a day and 3,000 a month**. After that Resend refuses the email and the app says "We couldn't send the email", so new people can't sign in until midnight UTC (5:30 am in India). That is enough for testing and a small launch. Before a big announcement, move to Pro ($20 a month for 50,000 emails, no daily limit) or to a cheaper provider such as Amazon SES (about Rs 110–180 a month, needs AWS approval) through the same secret. Resend stores email records in the United States for 30 days. Sources: [limits](https://resend.com/docs/knowledge-base/account-quotas-and-limits), [prices](https://resend.com/pricing), [regions](https://resend.com/docs/dashboard/domains/regions).
 
 ### Edge cases the code already handles
 | Situation | What happens |

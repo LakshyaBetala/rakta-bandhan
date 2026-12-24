@@ -21,12 +21,14 @@
 | Cloud Functions, Cloud Scheduler (3 jobs), Logging, Secret Manager | push, sign-in codes, jobs | Rs 0 | ≈ 0.3 M invocations (2 M free); 3 scheduler jobs free |
 | Firebase Auth, FCM push, Crashlytics, Analytics, App Check, Hosting | | Rs 0 | free |
 | Google Maps SDK, LocationIQ | maps, address search | Rs 0 | mobile maps free; LocationIQ 5,000 a day free |
-| **Amazon SES** | sign-in code emails | **Rs 110–180** | ≈ 10,000 emails a month × $0.10 (or $0.16 on the Essentials plan) per 1,000 |
+| **Resend** | sign-in code emails | **Rs 0, or ≈ Rs 2,270** | free up to 100 emails a day and 3,000 a month. The ≈ 10,000 a month modelled here needs Pro: $20 + 18% GST for 50,000. Amazon SES would be ≈ Rs 110–180 for the same mail, through the same secret |
 | Cloudflare Workers | photos, call set-up | **Rs 0** | ≈ 25–30k requests a day, under the free 100k. Workers Paid ($5 ≈ Rs 570) only if daily requests pass ≈ 70k |
 | Cloudflare R2, TURN relay, DNS, Email Routing | photos, calls, support@ mail | Rs 0 | free tiers (10 GB photos, 1,000 GB relay) |
-| **Total (Android + iOS share one backend)** | | **≈ Rs 500–700** | |
+| **Total (Android + iOS share one backend)** | | **≈ Rs 400–500** on free email, **≈ Rs 2,650–2,750** with Resend Pro | |
 | + phone verification from v1.1 (Truecaller free + WhatsApp OTP) | | + Rs 350–700 | ≈ Rs 0.14 per WhatsApp code, about half the signups |
-| **Total with phone verification** | | **≈ Rs 850–1,400** | |
+| **Total with phone verification** | | **≈ Rs 750–1,200**, or **≈ Rs 3,000–3,450** with Resend Pro | |
+
+The tables below still assume the cheaper Amazon SES mail. For every month on Resend Pro add ≈ Rs 2,100; that stays inside the Rs 3,000–4,000 limit but uses most of it.
 
 ### From the end-November 2026 launch to the end of 2027
 **One-time / upfront (till Dec 2027):** Play Rs 2,400 + domain Rs 2,000–3,000 (year 1 at the offer price + the October 2027 renewal) + Apple Rs 9,900 (paid Dec 2026, covers to Dec 2027) ≈ **Rs 14,300–15,300**.
