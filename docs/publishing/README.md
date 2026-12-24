@@ -1,6 +1,6 @@
 # Publishing Rakta Bandhan — release checklist
 
-> **Current plan (2026-10-28):** follow [PLAY_STORE_STEP_BY_STEP.md](PLAY_STORE_STEP_BY_STEP.md) for the owner's ordered steps, and [../launch/LAUNCH_DECISIONS.md](../launch/LAUNCH_DECISIONS.md) for every readiness decision. The store build now uses the emailed code (`EMAIL_CODE_LIVE=true`) and has no simulated phone check; where this page says otherwise, the step-by-step wins.
+> **Current plan (2026-10-28):** follow [PLAY_STORE_STEP_BY_STEP.md](PLAY_STORE_STEP_BY_STEP.md) for the owner's ordered steps, and [../launch/LAUNCH_DECISIONS.md](../launch/LAUNCH_DECISIONS.md) for every readiness decision. Every build uses the emailed code and nothing in the app is simulated; where this page says otherwise, the step-by-step wins.
 
 For the team shipping v1.0 to the App Store and Google Play. Related documents:
 - `store-listing.md`: listing copy and every policy-form answer.
@@ -24,7 +24,7 @@ Legend: ✅ done in the repo · ⬜ someone must do it (needs an account, a deci
 
 ## Done in this branch
 
-- ✅ **Real sign-in.** On the free plan: email + password, with a labelled simulation (code `123456`) standing in for the email check until an email sender exists. Once Blaze and an email provider exist, build with `--dart-define=EMAIL_CODE_LIVE=true` for the passwordless version: a 6-digit code is emailed and exchanged for a Firebase sign-in token, and account deletion needs no password (see `docs/launch/AFTER_BLAZE_UPGRADE.md`). The old any-code test login is gone. Firestore and Storage rules only let **verified** accounts create anything.
+- ✅ **Real sign-in.** A 6-digit code is emailed and exchanged for a Firebase sign-in token; there is no password and no simulated step. Firestore and Storage rules only let **verified** accounts create anything.
 - ✅ **Push notifications** (Cloud Functions in `functions/`): chat messages, missed calls, request accepted / released / cancelled / expired, two-sided donation confirmation prompts, nearby compatible donors on every new request (urgent alerts on a loud channel), and admin broadcasts to FCM topics.
 - ✅ **Ringing calls when the app is closed** (Android): a high-priority data push opens the native incoming-call screen with ringtone (flutter_callkit_incoming). Answer goes straight into the call; Decline tells the caller at once. iOS gets a time-sensitive "Incoming call" alert until PushKit + CallKit are added.
 - ✅ **Two-sided completion.** Donor taps "I donated" → their 90-day rest starts and history + certificate are written; the request becomes *completed* only when the requester also confirms (or an admin does). Enforced in the rules.
@@ -103,8 +103,7 @@ Not testable here: real push delivery, real calls between two phones, and the Go
    5. App content › **Foreground service** declaration: *Phone call* (see `store-listing.md`).
    6. App content › **App access**: choose "All or some functionality is restricted" and paste the sign-in instructions from the App Review notes in `store-listing.md`. **Free-plan build (the one to upload now):** the two review emails and their passwords. Reviewers can't read an email, so never use the emailed-code mode for review unless the fixed review code is seeded (`functions/scripts/seed-review-accounts.mjs`).
 6. **Two-phone checklist** on the internal-testing build (one phone signed in as a requester, one as a donor):
-   - [ ] **Free-plan build:** create an account with email + password → the labelled email check accepts `123456` (or Skip) → registration → phone check accepts `246810`. A wrong password is refused.
-   - [ ] **Emailed-code build (after Blaze, `EMAIL_CODE_LIVE=true`):** sign in with an email address → the 6-digit code arrives by email → entering it opens the app. A wrong code is refused, and a resent code arrives after the 30-second wait.
+   - [ ] **Sign-in:** sign in with an email address → the 6-digit code arrives by email → entering it opens the app. A wrong code is refused, and a resent code arrives after the 30-second wait.
    - [ ] Donor registers (mobile number, area by GPS and by "Pin on map").
    - [ ] Requester raises an urgent request → donor's phone gets a notification **with the app closed** (and the loud urgent alert if urgent alerts are on).
    - [ ] Donor accepts → requester gets "A donor accepted your request".

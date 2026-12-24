@@ -204,8 +204,7 @@ class _LoginCodeScreenState extends State<LoginCodeScreen> {
   }
 }
 
-/// Six digit boxes drawn over a single hidden TextField (the sign-in code
-/// and the development builds' simulated email check share it).
+/// Six digit boxes drawn over a single hidden TextField for the sign-in code.
 class CodeBoxes extends StatelessWidget {
   final TextEditingController controller;
   final FocusNode focusNode;

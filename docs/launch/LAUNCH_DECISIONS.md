@@ -24,7 +24,7 @@ Legend: **Built** = done in the code in this pass · **You** = owner/club action
 ## B. Sign-in, email check, phone check
 | ID | Decision | Status |
 |---|---|---|
-| B1 | **Option B, emailed 6-digit code** (owner, 2026-10-28), sent by Resend since 2026-12-24. Code complete; build with `EMAIL_CODE_LIVE=true` | Built; You: Resend account + key |
+| B1 | **Option B, emailed 6-digit code** (owner, 2026-10-28), sent by Resend since 2026-12-24. Live since 2026-12-25 and the only sign-in in every build | Live; You: sign in once on a phone |
 | B2 | Set `email_verified_required = true` after the store build signs in on 2 phones | You |
 | B3 | Simulated phone-code screen removed; the number is collected and never called "verified" | Built |
 | B4 | **Resend** (owner, 2026-12-24; Amazon SES before that) with DKIM, SPF and DMARC on raktabandhan.com; free up to 100 emails a day, then $20/month. Sender `no-reply@raktabandhan.com` is set in `functions/.env` | You |

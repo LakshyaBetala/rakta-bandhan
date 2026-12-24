@@ -12,7 +12,6 @@ import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart' show XFile;
 
-import 'features.dart';
 import 'geo_config.dart';
 import 'live_merge.dart';
 import 'edge.dart';
@@ -282,14 +281,10 @@ class Backend {
 
   // ------------------------------------------------------------ Sign-in
   //
-  // Two ways in, chosen at build time (features.dart):
-  //  - kEmailCodeLive: passwordless. A 6-digit code goes to the user's email
-  //    (requestLoginCode) and verifyLoginCode trades it for a Firebase custom
-  //    token — functions/src/login.ts, needs the Blaze plan.
-  //  - otherwise (free plan): email + password; the "check your email" step
-  //    after sign-up is a labelled simulation (EmailVerifyScreen).
-  // Firestore rules and the edge Worker accept both until the owner sets
-  // config/features.email_verified_required (isVerifiedUser in firestore.rules).
+  // Passwordless: a 6-digit code goes to the user's email (requestLoginCode)
+  // and verifyLoginCode trades it for a Firebase custom token
+  // (functions/src/login.ts). The mobile number is collected at registration
+  // and never checked, so nothing in the app may call it "verified".
 
   FirebaseFunctions get _functions => FirebaseFunctions.instanceFor(region: kFunctionsRegion);
 
@@ -316,44 +311,13 @@ class Backend {
     return cred.user!;
   }
 
-  /// Creates the account. No verification email is sent: until an email
-  /// sender exists the "check your email" step is a simulation
-  /// (EmailVerifyScreen) and the rules accept unproven addresses.
-  Future<User> signUpWithEmail(String email, String password) async {
-    final cred = await _auth.createUserWithEmailAndPassword(email: email.trim(), password: password);
-    _logEvent('sign_up', {'method': 'email'});
-    return cred.user!;
-  }
-
-  Future<User> signInWithEmail(String email, String password) async {
-    final cred = await _auth.signInWithEmailAndPassword(email: email.trim(), password: password);
-    _logEvent('login', {'method': 'email'});
-    return cred.user!;
-  }
-
-  Future<void> sendPasswordReset(String email) => _auth.sendPasswordResetEmail(email: email.trim());
-
-  /// Firebase wants a recent sign-in before deleting an account, so the
-  /// password is asked for again (free-plan sign-in only).
-  Future<void> reauthenticateWithPassword(String password) async {
-    final user = _auth.currentUser;
-    final email = user?.email;
-    if (user == null || email == null) return;
-    await user.reauthenticateWithCredential(EmailAuthProvider.credential(email: email, password: password));
-  }
-
   Future<void> signOut() => _auth.signOut();
 
-  /// Last step of account deletion: the sign-in account itself. With code
-  /// sign-in a function removes it (the user has no password to re-enter
-  /// for Firebase's recent-login rule); with password sign-in the app does
-  /// it after [reauthenticateWithPassword].
+  /// Last step of account deletion: the sign-in account itself. A function
+  /// removes it, because the user has no password to re-enter for Firebase's
+  /// recent-login rule.
   Future<void> deleteMyAuthAccount() async {
-    if (kEmailCodeLive) {
-      await _functions.httpsCallable('deleteMyAuthAccount').call<Map<String, dynamic>>();
-    } else {
-      await _auth.currentUser?.delete();
-    }
+    await _functions.httpsCallable('deleteMyAuthAccount').call<Map<String, dynamic>>();
   }
 
   /// Human wording for sign-in errors. The sign-in functions already send

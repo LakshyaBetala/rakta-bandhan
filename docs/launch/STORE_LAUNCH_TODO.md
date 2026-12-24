@@ -1,5 +1,7 @@
 # Store launch TODO: Google Play first, then the App Store
 
+> **Out of date for sign-in (2026-12-25):** the password sign-in and every simulated check described below are gone. All builds sign in with a real code sent by email; the phone number is collected and not checked. See [sign-in](SIGN_IN_AND_PHONE_VERIFICATION.md).
+
 **Give this file to a new session with:**
 > Read `docs/launch/STORE_LAUNCH_TODO.md`. Use the skills in `.claude/skills/` as it says. Work top to bottom. Stop at every **CONFIRM** and wait for me.
 

@@ -4,7 +4,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import 'backend.dart';
-import 'features.dart';
 import 'push_service.dart';
 import 'chat_service.dart';
 
@@ -64,14 +63,9 @@ class AccountService {
   /// - every chat message this user sent is deleted;
   /// - donation_history rows stay (they only hold the now-orphaned uid —
   ///   an anonymous count, not personal data).
-  ///
-  /// With password sign-in Firebase wants a recent sign-in before it lets
-  /// the app delete the account, so [password] is checked first, before
-  /// anything is removed.
-  Future<void> deleteMyAccount({String? password}) async {
+  Future<void> deleteMyAccount() async {
     final user = _auth.currentUser;
     if (user == null) return;
-    if (!kEmailCodeLive) await Backend.instance.reauthenticateWithPassword(password ?? '');
 
     final asRequester = await _db.collection('requests').where('requester_uid', isEqualTo: _uid).get();
     for (final doc in asRequester.docs) {

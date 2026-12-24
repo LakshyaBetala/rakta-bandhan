@@ -2,7 +2,7 @@
 // and requester_flow_test.dart). They drive the real app on an Android
 // emulator against the local Firebase emulators:
 //
-//   firebase emulators:start --project rakta-bandhan-india --only auth,firestore
+//   firebase emulators:start --project rakta-bandhan-india --only auth,firestore,functions
 //   bash tool/e2e_screenshots.sh              # donor side
 //   bash tool/e2e_screenshots.sh build/e2e_requester integration_test/requester_flow_test.dart
 //
@@ -136,9 +136,9 @@ String? fsString(Map<String, dynamic>? doc, String field) => doc?['fields']?[fie
 
 // ------------------------------------------------------------------- sign-up
 
-/// Free-plan sign-in, start to finish: create an account, pass the (simulated)
-/// email check, register a profile, then the consent and "Turn on alerts"
-/// screens. Ends on the main screen; returns the new account's uid.
+/// Sign-in, start to finish: ask for a code, read it back from the emulator
+/// (no email is sent there), register a profile, then the consent and "Turn on
+/// alerts" screens. Ends on the main screen; returns the new account's uid.
 Future<String> signUpAndRegister(
   WidgetTester t, {
   required String email,
@@ -146,17 +146,17 @@ Future<String> signUpAndRegister(
   required String bloodGroup,
   String phone = '9876543210',
 }) async {
-  await waitFor(t, find.text('New here? Create an account'), why: 'login screen');
+  await waitFor(t, find.text('Send me a code'), why: 'login screen');
   await snap(t, '01_login');
-  await tapWhenReady(t, find.text('New here? Create an account'));
-  await t.enterText(find.byType(TextField).at(0), email);
-  await t.enterText(find.byType(TextField).at(1), 'Passw0rd!e2e');
-  await tapWhenReady(t, find.widgetWithText(ElevatedButton, 'Create account'));
-  // The email check is a labelled simulation (code 123456); nothing is sent.
-  await waitFor(t, find.text('Check your email'), why: 'email check');
-  await snap(t, '02_email_check');
-  await t.enterText(find.byType(TextField).first, '123456');
-  await waitFor(t, find.text('Full name'), why: 'registration after the email check', timeout: const Duration(seconds: 60));
+  await t.enterText(find.byType(TextField).first, email);
+  await tapWhenReady(t, find.text('Send me a code'));
+  await waitFor(t, find.text('Verify and continue'), why: 'code screen', timeout: const Duration(seconds: 60));
+  await snap(t, '02_email_code');
+  // The emulated function keeps the code readable for tests (login.ts, dev_code).
+  int sentAt(Map<String, dynamic> d) => int.parse(d['fields']['last_sent_ms']['integerValue'] as String);
+  final newest = (await fsList('login_codes')).reduce((a, b) => sentAt(a) > sentAt(b) ? a : b);
+  await t.enterText(find.byType(TextField).first, fsString(newest, 'dev_code')!);
+  await waitFor(t, find.text('Full name'), why: 'registration after the code', timeout: const Duration(seconds: 60));
   expect(FirebaseAuth.instance.currentUser?.email, email);
 
   // Register near Chennai Central (the host fixes the GPS; fall back to the

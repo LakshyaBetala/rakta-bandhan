@@ -1,5 +1,7 @@
 # Rakta Bandhan: the complete guide
 
+> **Out of date for sign-in (2026-12-25):** the password sign-in and every simulated check described below are gone. All builds sign in with a real code sent by email; the phone number is collected and not checked. See [sign-in](launch/SIGN_IN_AND_PHONE_VERIFICATION.md).
+
 *A bond of humanity, tied by blood.*
 
 **Verified against:** `master` at `6e8edf7` (pull request #7 merged), 2026-10-05.

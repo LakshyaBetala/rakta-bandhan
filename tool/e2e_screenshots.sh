@@ -5,7 +5,7 @@
 # Prerequisites:
 #   - an Android emulator running (adb devices shows emulator-5554)
 #   - Firebase emulators running for the app's project:
-#       firebase emulators:start --project rakta-bandhan-india --only auth,firestore
+#       firebase emulators:start --project rakta-bandhan-india --only auth,firestore,functions
 #
 # Usage: bash tool/e2e_screenshots.sh [output-dir] [test-file]
 set -u

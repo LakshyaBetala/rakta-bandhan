@@ -119,7 +119,7 @@ node scripts/strip-names.mjs --project rakta-bandhan-india --yes-live --apply   
 
 **1.9 Build the release** (bump `version:` in `pubspec.yaml` *and* `kBuildNumber` in `lib/app_info.dart` for every upload):
 ```
-flutter build appbundle --release --dart-define=EMAIL_CODE_LIVE=true --dart-define=GOOGLE_MAPS=true --dart-define=LOCATIONIQ_KEY=<key>
+flutter build appbundle --release --dart-define=GOOGLE_MAPS=true --dart-define=LOCATIONIQ_KEY=<key>
 ```
 Never add `SHOW_ERRORS`. Output: `build/app/outputs/bundle/release/app-release.aab`. For phone testing before Play is ready, build the same command with `apk` instead of `appbundle` and install it directly.
 

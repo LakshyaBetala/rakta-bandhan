@@ -19,7 +19,7 @@ const SWITCHES: { key: Key; title: string; what: string; warning: string }[] = [
     what:
       'Only accounts that proved their email (the emailed sign-in code or a verified address) can create or change data. Off, any signed-in, non-anonymous account can.',
     warning:
-      'Turn this on only after the emailed sign-in code is live (Blaze). While the email check is a simulation nobody has a proven email, so every member would lose the ability to post requests, photos and stories.',
+      'Turn this on once members have the app version that signs in with an emailed code. Someone still signed in with an old password account has no proven email, so they could not post requests, photos or stories until they sign in again.',
   },
   {
     key: 'phone_required',

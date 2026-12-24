@@ -104,7 +104,7 @@ Deploy Hosting first; see the README. The pages come from the in-app text.
 
 ## Google Play — App access (paste into App content › App access)
 
-Choose "All or some functionality is restricted". The store build signs in with an emailed 6-digit code (`EMAIL_CODE_LIVE=true`). Paste:
+Choose "All or some functionality is restricted". The store build signs in with an emailed 6-digit code. Paste:
 
 > The app has no passwords: you sign in with a 6-digit code sent by email. For these two review addresses no email is sent; enter the fixed code `<REVIEW_CODE>` on the code screen.
 > - Requester: `<REVIEW_EMAIL_A>`

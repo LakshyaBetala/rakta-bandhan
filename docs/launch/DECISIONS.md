@@ -16,3 +16,9 @@
 - The store build signs in with the emailed 6-digit code (`EMAIL_CODE_LIVE=true`), sent through Resend over the `SMTP_URL` secret; the domain is bought on GoDaddy. The simulated phone-code screen is removed; phone verification follows in v1.1 (Truecaller, then WhatsApp OTP).
 - Urgent requests ring opted-in donors (~6 s, two cycles); everything else is a normal push, silent at night for normal requests.
 - The owner asked the agent to answer the readiness checklist itself; every answer is in [LAUNCH_DECISIONS.md](LAUNCH_DECISIONS.md), with the club-only questions at its end. Chennai Capital Trust was removed from the legal text pending the owner's confirmation (C3).
+
+# Owner decisions, 2026-12-24 and 25
+
+- Sign-in emails go out through Resend from `no-reply@raktabandhan.com`; the public contact address stays raktabandhan2026@gmail.com.
+- All demo sign-in is removed: no password mode, no `123456`, no `EMAIL_CODE_LIVE` build flag.
+- At the owner's request the agent brought the live Firebase project up to `master`: all 15 functions, the Firestore rules (they were from 4 October) and 3 missing indexes. `verifyLoginCode` and `deleteMyAuthAccount` were answering 403 to the app and were re-created.

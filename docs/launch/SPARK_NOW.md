@@ -1,5 +1,7 @@
 # Spark now (free Firebase plan)
 
+> **Out of date for sign-in (2026-12-25):** the password sign-in and every simulated check described below are gone. All builds sign in with a real code sent by email; the phone number is collected and not checked. See [sign-in](SIGN_IN_AND_PHONE_VERIFICATION.md).
+
 The app is built to run for real on the free plan. This page says what is real, what is simulated, what needs Blaze, and the few things only the owner can do.
 
 Status: the Cloudflare Worker is deployed (2026-10-02), see [build status](BUILD_STATUS.md). Owner choice: no Firebase service-account key on Cloudflare. See [decisions](DECISIONS.md).

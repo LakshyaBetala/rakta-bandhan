@@ -230,7 +230,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       );
       if (!mounted) return;
       setState(() => _isSubmitting = false);
-      // The number is kept as typed; nothing checks it (see features.dart).
+      // The number is kept as typed; nothing checks it (see Backend, Sign-in).
       Navigator.push(
         context,
         MaterialPageRoute(builder: (context) => const ConsentScreen()),
