@@ -1,0 +1,215 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import President from '../components/President.astro';
+import Next from '../components/Next.astro';
+import Sources from '../components/Sources.astro';
+import { CLUB_URL, SOURCES } from '../lib/club';
+
+const years: [when: string, what: string, more: string][] = [
+  ['1992', 'The club is chartered', 'It has met in Chennai ever since, and is part of Rotary International District 3233.'],
+  ['July 2024', 'Its first woman president', 'Rtn. Radhika Dhruv is installed as the 33rd president. On the same evening 41 people join, and a club of 10 becomes a club of 51.'],
+  ['January 2025', 'Carry your own cloth bag', 'On Republic Day, thousands of school students in T. Nagar take a pledge with the club to give up plastic bags.'],
+  ['July 2026', 'Its youngest president', 'Rtn. CA Adarsh Betala takes office at 27 and opens the 35th year with 35 service projects. Rakta Bandhan is one of the five that lead it.'],
+];
+const people = [
+  ['Rtn. Bindhya S', 'Club Secretary, 2026-27'],
+  ['PHF Rtn. Radhika Dhruv', '33rd president of the club. Rakta Bandhan was her idea'],
+  ['Rtn. Shriram Duvvuri', 'District Governor, Rotary International District 3233'],
+];
+---
+
+<Base
+  title="Rotary Club of Madras Cosmos, the club behind Rakta Bandhan"
+  description="A Rotary club in Chennai since 1992, now in its 35th year. Meet its president, Rtn. CA Adarsh Betala, and the people who run Rakta Bandhan."
+  type="AboutPage"
+  crumbs={[['The club', '/club']]}
+>
+  <PageHero
+    tone="ember"
+    shape="wide"
+    title="Rotary Club of Madras Cosmos"
+    lead="Friends and neighbours in Chennai who give their time to other people’s problems. They have done it since 1992, and they manage Rakta Bandhan."
+    grid={[17, 3]}
+    gold={[25]}
+    caption="In July 2024 the club grew to 51 people, so here are 51 dots on one line. The gold one stands for its president, Rtn. CA Adarsh Betala."
+  />
+
+  <President />
+
+  <section class="wrap people section" aria-labelledby="people">
+    <h2 class="display" id="people">The people beside him</h2>
+    <ul class="others">
+      {people.map(([name, role]) => <li><h3>{name}</h3><p>{role}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="section sand">
+    <div class="wrap">
+      <h2 class="display">Thirty-five years on one thread</h2>
+      <ol class="years">
+        {years.map(([when, what, more]) => (
+          <li>
+            <p class="when">{when}</p>
+            <div>
+              <h3>{what}</h3>
+              <p>{more}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap join">
+      <h2 class="display">Come to a meeting</h2>
+      <div>
+        <p>The club meets on Thursdays at 7 pm in Mahalingapuram, near Nungambakkam. Check <a href={CLUB_URL} rel="noopener">the club’s own page</a> for the address and any change before you travel.</p>
+        <p>Rotary is a worldwide network of clubs like this one. Its motto is Service Above Self, and you do not need to be a member to help.</p>
+        <div class="actions">
+          <a class="btn" href="/partner">Work with us</a>
+          <a class="btn quiet" href={SOURCES.instagram.url} rel="noopener">See the club on Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Sources list={[SOURCES.club, SOURCES.mission, SOURCES.radhika, SOURCES.bags, SOURCES.instagram]} />
+  <Next href="/mission-35" title="Mission 35" text="One year, thirty-five projects. See where Rakta Bandhan sits among them." />
+</Base>
+
+<style>
+  .people h2 {
+    margin-bottom: 12px;
+  }
+
+  .others {
+    margin-top: 20px;
+  }
+
+  .others li {
+    padding-block: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  h3 {
+    font: 600 clamp(1.5rem, 3.2vw, 2.5rem) / 1.15 var(--serif);
+    letter-spacing: -0.015em;
+  }
+
+  .others p {
+    margin-top: 4px;
+    color: var(--ink-2);
+  }
+
+  .years {
+    display: grid;
+    gap: 40px;
+    margin-top: 48px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .years li {
+    position: relative;
+    padding-left: 34px;
+  }
+
+  .years li::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    bottom: -60px;
+    left: 7px;
+    width: var(--thread);
+    background: var(--red);
+  }
+
+  .years li:last-child::before {
+    display: none;
+  }
+
+  .years li::after {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 0;
+    width: 17px;
+    height: 17px;
+    border: var(--thread) solid var(--red);
+    border-radius: 50%;
+    background: var(--sand);
+  }
+
+  .years li:last-child::after {
+    background: var(--red);
+  }
+
+  .when {
+    color: var(--red);
+    font: 600 clamp(2.25rem, 5.4vw, 4.5rem) / 1.05 var(--serif);
+    letter-spacing: -0.03em;
+  }
+
+  .years div {
+    margin-top: 6px;
+  }
+
+  .years div p {
+    max-width: 48ch;
+    margin-top: 6px;
+    color: var(--ink-2);
+    font-size: 1.125rem;
+  }
+
+  .join p {
+    max-width: 48ch;
+    margin-top: 16px;
+    font-size: 1.1875rem;
+  }
+
+  .actions {
+    margin-top: 26px;
+  }
+
+  @media (min-width: 900px) {
+    .others li {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      align-items: baseline;
+      gap: 40px;
+    }
+
+    .years {
+      gap: 64px;
+      margin-top: 72px;
+    }
+
+    .years li {
+      display: grid;
+      grid-template-columns: 5fr 6fr;
+      gap: 72px;
+      padding-left: 56px;
+    }
+
+    .years li::before {
+      top: 34px;
+      bottom: -100px;
+    }
+
+    .years li::after {
+      top: 26px;
+    }
+
+    .join {
+      display: grid;
+      grid-template-columns: 5fr 6fr;
+      gap: 72px;
+    }
+
+    .join p:first-child {
+      margin-top: 6px;
+    }
+  }
+</style>

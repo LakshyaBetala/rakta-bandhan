@@ -36,7 +36,7 @@
   .knot {
     width: 100%;
     max-width: none;
-    height: 300px;
+    height: 256px;
     overflow: visible;
   }
 
@@ -54,8 +54,13 @@
     stroke-linecap: butt;
   }
 
+  h2 {
+    font-size: clamp(2.5rem, 6.2vw, 5rem);
+    line-height: 1.03;
+  }
+
   .words {
-    max-width: 44rem;
+    max-width: 52rem;
     margin-inline: auto;
     padding-top: 28px;
     text-align: center;
@@ -74,7 +79,7 @@
 
   @media (min-width: 900px) {
     .knot {
-      height: 340px;
+      height: 312px;
     }
   }
 </style>

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import { APP_IS_LIVE, EMAIL, mailto } from '../lib/site';
 
 const questions: [string, string][] = [
@@ -21,9 +22,10 @@ const questions: [string, string][] = [
   type="ContactPage"
   crumbs={[['Help and contact', '/support']]}
 >
-  <div class="page wrap">
-    <h1>Help and contact</h1>
+  <PageHero title="Help and contact" grid={[3, 2]} compact>
     <p class="lead">For blood in an emergency, go to <a href="/need-blood">Need blood now</a>. For everything else, start here.</p>
+  </PageHero>
+  <div class="page wrap after">
 
     <div class="grid">
       <div class="questions">

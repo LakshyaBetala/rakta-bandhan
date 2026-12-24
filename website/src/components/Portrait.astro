@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/adarsh.webp';
+
+/** The president among the club's people: larger than the rest, on the site's red. */
+---
+
+<div class="card">
+  <Image src={portrait} alt="Adarsh Betala in a dark suit and red tie, wearing his Rotary President 2026-27 badge" widths={[360, 560, 928]} sizes="(min-width: 900px) 460px, 90vw" />
+  <div class="words">
+    <h3><span>Rtn. CA</span> Adarsh Betala</h3>
+    <p class="role">President, 2026-27</p>
+    <p>Installed at 27, he is the youngest president in the club’s history. He opened its 35th year with Mission 35, and he leads Rakta Bandhan day to day.</p>
+  </div>
+</div>
+
+<style>
+  .card {
+    display: grid;
+    align-items: end;
+    overflow: clip;
+    border-radius: var(--radius-lg);
+    background: var(--red);
+    color: var(--on-ember);
+  }
+
+  img {
+    width: min(100%, 460px);
+    margin: 36px auto 0;
+  }
+
+  .words {
+    position: relative;
+    padding: 28px 24px 32px;
+    background: var(--red);
+  }
+
+  h3 {
+    font: 600 clamp(3rem, 7.4vw, 6rem) / 0.92 var(--serif);
+    letter-spacing: -0.03em;
+  }
+
+  h3 span {
+    display: block;
+    margin-bottom: 0.5em;
+    font-size: 1.375rem;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  p {
+    max-width: 42ch;
+  }
+
+  .role {
+    margin-block: 22px 8px;
+    font: 600 1.375rem/1.3 var(--serif);
+  }
+
+  @media (min-width: 900px) {
+    .card {
+      grid-template-columns: 5fr 7fr;
+    }
+
+    .words {
+      padding: 48px 48px 52px 24px;
+    }
+  }
+</style>

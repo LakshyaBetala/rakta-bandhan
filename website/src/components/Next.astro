@@ -1,0 +1,94 @@
+---
+/** The last thing on each story page: the way to the next one, along the thread. */
+interface Props {
+  href: string;
+  title: string;
+  text: string;
+}
+const { href, title, text } = Astro.props;
+---
+
+<a class="next" href={href}>
+  <span class="wrap">
+    <span class="text">{text}</span>
+    <span class="row">
+      <span class="title">{title}</span>
+      <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20C25 20 30 34 50 27S80 20 100 20" /></svg>
+      <svg class="tip" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l9 9-9 9" /></svg>
+    </span>
+  </span>
+</a>
+
+<style>
+  .next {
+    display: block;
+    padding-block: clamp(52px, 7vw, 96px);
+    background: var(--red);
+    color: var(--on-ember);
+    text-decoration: none;
+  }
+
+  .next:focus-visible {
+    outline-color: var(--gold);
+    outline-offset: -8px;
+  }
+
+  .wrap,
+  .text {
+    display: block;
+  }
+
+  .text {
+    max-width: 40ch;
+    font-size: 1.1875rem;
+    line-height: 1.45;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    margin-top: 14px;
+  }
+
+  .title {
+    font: 600 clamp(2.5rem, 7.4vw, 6.25rem) / 1 var(--serif);
+    letter-spacing: -0.03em;
+  }
+
+  svg {
+    flex: 1 1 30px;
+    min-width: 24px;
+    height: 60px;
+    margin-left: clamp(14px, 3vw, 40px);
+    overflow: visible;
+    transform-origin: 0 50%;
+    transition: transform 420ms var(--ease);
+  }
+
+  .tip {
+    flex: none;
+    width: 26px;
+    min-width: 26px;
+    height: 26px;
+    margin-left: -13px;
+  }
+
+  path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  @media (hover: hover) {
+    .next:hover svg:not(.tip) {
+      transform: scaleY(0.05);
+    }
+
+    .next:hover .tip {
+      transform: translateX(10px);
+    }
+  }
+</style>

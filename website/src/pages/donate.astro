@@ -1,0 +1,236 @@
+---
+import Base from '../layouts/Base.astro';
+import Kolam from '../components/Kolam.astro';
+import Loom from '../components/Loom.astro';
+import Next from '../components/Next.astro';
+import Sources from '../components/Sources.astro';
+import { appLink } from '../lib/site';
+
+const basics = [
+  ['18 to 65', 'years old. If it is your first time, not over 60.'],
+  ['45 kg', 'or more in weight.'],
+  ['12.5 g/dl', 'of haemoglobin or more. They check it on the spot.'],
+  ['350 ml', 'is what they take. It may be 450 if you weigh 55 kg or more.'],
+  ['10 minutes', 'at most, usually, with the needle in.'],
+];
+const day = [
+  ['Eat first', 'Have a proper meal and drink water. Never donate while fasting.'],
+  ['Answer honestly', 'They ask everyone the same health questions. Your answers are private.'],
+  ['Get checked', 'Weight, blood pressure, pulse and one drop of blood.'],
+  ['Give', 'You lie back and feel a pinch. Then you wait.'],
+  ['Stay a while', 'Have the snack, even if you feel fine.'],
+];
+---
+
+<Base
+  title="Give blood in Chennai: who can donate | Rakta Bandhan"
+  description="Find who your blood group can help, check whether you can donate under Indian rules, and see what the day is like."
+  crumbs={[['Give blood', '/donate']]}
+>
+  <div class="page wrap intro">
+    <h1>Someone out there needs your group</h1>
+    <p class="lead">Tap your drop in the top row. The threads that pull tight lead to everyone who could receive your red cells.</p>
+  </div>
+  <div class="wrap loom-wrap"><Loom /></div>
+
+  <section class="section sand">
+    <div class="wrap">
+      <h2 class="display">Can you give?</h2>
+      <dl class="basics">
+        {basics.map(([n, t]) => <div><dt>{n}</dt><dd>{t}</dd></div>)}
+      </dl>
+      <p class="more">A cold, a new tattoo or a recent vaccine can mean waiting. <a href="/blog/can-i-donate-blood-india">See every rule in plain words</a>. The doctor at the blood centre makes the final decision.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap day">
+      <h2 class="display">What the day is like</h2>
+      <ol>
+        {day.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section ember">
+    <div class="wrap rest">
+      <div>
+        <h2 class="display">Then you rest</h2>
+        <p>Men can give again after <strong>90 days</strong>. Women should wait <strong>120</strong>. Your body needs that time to make new red cells, and <a href="/blog/how-often-can-you-donate-blood">this is why the gap differs</a>.</p>
+        <div class="actions">
+          <a class="btn light" href="/blood-banks-chennai#donate">Where to give in Chennai</a>
+          <a class="btn line" href={appLink.href}>{appLink.label}</a>
+        </div>
+      </div>
+      <figure>
+        <Kolam cols={10} rows={9} gold={[89]} scroll />
+        <figcaption>Ninety dots for ninety days. On the gold one, you can give again.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <Sources
+    list={[
+      { name: 'Directorate General of Health Services, Guidelines for Voluntary Blood Donation', url: 'https://dghs.mohfw.gov.in/uploads/assets/LObdj4B2n7cnlXdHGOqgsP47FOkbuWeyLU3Vt6u0.pdf' },
+      { name: 'CDSCO, donor criteria, G.S.R. 166(E), 11 March 2020', url: 'https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadBloodBank/Guidelines_for_blood_bank-merged-with-GSR-166E-dated-11.03.2020.pdf' },
+    ]}
+  />
+  <Next href="/club" title="The club" text="An app does not run itself. These are the people in Chennai who look after it." />
+</Base>
+
+<style>
+  .intro {
+    display: grid;
+    gap: 20px 56px;
+    padding-bottom: 32px;
+  }
+
+  .intro h1 {
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+  }
+
+  .loom-wrap {
+    padding-bottom: 56px;
+  }
+
+  .basics {
+    margin-top: 44px;
+  }
+
+  .basics div {
+    padding-block: 18px;
+    border-top: 1px solid #dccbb5;
+  }
+
+  dt {
+    color: var(--red);
+    font: 600 clamp(3rem, 9vw, 7.5rem) / 0.95 var(--serif);
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+  }
+
+  dd {
+    max-width: 30ch;
+    margin-top: 6px;
+    font-size: 1.1875rem;
+    line-height: 1.4;
+  }
+
+  .more {
+    max-width: 56ch;
+    margin-top: 28px;
+  }
+
+  .day ol {
+    display: grid;
+    gap: 28px;
+    margin-top: 36px;
+    padding: 0 0 0 30px;
+    border-left: var(--thread) solid var(--red);
+    list-style: none;
+  }
+
+  h3 {
+    position: relative;
+    font: 600 clamp(1.625rem, 3.2vw, 2.5rem) / 1.15 var(--serif);
+    letter-spacing: -0.015em;
+  }
+
+  /* A knot on the thread. */
+  h3::before {
+    content: '';
+    position: absolute;
+    top: 0.32em;
+    left: -40px;
+    width: 17px;
+    height: 17px;
+    border: var(--thread) solid var(--red);
+    border-radius: 50%;
+    background: var(--ground);
+  }
+
+  .day p {
+    max-width: 44ch;
+    margin-top: 4px;
+    color: var(--ink-2);
+    font-size: 1.125rem;
+  }
+
+  .rest {
+    display: grid;
+    gap: 48px;
+  }
+
+  figcaption {
+    margin-top: 16px;
+  }
+
+  .ember {
+    --kolam: #f0705f;
+    --dot: var(--on-ember);
+    margin-bottom: 48px;
+    background: var(--ember);
+    color: var(--on-ember);
+  }
+
+  .ember a:not(.btn) {
+    text-decoration-color: var(--gold);
+  }
+
+  .rest p {
+    max-width: 32ch;
+    margin-top: 20px;
+    font: 500 clamp(1.375rem, 2.2vw, 1.75rem) / 1.4 var(--serif);
+  }
+
+  strong {
+    color: var(--gold);
+  }
+
+  .actions {
+    margin-top: 30px;
+  }
+
+  @media (min-width: 900px) {
+    .intro {
+      grid-template-columns: 7fr 4fr;
+      align-items: end;
+    }
+
+    .basics div {
+      display: grid;
+      grid-template-columns: 7fr 4fr;
+      align-items: baseline;
+      gap: 56px;
+      padding-block: 14px 22px;
+    }
+
+    .day,
+    .rest {
+      display: grid;
+      grid-template-columns: 5fr 6fr;
+      align-items: start;
+      gap: 72px;
+    }
+
+    .rest {
+      align-items: center;
+    }
+
+    .day h2 {
+      position: sticky;
+      top: 130px;
+    }
+
+    .day ol {
+      gap: 48px;
+      margin-top: 10px;
+    }
+
+    .rest p {
+      margin-top: 6px;
+    }
+  }
+</style>

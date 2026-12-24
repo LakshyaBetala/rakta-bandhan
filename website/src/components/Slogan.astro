@@ -1,0 +1,57 @@
+---
+import Kolam from './Kolam.astro';
+import { GROUPS, show } from '../lib/blood';
+---
+
+<section class="slogan">
+  <div class="wrap">
+    <h2>A bond of humanity, tied by blood.</h2>
+  </div>
+  <div class="band"><Kolam cols={8} rows={1} labels={GROUPS.map((g) => show(g))} scroll /></div>
+  <div class="wrap foot">
+    <p>Outside homes in Chennai, people draw a kolam: one line around many dots, with no loose end. Here the dots are the eight blood groups, and the line is anyone who decides to give.</p>
+    <a class="btn line" href="/vision">What we stand for</a>
+  </div>
+</section>
+
+<style>
+  .slogan {
+    --kolam: #f0705f;
+    --dot: var(--on-ember);
+    overflow: clip;
+    padding-block: var(--section);
+    background: var(--ember);
+    color: var(--on-ember);
+  }
+
+  h2 {
+    max-width: 8.5em;
+    font-size: clamp(3.25rem, 10.4vw, 9.5rem);
+    line-height: 0.93;
+    letter-spacing: -0.035em;
+  }
+
+  .band {
+    margin-block: clamp(44px, 6vw, 88px);
+    padding-inline: 8px;
+  }
+
+  .foot {
+    display: grid;
+    gap: 28px 72px;
+    justify-items: start;
+  }
+
+  .foot p {
+    max-width: 46ch;
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+
+  @media (min-width: 900px) {
+    .foot {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+  }
+</style>

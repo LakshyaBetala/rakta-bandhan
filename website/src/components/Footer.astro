@@ -6,6 +6,7 @@ const groups = [
     title: 'Blood',
     links: [
       ['Need blood now', '/need-blood'],
+      ['Give blood', '/donate'],
       ['Blood banks in Chennai', '/blood-banks-chennai'],
       ['Who can give blood to whom', '/blog/who-can-give-blood-to-whom'],
       ['Who can donate blood', '/blog/can-i-donate-blood-india'],
@@ -16,7 +17,10 @@ const groups = [
     title: 'Rakta Bandhan',
     links: [
       ['About', '/about'],
-      ['How it works', '/#how'],
+      ['How it works', '/how-it-works'],
+      ['Vision and mission', '/vision'],
+      ['The club', '/club'],
+      ['Mission 35', '/mission-35'],
       ['Partner with us', '/partner'],
       ['Help and contact', '/support'],
     ],
@@ -58,17 +62,29 @@ const groups = [
       A service project of Madras Cosmos Charitable Trust, Chennai, managed by Rotary Club of Madras Cosmos, with support from Rotary International District 3233. Write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
     </p>
   </div>
+  <p class="wordmark" aria-hidden="true">Rakta Bandhan</p>
 </footer>
 
 <style>
   .site-footer {
-    padding-block: 56px 40px;
-    background: var(--sand);
+    padding-top: clamp(56px, 8vw, 104px);
+    overflow: clip;
+    background: var(--ember);
+    color: var(--on-ember);
+  }
+
+  a {
+    text-decoration-color: var(--gold);
+  }
+
+  :focus-visible {
+    outline-color: var(--gold);
   }
 
   .emergency {
-    max-width: 30em;
-    font: 500 clamp(1.25rem, 2.2vw, 1.5rem) / 1.4 var(--serif);
+    max-width: 24em;
+    font: 500 clamp(1.5rem, 3.2vw, 2.5rem) / 1.25 var(--serif);
+    letter-spacing: -0.012em;
   }
 
   .emergency a {
@@ -77,11 +93,9 @@ const groups = [
 
   .groups {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
-    gap: 32px;
-    margin-block: 44px;
-    padding-top: 32px;
-    border-top: 1px solid var(--border);
+    grid-template-columns: 1fr 1fr;
+    gap: 36px 20px;
+    margin-block: clamp(48px, 7vw, 88px) 44px;
   }
 
   h2 {
@@ -92,18 +106,36 @@ const groups = [
 
   .links a {
     display: inline-block;
-    padding-block: 6px;
-    color: var(--ink-2);
+    padding-block: 7px;
+    color: var(--on-ember-2);
+    line-height: 1.35;
     text-decoration: none;
   }
 
   .links a:hover {
-    color: var(--ink);
+    color: var(--on-ember);
     text-decoration: underline;
-    text-decoration-color: var(--red);
+    text-decoration-color: var(--gold);
   }
 
   .small {
     max-width: 62ch;
+    color: var(--on-ember-2);
+  }
+
+  /* The name, edge to edge, standing on the bottom of the page. */
+  .wordmark {
+    margin-top: clamp(40px, 6vw, 72px);
+    color: var(--gold);
+    font: 600 14.2vw/0.76 var(--serif);
+    letter-spacing: -0.04em;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 720px) {
+    .groups {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 </style>

@@ -19,9 +19,10 @@ export const appLink = APP_IS_LIVE
     };
 
 export const nav = [
-  { label: 'How it works', href: '/#how' },
+  { label: 'How it works', href: '/how-it-works' },
+  { label: 'Give blood', href: '/donate' },
   { label: 'Blood banks', href: '/blood-banks-chennai' },
-  { label: 'Blog', href: '/blog' },
+  { label: 'The club', href: '/club' },
   { label: 'About', href: '/about' },
 ];
 

@@ -1,111 +1,117 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Portrait from '../components/Portrait.astro';
+import Next from '../components/Next.astro';
 import hands from '../assets/hands.png';
 ---
 
 <Base
   title="About Rakta Bandhan, a Rotary club project in Chennai"
-  description="Why a Rotary club in Chennai built a free blood donor app, who runs it, who pays for it, and what the name means."
+  description="Why a Rotary club in Chennai built a free blood donor app, who leads it, who pays for it, and what the name means."
   type="AboutPage"
   crumbs={[['About', '/about']]}
 >
-  <div class="page wrap">
-    <div class="top">
-      <div>
-        <h1>Two strangers, one bond</h1>
-        <p class="lead">
-          <em>Rakta</em> means blood. <em>Bandhan</em> means bond. When you give blood to someone you have never met, that is the bond we mean.
-        </p>
-      </div>
-      <Image src={hands} alt="Two hands joined by a red thread that forms a heart" width={560} densities={[1, 2]} loading="eager" />
-    </div>
+  <PageHero title="Two strangers, one bond">
+    <p class="lead"><em>Rakta</em> means blood. <em>Bandhan</em> means bond. When you give blood to someone you have never met, that is the bond we mean.</p>
+    <Image slot="art" src={hands} alt="Two hands joined by a red thread that forms a heart" width={620} densities={[1, 2]} loading="eager" />
+  </PageHero>
 
-    <div class="rows">
-      <section>
-        <h2>Why we built it</h2>
-        <div>
-          <p>Food and groceries arrive in minutes. A family looking for a blood donor can still spend hours forwarding messages and calling numbers that no longer work.</p>
-          <p>PHF Rtn. Radhika Dhruv, Immediate Past President of Rotary Club of Madras Cosmos, thought reaching a donor should be faster than that. The idea became Rakta Bandhan. She has also paid for most of the app’s development.</p>
-        </div>
-      </section>
-      <section>
-        <h2>What it does</h2>
-        <div>
-          <p>You ask once. Available donors near the hospital with a compatible group are alerted. The first to accept is your match, and you agree the rest by chat or call inside the app.</p>
-          <p>It does not replace the hospital. We do not collect, store, test or sell blood, and we cannot promise that a donor will accept.</p>
-        </div>
-      </section>
-      <section>
-        <h2>Who runs it</h2>
-        <div>
-          <p>Rakta Bandhan is a not-for-profit service project of Madras Cosmos Charitable Trust in Chennai. It is managed by Rotary Club of Madras Cosmos, with support from Rotary International District 3233.</p>
-          <p>It is free for people who need blood and people who give it. There are no paid requests and no paid donors.</p>
-        </div>
-      </section>
-      <section>
-        <h2>Where we are now</h2>
-        <div>
-          <p>The Android app is being prepared for Google Play. We start in Chennai, then open in other cities as clubs and hospitals join. An iPhone app follows later.</p>
-          <div class="actions">
-            <a class="btn" href="/partner">Partner with us</a>
-            <a class="btn quiet" href="/support">Ask us something</a>
-          </div>
-        </div>
-      </section>
+  <section class="section sand">
+    <div class="wrap story">
+      <h2 class="display">It began with a delivery</h2>
+      <div>
+        <p class="big">Food and groceries arrive in minutes. A family looking for a blood donor can still spend hours forwarding messages and calling numbers that no longer work.</p>
+        <p>PHF Rtn. Radhika Dhruv, Immediate Past President of Rotary Club of Madras Cosmos, thought reaching a donor should be faster than that. The idea became Rakta Bandhan. She has also paid for most of the app’s development.</p>
+        <p>So you ask once. Available donors near the hospital with a compatible group are alerted, and the first to accept is your match.</p>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <section class="wrap leads">
+    <h2 class="display">Who leads it now</h2>
+    <Portrait />
+  </section>
+
+  <section class="section">
+    <div class="wrap story">
+      <h2 class="display">Run for people, not for money</h2>
+      <div>
+        <p class="big">There are no paid requests and no paid donors. It is free for people who need blood and people who give it.</p>
+        <p>Rakta Bandhan is a not-for-profit service project of Madras Cosmos Charitable Trust in Chennai. It is managed by <a href="/club">Rotary Club of Madras Cosmos</a>, with support from Rotary International District 3233. It is one of the five projects that lead the club’s <a href="/mission-35">Mission 35</a>.</p>
+        <p>It does not replace the hospital. We do not collect, store, test or sell blood, and we cannot promise that a donor will accept.</p>
+        <p>The Android app is being prepared for Google Play. We start in Chennai, then open in other cities as clubs and hospitals join. An iPhone app follows later.</p>
+        <div class="actions">
+          <a class="btn" href="/partner">Partner with us</a>
+          <a class="btn quiet" href="/support">Ask us something</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Next href="/vision" title="Our vision" text="That is how it began. This is where it is going." />
 </Base>
 
 <style>
-  .top {
-    display: grid;
-    align-items: center;
-    gap: 32px 72px;
+  .lead {
+    max-width: 36ch;
+    margin-top: 22px;
+    font-size: 1.25rem;
   }
 
-  .top img {
+  img {
     width: 100%;
-    max-width: 460px;
+    max-width: 620px;
     margin-inline: auto;
     mix-blend-mode: multiply;
   }
 
-  .rows {
-    margin-top: clamp(40px, 6vw, 72px);
+  .leads {
+    padding-top: var(--section);
   }
 
-  section {
+  .leads h2 {
+    margin-bottom: 32px;
+  }
+
+  .story > div {
     display: grid;
-    gap: 14px 72px;
-    padding-block: 36px;
-    border-top: 1px solid var(--border);
-  }
-
-  h2 {
-    font-size: clamp(1.625rem, 2.8vw, 2.125rem);
-  }
-
-  section p {
-    max-width: 60ch;
-  }
-
-  p + p {
-    margin-top: 12px;
-  }
-
-  .actions {
+    gap: 18px;
     margin-top: 24px;
   }
 
+  .story p {
+    max-width: 54ch;
+    font-size: 1.125rem;
+  }
+
+  .story .big {
+    max-width: 26em;
+    margin-bottom: 8px;
+    font: 500 clamp(1.5rem, 2.6vw, 2.125rem) / 1.3 var(--serif);
+    letter-spacing: -0.01em;
+  }
+
+  .actions {
+    margin-top: 12px;
+  }
+
   @media (min-width: 900px) {
-    .top {
-      grid-template-columns: 7fr 5fr;
+    .story {
+      display: grid;
+      grid-template-columns: 5fr 6fr;
+      gap: 72px;
+      align-items: start;
     }
 
-    section {
-      grid-template-columns: 4fr 7fr;
-      padding-block: 44px;
+    .story h2 {
+      position: sticky;
+      top: 120px;
+    }
+
+    .story > div {
+      margin-top: 8px;
     }
   }
 </style>

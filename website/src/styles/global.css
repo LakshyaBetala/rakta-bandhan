@@ -204,6 +204,18 @@ select {
   }
 }
 
+/* On the dark red. */
+.btn.light {
+  border-color: var(--on-ember);
+  background: var(--on-ember);
+  color: var(--red-dark);
+}
+
+.btn.line {
+  border-color: var(--on-ember-2);
+  background: transparent;
+}
+
 .btn:focus-visible {
   border-radius: var(--radius);
 }
@@ -303,6 +315,13 @@ select {
   }
 }
 
+/* Pages dissolve into each other instead of cutting. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 /* Inner pages */
 .page {
   padding-block: clamp(36px, 6vw, 72px) var(--section);
@@ -310,7 +329,18 @@ select {
 
 .page h1 {
   max-width: 15em;
-  font-size: clamp(2.375rem, 5.4vw, 4rem);
+  font-size: clamp(2.625rem, 6.2vw, 5rem);
+}
+
+/* The large heading of a section. */
+.display {
+  font-size: clamp(2.375rem, 5.4vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.page.after {
+  padding-top: 12px;
 }
 
 .page h1 + .lead {

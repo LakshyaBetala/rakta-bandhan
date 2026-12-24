@@ -17,3 +17,24 @@ export function threadPath(i: number, j: number, pull = 0): string {
 }
 
 export const DROP = 'M20 1C26 13 37 21 37 32A17 15 0 0 1 3 32C3 21 14 13 20 1Z';
+
+/**
+ * One of eight strands that leave the loom's columns and gather to a point, in
+ * an 800 x 100 box. sway moves its belly sideways.
+ */
+export function strandPath(i: number, sway = 0): string {
+  const [a, b, c, d] = strandPoints(i, sway);
+  return `M${a.join(' ')}C${b.join(' ')} ${c.join(' ')} ${d.join(' ')}`;
+}
+
+/** The four Bezier points of strandPath. */
+export function strandPoints(i: number, sway = 0): [number, number][] {
+  const from = 50 + 100 * i;
+  const to = 400 + (i - 3.5) * 5;
+  return [
+    [from, -1],
+    [+(from + sway).toFixed(1), 52],
+    [+(to + (from - to) * 0.35 + sway).toFixed(1), 46],
+    [to, 92],
+  ];
+}

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
 import PostList from '../../components/PostList.astro';
 import { getPosts } from '../../lib/posts';
 import { EMAIL } from '../../lib/site';
@@ -13,9 +14,14 @@ const posts = await getPosts();
   type="CollectionPage"
   crumbs={[['Blog', '/blog']]}
 >
-  <div class="page wrap">
-    <h1>Read this before you need it</h1>
-    <p class="lead">Short, plain answers about giving and finding blood in India. Every health fact links to where it came from.</p>
+  <PageHero
+    shape="wide"
+    title="Read this before you need it"
+    lead="Short, plain answers about giving and finding blood in India. Every health fact links to where it came from."
+    grid={[posts.length, 1]}
+    compact
+  />
+  <div class="page wrap after">
     <div class="list"><PostList posts={posts} level="h2" /></div>
     <h2>How we write these</h2>
     <p class="how">

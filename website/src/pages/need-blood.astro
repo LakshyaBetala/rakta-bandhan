@@ -1,6 +1,7 @@
 ---
 import { Phone } from '@lucide/astro';
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import { GROUPS, say, show } from '../lib/blood';
 import { APP_IS_LIVE, PLAY_URL } from '../lib/site';
 ---
@@ -10,21 +11,17 @@ import { APP_IS_LIVE, PLAY_URL } from '../lib/site';
   description="Four calm steps when someone needs blood: ask the hospital's blood bank, check e-RaktKosh, send a clear request, and never pay a donor."
   crumbs={[['Need blood now', '/need-blood']]}
 >
-  <div class="page">
-    <div class="wrap top">
-      <div>
-        <h1>Need blood now</h1>
-        <p class="lead">Take these in order. Start with the hospital, because its doctors decide what the patient needs.</p>
-      </div>
-      <div class="calls">
+  <PageHero tone="red" title="Need blood now" lead="Take these in order. Start with the hospital, because its doctors decide what the patient needs." compact>
+      <div class="calls" slot="art">
         <p>Someone is in danger? Call first.</p>
         <div class="actions">
-          <a class="btn" href="tel:108"><Phone size={19} aria-hidden="true" />Ambulance 108</a>
-          <a class="btn quiet" href="tel:112"><Phone size={19} aria-hidden="true" />Emergency 112</a>
+          <a class="btn light" href="tel:108"><Phone size={19} aria-hidden="true" />Ambulance 108</a>
+          <a class="btn line" href="tel:112"><Phone size={19} aria-hidden="true" />Emergency 112</a>
         </div>
         <p class="small">They send help, not blood. Messages saying that 104 delivers blood are false.</p>
       </div>
-    </div>
+  </PageHero>
+  <div class="page">
 
     <ol class="wrap steps">
       <li>
@@ -135,11 +132,6 @@ Blood is never bought or sold.</p>
 </script>
 
 <style>
-  .top {
-    display: grid;
-    gap: 32px 72px;
-  }
-
   .calls {
     align-self: end;
   }
@@ -151,6 +143,7 @@ Blood is never bought or sold.</p>
 
   .calls .small {
     margin: 12px 0 0;
+    color: inherit;
     font-weight: 400;
   }
 
@@ -246,10 +239,6 @@ Blood is never bought or sold.</p>
   }
 
   @media (min-width: 900px) {
-    .top {
-      grid-template-columns: 6fr 5fr;
-    }
-
     .steps > li {
       grid-template-columns: 4fr 7fr;
       padding-block: 48px;

@@ -1,0 +1,175 @@
+---
+import Kolam from './Kolam.astro';
+
+/** The opening of an inner page: its promise in large type, and its own kolam. */
+interface Props {
+  title: string;
+  lead?: string;
+  tone?: 'ember' | 'red' | 'paper';
+  /** wide runs edge to edge under the words. side stands beside them. */
+  shape?: 'wide' | 'side';
+  /** For pages people come to for a task: smaller, so the task is on the first screen. */
+  compact?: boolean;
+  grid?: [cols: number, rows: number];
+  gold?: number[];
+  /** What the dots stand for. */
+  caption?: string;
+  loose?: boolean;
+}
+const { title, lead, tone = 'paper', shape = 'side', compact = false, grid, gold, caption, loose } = Astro.props;
+---
+
+<section class:list={['page-hero', tone, shape, { compact, long: grid && grid[0] > 8 }]}>
+  <div class="inner">
+    <div class="words">
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+    {
+      grid && (
+        <figure>
+          <Kolam cols={grid[0]} rows={grid[1]} gold={gold} loose={loose} />
+          {caption && <figcaption>{caption}</figcaption>}
+        </figure>
+      )
+    }
+    <slot name="art" />
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    overflow: clip;
+  }
+
+  .ember,
+  .red {
+    --kolam: #f0705f;
+    --dot: var(--on-ember);
+    background: var(--ember);
+    color: var(--on-ember);
+  }
+
+  .red {
+    --kolam: var(--on-ember);
+    background: var(--red);
+  }
+
+  .inner {
+    display: grid;
+    gap: 40px;
+    width: 100%;
+    max-width: calc(1168px + 2 * var(--gutter));
+    margin-inline: auto;
+    padding: 44px var(--gutter) 52px;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 14.2vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+
+  .lead {
+    max-width: 36ch;
+    margin-top: 22px;
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+
+  :is(.ember, .red) .lead {
+    color: inherit;
+  }
+
+  .words :global(.actions) {
+    margin-top: 28px;
+  }
+
+  figcaption {
+    max-width: 44ch;
+    margin-top: 18px;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .paper figcaption {
+    color: var(--ink-2);
+  }
+
+  /* On a phone a long kolam runs off the right edge: the thread carries on. */
+  .long :global(.kolam) {
+    width: max(100%, 620px);
+  }
+
+  .compact .inner {
+    gap: 28px;
+    padding-block: 32px 36px;
+  }
+
+  .compact h1 {
+    font-size: clamp(2.75rem, 11.5vw, 4.5rem);
+  }
+
+  .compact figure {
+    max-width: 210px;
+  }
+
+  .compact.wide figure {
+    max-width: none;
+  }
+
+  @media (min-width: 900px) {
+    .inner {
+      gap: 56px;
+      padding-block: 72px 76px;
+    }
+
+    h1 {
+      font-size: clamp(4.5rem, 8.2vw, 7.5rem);
+    }
+
+    .side .inner {
+      grid-template-columns: 6fr 5fr;
+      align-items: center;
+    }
+
+    .ember.side:not(.compact) .inner {
+      min-height: min(100svh - 76px, 860px);
+    }
+
+    .wide .words {
+      display: grid;
+      grid-template-columns: 8fr 4fr;
+      align-items: end;
+      gap: 56px;
+    }
+
+    .wide .lead {
+      margin: 0 0 12px;
+    }
+
+    .wide:not(.compact) .inner {
+      gap: 44px;
+      padding-block: 52px 48px;
+    }
+
+    .compact .inner {
+      padding-block: 52px 48px;
+    }
+
+    .compact h1 {
+      font-size: clamp(4rem, 6.6vw, 6.25rem);
+    }
+
+    .compact.side .inner {
+      grid-template-columns: 8fr 3fr;
+    }
+
+    .compact figure {
+      width: 100%;
+      max-width: 340px;
+      justify-self: end;
+    }
+  }
+</style>

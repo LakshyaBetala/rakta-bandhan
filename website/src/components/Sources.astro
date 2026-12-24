@@ -1,0 +1,30 @@
+---
+interface Props {
+  list: { name: string; url: string }[];
+}
+---
+
+<div class="wrap sources">
+  <h2>Where these facts come from</h2>
+  <ul class="links">
+    {Astro.props.list.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}
+  </ul>
+</div>
+
+<style>
+  .sources {
+    padding-block: 8px 56px;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+
+  h2 {
+    font: 600 1rem/1.4 var(--sans);
+    letter-spacing: 0;
+  }
+
+  a {
+    display: inline-block;
+    padding-block: 5px;
+  }
+</style>
