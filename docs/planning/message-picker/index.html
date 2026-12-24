@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rakta Bandhan messages</title>
-<meta name="claude:search" content="A checklist of every email and WhatsApp message Rakta Bandhan could send, from joining to donating, support, partners and marketing, with the exact wording. A reader ticks the messages to send, adds notes and copies the finished list to pass on. Cream page with email and chat previews; also a message map, notification plan or communication flow.">
+<meta name="claude:search" content="A checklist of every phone notification, in-app message, email and WhatsApp message Rakta Bandhan could send, from joining to donating, support, partners and marketing, with the exact wording and the notification rules. A reader ticks the messages to send, adds notes and copies the finished list to pass on. Cream page with phone, app, email and chat previews; also a message map, notification plan or communication flow.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
 <style>
@@ -60,6 +60,11 @@ section{padding-block:clamp(30px,4vw,52px) 8px}
 .wapp{background:var(--chat);padding:16px 14px;border-top:1px solid var(--line)}
 .bub{background:#fff;border-radius:4px 14px 14px 14px;padding:10px 13px;box-shadow:0 1px 1px #24141322}
 .wbtn{display:block;text-align:center;border-top:1px solid var(--line);margin:10px -13px -10px;padding:9px;color:var(--wa);font-weight:600}
+.pho{background:#6E1109;padding:16px 14px;color:#fff}.pho .foot{color:#F5D8D1}
+.pn{background:#fff;color:var(--ink);border-radius:16px;padding:11px 14px}.pn small{display:flex;gap:7px;align-items:center;font-size:13px;color:var(--soft);margin-bottom:3px}.pn svg{width:15px;height:15px;fill:var(--red);flex:none}.pn strong,.row strong{display:block;line-height:1.35}
+.app{background:var(--band);padding:14px;border-top:1px solid var(--line)}.app .where{display:block;font-size:14px;font-weight:600;color:var(--deep);margin-bottom:8px}.row{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+.pn .wbtn,.row .wbtn{margin-inline:-14px;margin-bottom:-11px;color:var(--red)}
+.tag.l{background:#E8F0DF;color:#3F6B34}
 .v{background:var(--gold);color:var(--goldink);border-radius:6px;padding:0 5px;font-weight:600}
 .note{padding:0 14px 12px;border-top:1px solid var(--line)}
 .note summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--soft);font-size:14px;font-weight:600}
@@ -75,14 +80,14 @@ textarea{min-height:84px;resize:vertical;display:block}
 .bar button{flex:none;background:var(--red);border-color:var(--red);color:#fff;padding-inline:22px}
 .none{padding:40px 0;color:var(--soft)}
 [hidden]{display:none!important}
-@media(max-width:560px){.bar b{font-size:16px;white-space:nowrap}.bar span{font-size:13px}.bar button{padding-inline:14px}.bar .w{gap:8px;padding-block:8px}.map a{grid-template-columns:minmax(0,1fr) 4.6em}.map i{grid-row:2;grid-column:1/-1;height:8px}.c>label{flex-wrap:wrap}}
+@media(max-width:560px){.bar b{font-size:15px;line-height:1.3;display:block}.bar span{font-size:13px}.bar button{padding-inline:14px}.bar .w{gap:8px;padding-block:8px}.map a{grid-template-columns:minmax(0,1fr) 4.6em}.map i{grid-row:2;grid-column:1/-1;height:8px}.c>label{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header class="w">
   <h1>Which messages should we send?</h1>
-  <p class="lead">Every moment when Rakta Bandhan could send an email or a WhatsApp message, with the exact words. Tick the ones you want. Anything you leave empty will not be sent.</p>
+  <p class="lead">Every moment when Rakta Bandhan could send a phone notification, an in-app message, an email or a WhatsApp message, with the exact words. Tick the ones you want. Anything you leave empty will not be sent.</p>
   <ol class="steps">
     <li><b>Tick</b>Use the box on the left of each message.</li>
     <li><b>Note</b>Want other words? Write it under the message.</li>
@@ -90,13 +95,14 @@ textarea{min-height:84px;resize:vertical;display:block}
   </ol>
   <nav class="map" id="map" aria-label="Stages"></nav>
   <div class="facts">
-    <p><b>Phone notifications are separate.</b> Where the app already sends one, the message says so. An email or WhatsApp there is an extra.</p>
+    <p><b>Already ticked.</b> Messages marked “Works today” are in the app now. Untick one to turn it off.</p>
+    <p><b>Phone notification or in-app?</b> A phone notification shows even when the app is closed. An in-app message is seen only inside the app. Both are free.</p>
     <p><b>Cost.</b> WhatsApp is about 12 paise for a service message or a code and about 86 paise for a marketing message, plus GST (reported 2026 prices; Meta decides the type). Email is free up to 100 a day in total, and sign-in codes use the same 100.</p>
     <p><b>Permission.</b> WhatsApp goes only to members who said yes to it. Marketing messages always have a way to stop them. Gold words are filled in by the app.</p>
   </div>
 </header>
 <div class="tools"><div class="w" id="tools">
-  <button data-f="all" aria-pressed="true">All</button><button data-f="e" aria-pressed="false">Email</button><button data-f="w" aria-pressed="false">WhatsApp</button><button data-f="on" aria-pressed="false">Ticked</button><button data-f="r" aria-pressed="false">Suggested</button><hr>
+  <button data-f="all" aria-pressed="true">All</button><button data-f="p" aria-pressed="false">Phone</button><button data-f="a" aria-pressed="false">In-app</button><button data-f="e" aria-pressed="false">Email</button><button data-f="w" aria-pressed="false">WhatsApp</button><button data-f="on" aria-pressed="false">Ticked</button><button data-f="live" aria-pressed="false">Works today</button><button data-f="r" aria-pressed="false">Suggested</button><hr>
   <button id="sug">Tick all suggested</button><button id="clr">Clear all</button><button id="undo" hidden>Undo</button>
 </div></div>
 <main class="w" id="list"></main>
@@ -111,236 +117,339 @@ textarea{min-height:84px;resize:vertical;display:block}
 <div class="bar"><div class="w"><div role="status"><b id="cnt"></b><span id="msg">Saved on this device only.</span></div><button id="copy">Copy my choices</button></div></div>
 <script>
 {
-// Message ids (number + E or W) are what comes back in the copied text: never renumber them.
+// Message ids (number + P, A, E or W; R1.. for rules) are what comes back in the copied text: never renumber them.
 // E(subject, body, options) and W(body, button, options). k: s service, m marketing, c code, h sent by hand. r: suggested. st: live / built.
 const E=(s,b,o={})=>({c:'e',s,b,k:'s',...o}),W=(b,btn,o={})=>({c:'w',b,btn,k:'s',...o}),r={r:1},m={k:'m'},h={k:'h'},mr={k:'m',r:1},hr={k:'h',r:1};
+// P(title, body, sound, options), A(where, title, body, options), R(id, title, body, options): phone, in-app, rule. L: in the app today, exact words.
+const P=(s,b,snd,o={})=>({c:'p',s,b,snd,k:'s',...o}),A=(at,s,b,o={})=>({c:'a',at,s,b,k:'s',...o}),R=(id,t,b,o={})=>({c:'r',id,t,b,k:'r',...o}),L={st:'live'},B='Bell list';
+const ring='Rings for about 6 seconds if “Ring me for urgent requests” is on, otherwise normal sound',nor='Normal sound',nite='Normal sound, silent from 10 pm to 7 am';
+const N={
+3:[A(B,'Welcome to Rakta Bandhan','You are registered as {blood group} near {area}. We will tell you when someone nearby needs your group.',r)],
+68:[A('Full screen, shown once','Turn on alerts','Two permissions help you reach people in time. You can change them later in your phone’s settings.\n\nNotifications: So we can tell you when someone near you needs your blood group, and ring you when your matched person calls.\n\nMicrophone: So you can talk to your matched donor or requester in the app.',L)],
+5:[A('Card inside the app','Notifications are off','Turn them on to hear about nearby requests and messages straight away.',{...L,btn:'Turn on notifications'})],
+73:[P('Add your ID photo','Families trust a donor whose ID is checked. It takes one minute.',nor),A('Personal information','No ID proof uploaded — speeds up review','',{...L,btn:'Upload'})],
+6:[P('Your ID is checked','Your profile now shows “ID checked”. Thank you.',nor,r),A(B,'Your ID is checked','Your profile now shows “ID checked”.',r)],
+7:[P('Please send your ID photo again','We couldn’t read it. Take a new one in good light, with all four corners showing.',nor,r),A(B,'Please send your ID photo again','We couldn’t read it. Upload a new one in Personal information.',{...r,btn:'Upload'})],
+9:[P('Request not sent','You already have 2 active requests. Close one of them to raise another.\n\nOr: You’ve raised 5 requests today. Please try again later.',nor,L)],
+10:[P('A donor accepted your request','{donor name} can donate {blood group}. Message or call them in the app.',nor,L),A(B,'{donor name} accepted your request','{blood group} · {place}',L)],
+11:[P('Still looking for a donor','No one has accepted your {blood group} request yet. Please also ask the hospital’s blood bank.',nor,r)],
+72:[P('Your request closes in 1 hour','No donor has accepted yet. If you still need blood, you can raise it again when it closes.',nor,r)],
+12:[P('Your donor can’t make it','Your request is open to nearby donors again.',nor,L),A(B,'Your donor can’t make it','Your {blood group} request is open to nearby donors again.',r)],
+13:[P('No message from your donor yet','You can call them, or reopen your request.',nor,L)],
+14:[P('Please confirm the donation','{donor name} says they have donated. Confirm in the app to complete your request.',nor,L),A(B,'Donation confirmed','A donor has confirmed the donation for your blood request.',L)],
+15:[P('No donor found in time','Your request has closed. You can raise a new one from the app.',nor,L),A(B,'Request expired','No donor found in time for your {blood group} request.',L)],
+17:[P('Donation completed','Thank you for using Rakta Bandhan. {donor name} helped today.',nor,L),A(B,'Donation completed','{donor name} helped.',L)],
+18:[P('Urgent: {blood group} blood needed near you','{units} · {place}. Tap to help.\n\nFor a critical request it starts with “Critical:”.',ring,L),A('Full screen with sound, only if “Ring me” is on','Urgent request nearby','{blood group}, {units} · {place}\n\nYour blood group can help. First donor to accept is matched.',{...L,btn:'View request'})],
+19:[P('{blood group} blood needed nearby','{units} · {place}. You’re a compatible donor.',nite,L)],
+20:[A('Pop-up, shown once. The person who asked sees it too','Meeting safely','Meet only at the hospital or blood bank\nNever pay or accept money for blood\nTell someone you trust where you are going\nReport anything odd from the chat menu',L)],
+21:[P('Still planning to donate?','Let {requester name} know in the chat.',nor,L)],
+22:[P('Request cancelled','{requester name} no longer needs this donation. Thank you for stepping up.',nor,L),A(B,'Request cancelled','{requester name} cancelled a {blood group} request you accepted.',L)],
+23:[P('You’re free to help again','We’ve released you from this request so you can help someone else.',nor,L)],
+24:[P('Did you donate?','{requester name} confirmed receiving your donation. Tap to record it.',nor,L),A(B,'Did you donate?','{requester name} confirmed your donation. Tap to record it.',r)],
+25:[P('Donation recorded — thank you','Your donation certificate is ready in Donation history.',nor,L),A(B,'Your certificate is ready','Thank you for donating on {date}.',{...r,btn:'See my certificate'})],
+26:[P('Looking after yourself today','Drink plenty of water and avoid heavy lifting. If you feel dizzy, lie down with your feet up.',nor,{doc:1})],
+27:[P('You can donate again','Your rest period is over. You’re available to nearby requests again.',nor,{...L,doc:1}),A(B,'You can donate again','It has been 90 days. Women should wait 120 days: switch to “Not available” until then.',{r:1,doc:1})],
+70:[P('{name}','{the message}','Normal sound, private on a locked phone',L),A('Banner at the top','{name}','{the message}',L)],
+69:[P('{name}','Voice call · Rakta Bandhan','Phone ringtone, like a normal call',{...L,btn:'Answer or Decline'}),A('Full screen with ringtone','{name}','Incoming voice call',{...L,btn:'Accept or Decline'})],
+28:[P('{name} is waiting for your reply','You have an unread message about the request near {place}.','Normal sound, private on a locked phone')],
+29:[P('Missed call','{name} tried to call you. Tap to message or call back.','Normal sound, private on a locked phone',L),A(B,'Missed call from {name}','Tap to message or call back.')],
+30:[A(B,'We got your message','We will reply under Help & support, My reports.')],
+31:[P('Rakta Bandhan support','You have a reply. Open My reports to read it.',nor,{st:'built',r:1}),A(B,'You have a reply from support','Open My reports to read it.',r)],
+33:[P('An update on your report','Our team has looked into it. Thank you for telling us.',nor),A(B,'An update on your report','Our team has looked into it. Thank you for telling us.',r)],
+34:[P('Your story is published','Thank you for sharing it. Tap to see it in Community.',nor,r),A(B,'Your story is published','Thank you for sharing it.')],
+35:[P('Your post was removed','It didn’t follow our community guidelines. Tap to see why.',nor),A(B,'Your post was removed','It didn’t follow our community guidelines: {reason}.',r)],
+36:[A(B,'Your phone number was changed','Not you? Write to us from Help & support.')],
+38:[P('Your account is active again','You can raise and accept requests as before.',nor)],
+40:[A('Pop-up, shown once','We have updated our privacy policy','What changed: {short summary}.',{...r,btn:'Read it'})],
+41:[A('Full screen','Please update Rakta Bandhan','This version is no longer supported. Update to keep receiving requests and messages.',L)],
+45:[P('Critical request unmatched for 30 min','{blood group} at {place}',nor,L)],
+46:[P('{number} messages are waiting','Support, reports, partners and stories. Tap to open the inbox.',nor)],
+48:[P('Know someone who would donate?','More donors near {area} means faster help. Share Rakta Bandhan with one person.',nor,mr),A('Card on the home screen','Invite one donor','More donors near {area} means faster help.',{...m,btn:'Share'})],
+49:[P('Still able to help near {area}?','Open the app once to check your area and availability.',nor,mr)],
+50:[P('More {blood group} donors needed near {area}','If you are well, please set yourself to “Available”.',nor,m),A('Card on the home screen','More {blood group} donors needed near {area}','If you are well, please set yourself to “Available”.',{...m,btn:'I’m available'})],
+51:[P('Today is World Blood Donor Day','Thank you for being ready to help, {first name}.',nor,mr),A('Card on the home screen','Today is World Blood Donor Day','Thank you for being ready to help. Invite one new donor today.',{...m,btn:'Invite a donor'})],
+52:[P('National Voluntary Blood Donation Day','Thank you for giving without being asked. Share Rakta Bandhan with one friend today.',nor,mr)],
+53:[P('In town for the holidays?','Stay “Available” if you are in {area}. Travelling? Set “Not available” until you are back.',nor,m)],
+54:[P('Blood donation camp on {date}','{place}, {time}, with {partner}. Tap to say you will come.',nor,mr),A('Card on the home screen','Blood donation camp on {date}','{place}, {time}, with {partner}',{...mr,btn:'I will come'})],
+55:[P('The camp is tomorrow at {time}','{place}. Sleep well, eat before you come and bring a photo ID.',nor,r)],
+56:[P('{number} donations. Thank you','Each time, someone was waiting for you.',nor,m),A('Full screen, shown once','{number} donations','Thank you, {first name}. Each time, someone was waiting for you.',mr)],
+57:[P('Would you share your story?','A few lines can encourage someone to donate for the first time.',nor,mr),A('Card on the home screen','Share your story','A few lines can encourage someone to donate for the first time.',{...m,btn:'Write my story'})],
+58:[A('Google Play rating window','Rate this app','Google Play shows its own window and words, so we can’t change them.',mr)],
+59:[P('One year with Rakta Bandhan','Thank you for staying ready to help, {first name}.',nor,m)],
+60:[P('Rakta Bandhan in {month}','{number} donations this month. Tap to read more.',nor,m)],
+71:[P('{title from the team}','{message from the team}',nor,{...L,k:'m'}),A('Community, What’s New','{title from the team}','{message from the team}',{...L,k:'m'})],
+};
 const S=[
 ['joining','Joining','From the first sign-in until the person is a ready donor.',[
- [1,'Sign-in code','Someone types their email to sign in.','The person signing in',0,
+ [1,'Sign-in code','Someone types their email to sign in.','The person signing in',
   E('{code} is your Rakta Bandhan code','Your Rakta Bandhan sign-in code is {code}.\n\nIt works for 10 minutes. If you didn’t ask for it, you can ignore this email. Nobody can sign in without the code.',{st:'live',lock:1,k:'c'})],
- [2,'Confirm the phone number','A member taps “Confirm” next to their number.','The member',0,
+ [2,'Confirm the phone number','A member taps “Confirm” next to their number.','The member',
   W('{code} is your verification code. For your security, do not share this code.\n\nThis code expires in 10 minutes.','Copy code',{st:'built',k:'c',r:1})],
- [3,'Welcome','Registration is complete.','The new member',0,
+ [3,'Welcome','Registration is complete.','The new member',
   E('Welcome to Rakta Bandhan, {first name}','Dear {first name},\n\nThank you for joining. You are now part of a community that helps people find blood quickly.\n\nYou are registered as {blood group} near {area}. When someone nearby needs your group, your phone will tell you. You decide each time whether you can go.\n\nTwo things help most:\n1. Keep notifications on for Rakta Bandhan.\n2. Set yourself to “Not available” when you can’t donate.\n\nYour phone number is never shown to other members unless you choose to share it.',r),
   W('Welcome to Rakta Bandhan, {first name}. You are registered as {blood group} near {area}. We will tell you when someone nearby needs your group, and you decide each time if you can go. Please keep notifications on so you don’t miss a request.','Open the app',r)],
- [4,'Registration not finished','Signed in, but the form is still empty after 1 day.','The person who signed in',0,
+ [68,'Turn on notifications','Once, right after joining.','The new member'],
+ [4,'Registration not finished','Signed in, but the form is still empty after 1 day.','The person who signed in',
   E('Your registration is almost done','Hello,\n\nYou signed in to Rakta Bandhan but haven’t added your blood group and area yet. It takes about two minutes, and then you can ask for blood or help someone nearby.\n\nOpen the app and sign in with this email to finish.',r)],
- [5,'Notifications are off','2 days after joining, the phone still can’t receive alerts.','The member',0,
+ [5,'Notifications are off','2 days after joining, the phone still can’t receive alerts.','The member',
   E('You may miss a request for {blood group}','Dear {first name},\n\nNotifications are off for Rakta Bandhan on your phone, so we can’t tell you when someone nearby needs {blood group}.\n\nTo turn them on: phone Settings, Apps, Rakta Bandhan, Notifications, Allow.'),
   W('Hello {first name}, notifications are off for Rakta Bandhan on your phone. You may miss a request for {blood group} nearby. To turn them on: Settings, Apps, Rakta Bandhan, Notifications, Allow.','Open the app',r)],
- [6,'ID checked','Our team has checked the member’s ID photo.','The member',0,
+ [73,'No ID photo yet','3 days after joining without one.','The member'],
+ [6,'ID checked','Our team has checked the member’s ID photo.','The member',
   E('Your ID has been checked','Dear {first name},\n\nThank you for sending your ID. Our team has checked it, and your profile now shows “ID checked”. This helps families trust the person coming to help.',r),
   W('Hello {first name}, our team has checked your ID. Your Rakta Bandhan profile now shows “ID checked”. Thank you.','Open the app')],
- [7,'ID photo not clear','Our team can’t read the ID photo.','The member',0,
+ [7,'ID photo not clear','Our team can’t read the ID photo.','The member',
   E('Please send your ID photo again','Dear {first name},\n\nWe couldn’t read the ID photo you sent. Please take a new one in good light with all four corners showing, and upload it under Profile, Personal information.\n\nYou can keep using the app in the meantime.')],
 ]],
 ['asking','Asking for blood','What the person who needs blood hears, from the request to the thank-you.',[
- [8,'Request sent','A new request is raised.','The person who asked',0,
+ [8,'Request sent','A new request is raised.','The person who asked',
   E('Your request for {blood group} is live','Dear {first name},\n\nYour request for {units} of {blood group} near {place} is live. We are telling matching donors nearby now.\n\nIt stays open for 6 hours. When a donor accepts, you can message and call them in the app.\n\nPlease also keep asking the hospital’s blood bank. In an emergency, call 108. Never pay a donor for blood.'),
   W('Your request for {units} of {blood group} near {place} is live. Matching donors nearby are being told now. Please also keep asking the hospital’s blood bank. In an emergency, call 108.','View request',r)],
- [9,'Request not sent','The member already has 2 active requests, or raised 5 today.','The person who asked','Request not sent',
+ [9,'Request not sent','The member already has 2 active requests, or raised 5 today.','The person who asked',
   E('Your request was not sent','Dear {first name},\n\nYour latest request was not sent, because you already have 2 active requests or have raised 5 today. This limit keeps donors from being called for the same need many times.\n\nPlease close a request you no longer need, or try again later. If this is an emergency, call 108.')],
- [10,'A donor accepted','A donor says “I will go”.','The person who asked','A donor accepted your request',
+ [10,'A donor accepted','A donor says “I will go”.','The person who asked',
   E('{donor name} can donate {blood group}','Dear {first name},\n\nGood news: {donor name} accepted your request for {blood group} near {place}.\n\nOpen the app to message or call them. Agree on the time and the exact place, and tell the blood bank a donor is on the way.\n\nThe hospital will test the blood and check the donor before any donation.',r),
   W('Good news, {first name}. {donor name} accepted your request for {blood group} near {place}. Open the app to message or call them and agree on the time.','Message the donor',r)],
- [11,'No donor yet','30 minutes have passed and nobody has accepted.','The person who asked',0,
+ [11,'No donor yet','30 minutes have passed and nobody has accepted.','The person who asked',
   E('Still looking for a {blood group} donor','Dear {first name},\n\nNo donor has accepted yet. We are still looking. Meanwhile, please:\n1. Ask the hospital’s blood bank for {blood group}, or an exchange.\n2. Call other blood banks near you: raktabandhan.com/blood-banks-chennai\n3. Share your request with family and friends from the app.\n\nIn an emergency, call 108.'),
   W('No donor has accepted your {blood group} request yet. We are still looking. Please also ask the hospital’s blood bank and share the request with family and friends. In an emergency, call 108.','Share my request',r)],
- [12,'The donor can’t come','The donor cancels, and the request opens again.','The person who asked','Your donor can’t make it',
+ [72,'Request closing soon','5 hours have passed and nobody has accepted.','The person who asked'],
+ [12,'The donor can’t come','The donor cancels, and the request opens again.','The person who asked',
   E('Your donor can’t make it','Dear {first name},\n\nYour donor is no longer able to come. Your request for {blood group} is open to nearby donors again for the next 6 hours, and we will tell you as soon as someone accepts.\n\nPlease also ask the hospital’s blood bank.'),
   W('Your donor can’t make it. Your request for {blood group} is open to nearby donors again. We will tell you as soon as someone accepts. Please also ask the hospital’s blood bank.','View request',r)],
- [13,'The donor has gone quiet','4 hours after matching, with no confirmation.','The person who asked','No message from your donor yet',
+ [13,'The donor has gone quiet','4 hours after matching, with no confirmation.','The person who asked',
   E('Have you heard from your donor?','Dear {first name},\n\n{donor name} accepted your request 4 hours ago, and the donation isn’t confirmed yet. You can call them in the app. If they can’t come, reopen your request so other donors can help.'),
   W('Have you heard from {donor name}? You can call them in the app, or reopen your request so other donors can help.','Open my request')],
- [14,'Please confirm the donation','The donor says they have donated.','The person who asked','Please confirm the donation',
+ [14,'Please confirm the donation','The donor says they have donated.','The person who asked',
   E('Did {donor name} donate?','Dear {first name},\n\n{donor name} says they have donated. Please confirm it in the app. This closes your request and gives the donor their certificate.'),
   W('{donor name} says they have donated. Please confirm it in the app. This closes your request and gives them their certificate.','Confirm',r)],
- [15,'Request closed without a donor','6 hours have passed and nobody accepted.','The person who asked','No donor found in time',
+ [15,'Request closed without a donor','6 hours have passed and nobody accepted.','The person who asked',
   E('We couldn’t find a donor in time','Dear {first name},\n\nWe are sorry. Nobody nearby could accept your request for {blood group} within 6 hours, so it has closed.\n\nIf you still need blood, please raise it again: different donors may be free now. You can also call blood banks near you (raktabandhan.com/blood-banks-chennai). In an emergency, call 108.',r),
   W('We are sorry. Nobody nearby could accept your {blood group} request within 6 hours, so it has closed. If you still need blood, please raise it again. In an emergency, call 108.','Raise it again',r)],
- [16,'Request cancelled','The person cancels their own request.','The person who asked',0,
+ [16,'Request cancelled','The person cancels their own request.','The person who asked',
   E('Your request is cancelled','Dear {first name},\n\nYour request for {blood group} is cancelled, and donors no longer see it. We hope things are going well. You can raise a new request at any time.')],
- [17,'Donation completed','Both sides have confirmed.','The person who asked','Donation completed',
+ [17,'Donation completed','Both sides have confirmed.','The person who asked',
   E('Your request is complete','Dear {first name},\n\n{donor name} donated for your request today. We wish the patient a quick recovery.\n\nIf you would like to thank them, you can share your story in the app. Please don’t post medical details or phone numbers.',r),
   W('Your request is complete. {donor name} donated today. We wish the patient a quick recovery.','Share a thank-you')],
 ]],
 ['donating','Giving blood','What the donor hears, from the first alert until they can donate again.',[
- [18,'Urgent need nearby','An urgent or critical request is raised near a matching donor.','Matching donors nearby (many people for each request)','Urgent: {blood group} blood needed near you',
+ [18,'Urgent need nearby','An urgent or critical request is raised near a matching donor.','Matching donors nearby (many people for each request)',
   E('{blood group} blood needed near {place}','Dear {first name},\n\nSomeone near {place} urgently needs {units} of {blood group}. Your blood group can help.\n\nIf you are well and can go in the next few hours, open the app and accept. The first donor to accept is matched.'),
   W('{blood group} blood is urgently needed near {place}: {units}. Your blood group can help. If you are well and can go in the next few hours, please accept in the app.','See the request',r)],
- [19,'Normal need nearby','A request that isn’t urgent is raised near a matching donor.','Matching donors nearby (many people for each request)','{blood group} blood needed nearby',
+ [19,'Normal need nearby','A request that isn’t urgent is raised near a matching donor.','Matching donors nearby (many people for each request)',
   E('Can you help with {blood group}?','Dear {first name},\n\nSomeone near {place} needs {units} of {blood group}. It isn’t urgent, but your blood group can help. Open the app to see the request.'),
   W('Someone near {place} needs {units} of {blood group}. Your blood group can help. Open the app to see the request.','See the request')],
- [20,'You accepted','Right after the donor accepts.','The donor',0,
+ [20,'You accepted','Right after the donor accepts.','The donor',
   E('Thank you. Here is what to do next','Dear {first name},\n\nThank you for saying yes to {requester name}, who needs {blood group} near {place}.\n\nBefore you go:\n1. Message or call them in the app to agree on the time.\n2. Eat a meal and drink water.\n3. Carry a photo ID.\n\nThe hospital will check your health and blood group first. If you can’t go, please cancel in the app so another donor can.',{r:1,doc:1}),
   W('Thank you, {first name}. {requester name} is waiting near {place}. Please message them to agree on the time, eat a meal, drink water and carry a photo ID. If you can’t go, cancel in the app so another donor can.','Message now',{r:1,doc:1})],
- [21,'Still planning to go?','2 hours after accepting, with no news.','The donor','Still planning to donate?',
+ [21,'Still planning to go?','2 hours after accepting, with no news.','The donor',
   E('Are you still able to donate?','Dear {first name},\n\n{requester name} is waiting to hear from you. Please send a short message in the app. If you can’t go any more, cancel there so another donor can help.'),
   W('Hello {first name}, are you still able to donate? {requester name} is waiting. Please send a short message, or cancel so another donor can help.','Open the chat',r)],
- [22,'No longer needed','The person who asked cancels after the match.','The donor','Request cancelled',
+ [22,'No longer needed','The person who asked cancels after the match.','The donor',
   E('This donation is no longer needed','Dear {first name},\n\n{requester name} no longer needs this donation, so you don’t have to go. Thank you for stepping up. You are free to help someone else.'),
   W('You don’t need to go: {requester name} no longer needs this donation. Thank you for stepping up, {first name}.','Open the app',r)],
- [23,'Free to help again','24 hours after the match, with nothing confirmed.','The donor','You’re free to help again',
+ [23,'Free to help again','24 hours after the match, with nothing confirmed.','The donor',
   E('You’re free to help again','Dear {first name},\n\nWe didn’t hear about a donation, so we have released you from the request near {place}. You can now accept another one.\n\nIf you did donate, please write to us from Help & support, so we can correct your record.')],
- [24,'Did you donate?','The person who asked has confirmed, the donor hasn’t.','The donor','Did you donate?',
+ [24,'Did you donate?','The person who asked has confirmed, the donor hasn’t.','The donor',
   E('Please record your donation','Dear {first name},\n\n{requester name} confirmed that you donated. Please confirm it in the app too, so it is added to your donation history and your certificate is ready.'),
   W('{requester name} confirmed that you donated. Please confirm it in the app too, so your certificate is ready.','Record my donation',r)],
- [25,'Thank you, and your certificate','The donation is complete.','The donor','Donation recorded — thank you',
+ [25,'Thank you, and your certificate','The donation is complete.','The donor',
   E('Thank you, {first name}. You helped someone today','Dear {first name},\n\nYour donation on {date} is recorded. Thank you for giving your time and your blood.\n\nYour certificate is ready in the app under Donation history.\n\nWe have set you to “Not available” for 90 days so your body can recover. Women should wait 120 days.',{r:1,doc:1}),
   W('Thank you, {first name}. Your donation is recorded, and your certificate is ready in the app. Please rest today. We have set you to “Not available” for 90 days. Women should wait 120 days.','See my certificate',{r:1,doc:1})],
- [26,'Looking after yourself','2 hours after the donation is recorded.','The donor',0,
+ [26,'Looking after yourself','2 hours after the donation is recorded.','The donor',
   E('Looking after yourself today','Dear {first name},\n\nFor the rest of today:\n1. Drink plenty of water.\n2. Avoid heavy lifting and hard exercise.\n3. Keep the bandage on for a few hours.\n4. If you feel dizzy, lie down with your feet up.\n\nIf you feel unwell or the bleeding doesn’t stop, contact the hospital where you donated.',{doc:1}),
   W('Hello {first name}, thank you again. Today, please drink plenty of water and avoid heavy lifting. If you feel dizzy, lie down with your feet up. If you feel unwell, contact the hospital where you donated.','',{doc:1})],
- [27,'You can donate again','The 90-day rest is over.','The donor','You can donate again',
+ [27,'You can donate again','The 90-day rest is over.','The donor',
   E('You can donate again','Dear {first name},\n\nIt has been 90 days since your donation. If you are well, you can donate again, and you are now shown as available near {area}.\n\nIf you are a woman, please wait 120 days: set yourself to “Not available” until then.',{r:1,doc:1}),
   W('Hello {first name}, it has been 90 days since your donation, so you are shown as available again. Women should wait 120 days: please switch to “Not available” until then.','Open the app',{r:1,doc:1})],
 ]],
-['chat','Chat and calls','For people who have been matched and missed something.',[
- [28,'Unread message','A chat message stays unread for 30 minutes.','The other person in the match','The sender’s name and the message',
+['chat','Chat and calls','For people who have been matched.',[
+ [70,'New chat message','A message arrives.','The other person in the match'],
+ [69,'Incoming call','The other person calls in the app.','The person being called'],
+ [28,'Unread message','A chat message stays unread for 30 minutes.','The other person in the match',
   E('{name} sent you a message','Dear {first name},\n\n{name} sent you a message about the blood request near {place}. Open the app to read it and reply.'),
   W('{name} sent you a message about the blood request near {place}. Open the app to read it and reply.','Open the chat',r)],
- [29,'Missed call','An in-app call isn’t answered.','The person who was called','Missed call',
+ [29,'Missed call','An in-app call isn’t answered.','The person who was called',
   E('You missed a call from {name}','Dear {first name},\n\n{name} tried to call you in the Rakta Bandhan app about the request near {place}. Open the app to call back or send a message.'),
   W('You missed a call from {name} in the Rakta Bandhan app, about the request near {place}.','Call back')],
 ]],
 ['account','Account and support','Help, safety and anything that changes a member’s account.',[
- [30,'We got your message','A member writes to Help & support.','The member',0,
+ [30,'We got your message','A member writes to Help & support.','The member',
   E('We got your message','Dear {first name},\n\nThank you for writing to us. Our team will read your message and reply in the app, under Help & support, My reports.\n\nIf someone needs blood right now, please raise a request in the app or call 108.',r)],
- [31,'Our reply','The team answers a support message.','The member','Rakta Bandhan support',
+ [31,'Our reply','The team answers a support message.','The member',
   E('A reply from Rakta Bandhan support','{the team’s reply}\n\nOpen Help & support, My reports in Rakta Bandhan.',{st:'built',r:1}),
   W('You have a reply from Rakta Bandhan support. Open Help & support, My reports to read it.','Read the reply')],
- [32,'We received your report','Someone reports a member, a post or a chat.','The person who reported',0,
+ [32,'We received your report','Someone reports a member, a post or a chat.','The person who reported',
   E('We received your report','Dear {first name},\n\nThank you for telling us. Our team will look at it. The other person is not told who reported them.\n\nIf you feel in danger, please call the police on 112.',r)],
- [33,'What we did about your report','The team closes the report.','The person who reported',0,
+ [33,'What we did about your report','The team closes the report.','The person who reported',
   E('An update on your report','Dear {first name},\n\nWe have looked into your report and taken the step we think is right. To protect everyone’s privacy, we can’t share the details.\n\nPlease report it again if the problem continues.')],
- [34,'Your story is published','The team approves a member’s story.','The member',0,
+ [34,'Your story is published','The team approves a member’s story.','The member',
   E('Your story is now in the app','Dear {first name},\n\nThank you for sharing your story. It is now in the Rakta Bandhan app, where it may encourage someone else to help. If you want it taken down, write to us from Help & support.'),
   W('Thank you, {first name}. Your story is now in the Rakta Bandhan app, where it may encourage someone else to help.','See it')],
- [35,'Your post was removed','The team removes a community post.','The member',0,
+ [35,'Your post was removed','The team removes a community post.','The member',
   E('Your post was removed','Dear {first name},\n\nWe removed your post because it didn’t follow our community guidelines: {reason}.\n\nYou can still use the app and post again. If you think we made a mistake, write to us from Help & support.')],
- [36,'Your phone number was changed','The number on the profile changes.','The member',0,
+ [36,'Your phone number was changed','The number on the profile changes.','The member',
   E('Your phone number was changed','Dear {first name},\n\nThe phone number on your Rakta Bandhan profile was changed on {date}. If this was you, there is nothing to do.\n\nIf it wasn’t, write to raktabandhan2026@gmail.com straight away.')],
- [37,'Account suspended','The team suspends a member.','The member',0,
+ [37,'Account suspended','The team suspends a member.','The member',
   E('Your account is suspended','Dear {first name},\n\nWe have suspended your Rakta Bandhan account because: {reason}. You can’t sign in, raise requests or accept them for now.\n\nIf you think this is a mistake, write to raktabandhan2026@gmail.com and we will look again.',r)],
- [38,'Account active again','The team lifts a suspension.','The member',0,
+ [38,'Account active again','The team lifts a suspension.','The member',
   E('Your account is active again','Dear {first name},\n\nYour Rakta Bandhan account is active again and you can sign in as before. Thank you for your patience.',r)],
- [39,'Account deleted','A member deletes their account.','The person who left',0,
+ [39,'Account deleted','A member deletes their account.','The person who left',
   E('Your account is deleted','Hello,\n\nYour Rakta Bandhan account and profile are deleted, as you asked. This is the last email about it.\n\nThank you for being part of this. You are welcome back at any time.',r)],
- [40,'Privacy policy or terms changed','We publish a new version.','All members',0,
+ [40,'Privacy policy or terms changed','We publish a new version.','All members',
   E('We have updated our privacy policy','Dear {first name},\n\nWe have updated our privacy policy from {date}. What changed: {short summary}.\n\nYou can read it at raktabandhan.com/legal/privacy',r)],
- [41,'Please update the app','An old version of the app stops working.','Members on the old version',0,
+ [41,'Please update the app','An old version of the app stops working.','Members on the old version',
   E('Please update Rakta Bandhan','Dear {first name},\n\nYour version of the app is too old to work safely. Please update it from the app store, so you don’t miss a request nearby.')],
 ]],
 ['partners','Partners','Hospitals, blood banks, clubs and companies that contact us.',[
- [42,'Enquiry received','Someone sends the partner form.','The contact person',0,
+ [42,'Enquiry received','Someone sends the partner form.','The contact person',
   E('Thank you for your interest in Rakta Bandhan','Dear {name},\n\nThank you for contacting us on behalf of {organisation}. A member of our team will read your message and get back to you.\n\nRakta Bandhan is a service project of the Rotary Club of Madras Cosmos.',r),
   W('Thank you for contacting Rakta Bandhan on behalf of {organisation}. A member of our team will get back to you.','')],
- [43,'Let’s talk','The team wants to go ahead.','The contact person',0,
+ [43,'Let’s talk','The team wants to go ahead.','The contact person',
   E('Shall we talk this week?','Dear {name},\n\nWe would like to work with {organisation}. Could we speak for 20 minutes this week? Please reply with a day and time that suits you, and the best number to call.')],
- [44,'Welcome, partner','The partnership is agreed.','The contact person',0,
+ [44,'Welcome, partner','The partnership is agreed.','The contact person',
   E('Welcome as a Rakta Bandhan partner','Dear {name},\n\nThank you for joining us. {organisation} is now a Rakta Bandhan partner.\n\nYour contact in our team is {team member}. Next step: {next step}.')],
 ]],
 ['team','Our own team','Messages to the club’s volunteers, not to members.',[
- [45,'Critical request, no donor','A critical request has had no donor for 30 minutes.','Rakta Bandhan team','Critical request unmatched for 30 min',
+ [45,'Critical request, no donor','A critical request has had no donor for 30 minutes.','Rakta Bandhan team',
   E('Critical: {blood group} at {place}, no donor for 30 minutes','A critical request for {units} of {blood group} near {place} has had no donor for 30 minutes.\n\nPlease open the admin page and start calling.'),
   W('Critical: {units} of {blood group} needed near {place}. No donor for 30 minutes. Please check the admin page and start calling.','Open admin',r)],
- [46,'New messages waiting','Every morning at 9, only if something is waiting.','Rakta Bandhan team',0,
+ [46,'New messages waiting','Every morning at 9, only if something is waiting.','Rakta Bandhan team',
   E('{number} messages are waiting for a reply','Good morning,\n\nWaiting in the admin inbox: {number} support messages, {number} safety reports, {number} partner enquiries and {number} stories to approve.\n\nPlease look at the safety reports first.',r)],
- [47,'Weekly summary','Every Monday morning.','Rakta Bandhan team',0,
+ [47,'Weekly summary','Every Monday morning.','Rakta Bandhan team',
   E('Rakta Bandhan this week','This week: {number} new members, {number} requests, {number} matched, {number} donations completed.\n\nRequests without a donor: {number}, mostly {blood group} near {area}.')],
 ]],
 ['marketing','Marketing to members','Sent only to members who said yes to news. Each one can be stopped.',[
- [48,'Invite family and friends','3 days after joining.','New members',0,
+ [48,'Invite family and friends','3 days after joining.','New members',
   E('Who else would say yes?','Dear {first name},\n\nThe more donors there are near {area}, the faster someone gets help. Do you know one person who would join?\n\nSend them this link: raktabandhan.com. It is free and takes two minutes.',mr),
   W('Hello {first name}, do you know one person who would give blood if someone nearby needed it? Please send them raktabandhan.com. It is free and takes two minutes.','Share',m)],
- [49,'Are you still available?','The app hasn’t been opened for 60 days.','Quiet members',0,
+ [49,'Are you still available?','The app hasn’t been opened for 60 days.','Quiet members',
   E('Are you still able to help near {area}?','Dear {first name},\n\nIt has been a while. People near {area} still need {blood group}. Please open the app once to check that your area and availability are right. If you have moved, you can change your area there.',m),
   W('Hello {first name}, are you still able to help near {area}? Please open the app once to check your area and availability.','Check my profile',m)],
- [50,'More donors needed for your group','There are few available donors of one blood group in an area.','Members of that group',0,
+ [50,'More donors needed for your group','There are few available donors of one blood group in an area.','Members of that group',
   E('We need more {blood group} donors near {area}','Dear {first name},\n\nThere are few available {blood group} donors near {area} right now. If you are well, please set yourself to “Available”. If you know someone with {blood group}, please invite them too.',m),
   W('There are few available {blood group} donors near {area} right now. If you are well, please set yourself to “Available” in the app.','I’m available',m)],
- [51,'World Blood Donor Day','14 June, in the morning.','All members',0,
+ [51,'World Blood Donor Day','14 June, in the morning.','All members',
   E('Today is World Blood Donor Day','Dear {first name},\n\nToday we say thank you to everyone who gives blood, and to everyone who is ready to.\n\nIf you can, do one thing today: visit a blood bank near you, or invite one new donor.',m),
   W('Today is World Blood Donor Day. Thank you, {first name}, for being ready to help. If you can, visit a blood bank near you today or invite one new donor.','Invite a donor',m)],
- [52,'National Voluntary Blood Donation Day','1 October, in the morning.','All members',0,
+ [52,'National Voluntary Blood Donation Day','1 October, in the morning.','All members',
   E('India gives blood today','Dear {first name},\n\n1 October is National Voluntary Blood Donation Day. Voluntary donors give without being asked and without being paid. Thank you for being one of them.\n\nPlease share raktabandhan.com with one friend today.',m),
   W('1 October is National Voluntary Blood Donation Day. Thank you, {first name}, for giving without being asked. Please share raktabandhan.com with one friend today.','Share',m)],
- [53,'Before the holidays','A week before a long holiday, such as Pongal or Deepavali.','Available members',0,
+ [53,'Before the holidays','A week before a long holiday, such as Pongal or Deepavali.','Available members',
   E('In town for the holidays?','Dear {first name},\n\nMany donors travel during the holidays, and hospitals still need blood. If you are staying in {area}, please keep yourself “Available”. If you are travelling, set “Not available” until you are back.\n\nWe wish you a happy holiday.',m),
   W('Happy holidays, {first name}. If you are staying in {area}, please stay “Available” in the app. If you are travelling, set “Not available” until you are back.','Open the app',m)],
- [54,'Blood donation camp','About 10 days before a camp.','Members near the camp',0,
+ [54,'Blood donation camp','About 10 days before a camp.','Members near the camp',
   E('Blood donation camp on {date} at {place}','Dear {first name},\n\nYou are invited to a blood donation camp with {partner}.\n\nWhen: {date}, {time}\nWhere: {place}\n\nPlease eat before you come and bring a photo ID. If you donated in the last 3 months (4 months for women), come next time instead.',{k:'m',doc:1}),
   W('You are invited to a blood donation camp on {date}, {time}, at {place}, with {partner}. Please eat before you come and bring a photo ID.','I will come',mr)],
- [55,'Camp reminder','The evening before the camp.','Members who said “I will come”',0,
+ [55,'Camp reminder','The evening before the camp.','Members who said “I will come”',
   W('Reminder: the blood donation camp is tomorrow, {time}, at {place}. Please sleep well, eat before you come and bring a photo ID. Thank you, {first name}.','Directions',r)],
- [56,'Donation milestone','A member’s 3rd, 5th or 10th donation.','The donor',0,
+ [56,'Donation milestone','A member’s 3rd, 5th or 10th donation.','The donor',
   E('{number} donations. Thank you, {first name}','Dear {first name},\n\nYou have now given blood {number} times through Rakta Bandhan. Each time, someone was waiting. Thank you.\n\nAll your certificates are in the app under Donation history.',m),
   W('{number} donations. Thank you, {first name}. Each time, someone was waiting for you.','See my history',m)],
- [57,'Share your story','3 days after a completed donation.','Donor and the person who asked',0,
+ [57,'Share your story','3 days after a completed donation.','Donor and the person who asked',
   E('Would you share your story?','Dear {first name},\n\nA few lines from you can encourage someone to donate for the first time. What happened, and how did it feel?\n\nYou can write it in the app. Please leave out medical details and phone numbers.',mr),
   W('Hello {first name}, would you share a few lines about your donation? Your story can encourage someone to donate for the first time.','Write my story',m)],
- [58,'Rate the app','7 days after a completed request.','Donor and the person who asked',0,
+ [58,'Rate the app','7 days after a completed request.','Donor and the person who asked',
   E('How did the app work for you?','Dear {first name},\n\nYou recently used Rakta Bandhan. Could you rate the app and tell us what to improve? Honest reviews help us and help others decide.',m)],
- [59,'One year with us','One year after joining.','The member',0,
+ [59,'One year with us','One year after joining.','The member',
   E('One year with Rakta Bandhan','Dear {first name},\n\nYou joined a year ago today. Thank you for staying ready to help near {area}.\n\nPlease take a minute to check that your area and phone number are still right.',m)],
- [60,'Monthly news','The first Sunday of the month.','All members',0,
+ [60,'Monthly news','The first Sunday of the month.','All members',
   E('Rakta Bandhan in {month}','Dear {first name},\n\nThis month: {number} requests, {number} donations and {number} new members.\n\nOne story: {story}\n\nComing up: {next camp or event}\n\nWorth reading: {article from our website}',m)],
+ [71,'News from the team','The team writes an announcement in the admin page.','All members, or one blood group'],
 ]],
 ['outreach','Marketing to new people','Sent by a person, by hand, to someone they know or an office. Rakta Bandhan never messages strangers automatically.',[
- [61,'Launch day','The app is in the Play Store.','Friends, family and Rotary groups',0,
+ [61,'Launch day','The app is in the Play Store.','Friends, family and Rotary groups',
   E('Rakta Bandhan is here','Dear friends,\n\nRakta Bandhan is now on Google Play. It connects people who need blood with donors nearby. It is free, and phone numbers stay private.\n\nIt is a service project of the Rotary Club of Madras Cosmos. Please register, and send this to one more person: raktabandhan.com',h),
   W('Rakta Bandhan is now on Google Play. It connects people who need blood with donors nearby. It is free, and your phone number stays private. A service project of the Rotary Club of Madras Cosmos. Please register and forward this to one more person: raktabandhan.com','',hr)],
- [62,'Other Rotary clubs','Any time after launch.','Club presidents and secretaries',0,
+ [62,'Other Rotary clubs','Any time after launch.','Club presidents and secretaries',
   E('A request to your club: register as donors','Dear President {name},\n\nThe Rotary Club of Madras Cosmos has started Rakta Bandhan, a free app that finds blood donors nearby.\n\nCould you share it with your members and ask each one to register? Could we have 5 minutes at your next meeting to show it?\n\nDetails: raktabandhan.com',h),
   W('Dear President {name}, our club has started Rakta Bandhan, a free app that finds blood donors nearby. Could you share it with your members? We would also be glad to show it for 5 minutes at your next meeting. raktabandhan.com','',hr)],
- [63,'Colleges','The start of a term.','NSS, YRC and Rotaract coordinators',0,
+ [63,'Colleges','The start of a term.','NSS, YRC and Rotaract coordinators',
   E('Student donors for Rakta Bandhan','Dear {name},\n\nRakta Bandhan is a free app that connects people who need blood with donors nearby. Students aged 18 and over can register in two minutes.\n\nCould we hold a short session at {college}? We can explain who can donate, and help students register.\n\nraktabandhan.com',hr)],
- [64,'Companies','Any time after launch.','HR and CSR teams',0,
+ [64,'Companies','Any time after launch.','HR and CSR teams',
   E('A blood donation session for your team','Dear {name},\n\nRakta Bandhan, a service project of the Rotary Club of Madras Cosmos, connects people who need blood with donors nearby.\n\nWould {company} like to hold a registration session or a blood donation camp for its staff? It takes about an hour of your time, and we would arrange the rest with a licensed blood bank.\n\nraktabandhan.com/partner',h)],
- [65,'Hospitals and blood banks','Any time after launch.','Blood bank officers',0,
+ [65,'Hospitals and blood banks','Any time after launch.','Blood bank officers',
   E('Helping families who need donors','Dear Dr {name},\n\nFamilies are often asked to find donors themselves. Rakta Bandhan is a free app that tells matching donors nearby. Your team still does every test and check, as always.\n\nMay we meet for 15 minutes to show it and hear what would help {hospital}?\n\nraktabandhan.com/partner',hr)],
- [66,'Apartments and local groups','Any time after launch.','Residents’ associations',0,
+ [66,'Apartments and local groups','Any time after launch.','Residents’ associations',
   W('Dear neighbours, if someone here needed blood tonight, who would we call? Rakta Bandhan is a free app that finds donors nearby. Please register with your blood group. Your phone number stays private. raktabandhan.com','',hr)],
- [67,'Newspapers and local media','Launch week.','Editors and reporters',0,
+ [67,'Newspapers and local media','Launch week.','Editors and reporters',
   E('Rotary club launches a free blood donor app in Chennai','Dear {name},\n\nThe Rotary Club of Madras Cosmos has launched Rakta Bandhan, a free app that connects people who need blood with donors nearby. Phone numbers stay private, and nobody pays for blood.\n\nWe can arrange an interview and a demonstration.\n\nContact: raktabandhan2026@gmail.com, raktabandhan.com',h)],
+]],
+['rules','How notifications behave','Sounds, quiet hours, switches and badges. Tick the rules you want.',[
+ [0,'Sound and timing','A notification is sent.','Everyone',
+  R('R1','Urgent requests ring','Members who turn on “Ring me for urgent requests” hear a ring of about 6 seconds for urgent and critical requests nearby, even when the app is closed.',L),
+  R('R2','Quiet nights','Requests that aren’t urgent arrive without sound from 10 pm to 7 am. Urgent and critical ones still make a sound.',L),
+  R('R3','No marketing at night','Marketing goes out only between 9 am and 8 pm.',r),
+  R('R4','Two marketing notifications a week at most','No member gets more than two in one week.',r)],
+ [0,'What members can switch','Any time, in Settings.','The member',
+  R('R5','Which requests to hear about','All requests, urgent and critical only, or off.',L),
+  R('R6','Ring me for urgent requests','Off until the member turns it on.',L),
+  R('R7','A separate switch for news','Camps, blood donor days and invites have their own switch, off until the member turns it on. Apple requires permission for marketing notifications.',r),
+  R('R8','Tamil or English','Members choose the language of their notifications.')],
+ [0,'On the phone','The app is closed or the phone is locked.','Everyone',
+  R('R9','Private on the lock screen','Chat messages are marked private, so a locked Android phone can hide the text.',L),
+  R('R10','One notification for each request','A new update replaces the older one, so they don’t pile up.',L),
+  R('R11','A tap opens the right screen','The chat, the request or the support reply.',L),
+  R('R12','Buttons on the notification','“See request” and “Not now”, without opening the app first.'),
+  R('R13','Number on the app icon','Shows how many unread messages are waiting.')],
+ [0,'Inside the app','The app is open.','Everyone',
+  R('R14','Banner while the app is open','A new notification slides in at the top for 4 seconds. Tap it to open.',L),
+  R('R15','Dot on the bell','Shows when the bell list has something new.',L),
+  R('R16','Unread count on Messages','Shows the number of unread chats, up to 9+.',L),
+  R('R17','Mark all as read','New items stand out in the bell list, and one tap clears them.',r),
+  R('R18','Keep a full bell list for 30 days','Today the list shows only request updates. Every other “Bell list” message on this page needs this.',r)],
 ]],
 ];
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fill=s=>esc(s).replace(/\{(.+?)\}/g,'<span class="v">$1</span>'),plain=s=>s.replace(/[{}]/g,'');
-const all=S.flatMap(s=>s[3].flatMap(([n,t,,,,...ms])=>ms.map(x=>Object.assign(x,{id:n+x.c.toUpperCase(),n,t,g:s[0]})))),by=Object.fromEntries(all.map(x=>[x.id,x]));
-const kind={s:'Service message',m:'Marketing message',c:'Code',h:'Sent by hand'},KEY='rb-messages-v1';
+for(const s of S)for(const q of s[3])q.splice(4,0,...N[q[0]]||[]);
+const all=S.flatMap(s=>s[3].flatMap(([n,t,,,...ms])=>ms.map(x=>Object.assign(x,{g:s[0]},x.c==='r'?{}:{id:n+x.c.toUpperCase(),t}))));
+const name={p:'Phone notification',a:'In-app message',e:'Email',w:'WhatsApp',r:'Rule'};
+const kind={s:'Service message',m:'Marketing message',c:'Code',h:'Sent by hand',r:''},KEY='rb-messages-v1';
 let st={on:{},note:{},who:'',extra:''},f='all',undo=null;
 const clean=d=>({on:{...d?.on},note:{...d?.note},who:d?.who||'',extra:d?.extra||''});
-const on=x=>!!(x.lock||st.on[x.id]);
-const foot=x=>x.k==='m'?(x.c==='e'?'Rakta Bandhan, a service project of Rotary Club of Madras Cosmos. Stop these emails':'Reply STOP to stop these messages'):x.c==='e'&&x.k!=='h'?'Rakta Bandhan, a service project of Rotary Club of Madras Cosmos':'';
-const card=x=>`<article class="c" id="c${x.id}"><label for="t${x.id}"><input type="checkbox" id="t${x.id}" data-id="${x.id}"${x.lock?' disabled':''}><span class="ch${x.c==='w'?' wa':''}">${x.c==='e'?'Email':'WhatsApp'} ${x.id}<small>${[x.lock?'Always on: needed to sign in':kind[x.k],x.st==='live'?'':x.st==='built'?'built, waiting to be switched on':'',x.doc?'doctor to approve the health advice':''].filter(Boolean).join(', ')}</small></span>${x.r?'<span class="tag s">Suggested</span>':x.st==='live'?'<span class="tag">Live today</span>':''}</label>${x.c==='e'?`<div class="mail"><strong>${fill(x.s)}</strong><div class="t">${fill(x.b)}</div>`:`<div class="wapp"><div class="bub"><div class="t">${fill(x.b)}</div>`}${foot(x)?`<span class="foot">${foot(x)}</span>`:''}${x.btn?`<span class="wbtn">${esc(x.btn)}</span>`:''}${x.c==='w'?'</div>':''}</div><details class="note"><summary>Add a note or other words</summary><textarea id="n${x.id}" data-n="${x.id}" aria-label="Note for ${x.id}"></textarea></details></article>`;
-$('list').innerHTML=S.map(([g,t,d,ms])=>`<section id="${g}"><div class="sh"><h2>${t}</h2><button data-all="${g}">Tick all here</button><p>${d}</p></div>${ms.map(([n,mt,when,to,push,...xs])=>`<div class="m"><div class="info"><h3>${n}. ${mt}</h3><p><b>When:</b> ${when}</p><p><b>To:</b> ${to}</p>${push?`<p><b>Phone notification today:</b> ${fill(push)}</p>`:''}</div><div class="msgs">${xs.map(card).join('')}</div></div>`).join('')}</section>`).join('')+'<p class="none" id="none" hidden>Nothing to show here yet. Choose “All” and tick some messages.</p>';
+const on=x=>!!(x.lock||(st.on[x.id]??(x.st==='live')));// what works today stays on until someone unticks it
+const foot=x=>x.k==='m'&&/[ew]/.test(x.c)?(x.c==='e'?'Rakta Bandhan, a service project of Rotary Club of Madras Cosmos. Stop these emails':'Reply STOP to stop these messages'):x.c==='e'&&x.k!=='h'?'Rakta Bandhan, a service project of Rotary Club of Madras Cosmos':x.c==='p'?x.snd:'';
+const btn=x=>x.btn?`<span class="wbtn">${esc(x.btn)}</span>`:'',ft=x=>foot(x)?`<span class="foot">${foot(x)}</span>`:'',words=x=>`<div class="t">${fill(x.b)}</div>`,drop='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z"/></svg>';
+const look={
+  p:x=>`<div class="pho"><div class="pn"><small>${drop}Rakta Bandhan</small><strong>${fill(x.s)}</strong>${words(x)}${btn(x)}</div>${ft(x)}</div>`,
+  a:x=>`<div class="app"><span class="where">${x.at}</span><div class="row"><strong>${fill(x.s)}</strong>${words(x)}${btn(x)}</div></div>`,
+  e:x=>`<div class="mail"><strong>${fill(x.s)}</strong>${words(x)}${ft(x)}</div>`,
+  w:x=>`<div class="wapp"><div class="bub">${words(x)}${ft(x)}${btn(x)}</div></div>`,
+  r:x=>`<div class="mail">${words(x)}</div>`};
+const card=x=>`<article class="c" id="c${x.id}"><label for="t${x.id}"><input type="checkbox" id="t${x.id}" data-id="${x.id}"${x.lock?' disabled':''}><span class="ch${x.c==='w'?' wa':''}">${x.c==='r'?x.t:name[x.c]+' '+x.id}<small>${[x.lock?'Always on: needed to sign in':x.c==='r'?'Rule '+x.id:kind[x.k],x.st==='built'?'built, waiting to be switched on':'',x.doc?'doctor to approve the health advice':''].filter(Boolean).join(', ')}</small></span>${x.st==='live'?'<span class="tag l">Works today</span>':x.r?'<span class="tag s">Suggested</span>':''}</label>${look[x.c](x)}<details class="note"><summary>Add a note or other words</summary><textarea id="n${x.id}" data-n="${x.id}" aria-label="Note for ${x.id}"></textarea></details></article>`;
+$('list').innerHTML=S.map(([g,t,d,ms])=>`<section id="${g}"><div class="sh"><h2>${t}</h2><button data-all="${g}">Tick all here</button><p>${d}</p></div>${ms.map(([n,mt,when,to,...xs])=>`<div class="m"><div class="info"><h3>${n?n+'. ':''}${mt}</h3><p><b>When:</b> ${when}</p><p><b>To:</b> ${to}</p></div><div class="msgs">${xs.map(card).join('')}</div></div>`).join('')}</section>`).join('')+'<p class="none" id="none" hidden>Nothing to show here yet. Choose “All” and tick some messages.</p>';
 $('map').innerHTML=S.map(([g,t])=>`<a href="#${g}"><b>${t}</b><i><span id="b-${g}"></span></i><em id="k-${g}"></em></a>`).join('');
 function text(){
-  const yes=all.filter(on),no=all.filter(x=>!on(x)),line=x=>`${x.id} ${x.c==='e'?'Email':'WhatsApp'}: ${x.t}`,notes=all.filter(x=>st.note[x.id]?.trim());
-  return['Rakta Bandhan messages, list 1',st.who.trim()&&'From: '+st.who.trim(),'',`SEND (${yes.length})`,...yes.map(line),'',`DO NOT SEND (${no.length})`,no.map(x=>x.id).join(', ')||'None',...(notes.length?['','NOTES',...notes.map(x=>`${x.id} (${x.t}): ${st.note[x.id].trim()}`)]:[]),...(st.extra.trim()?['','ALSO',st.extra.trim()]:[])].filter(l=>l!==false&&l!=='' || l==='').filter((l,i)=>!(i===1&&!l)).join('\n');
+  const yes=all.filter(on),off=all.filter(x=>!on(x)&&x.st==='live'),no=all.filter(x=>!on(x)&&x.st!=='live'),line=x=>`${x.id} ${name[x.c]}: ${x.t}`,notes=all.filter(x=>st.note[x.id]?.trim());
+  const out=['Rakta Bandhan messages, list 2'];
+  if(st.who.trim())out.push('From: '+st.who.trim());
+  const part=(h,ls)=>{if(ls.length)out.push('',h,...ls)};
+  part(`SEND (${yes.length})`,yes.map(line));part(`TURN OFF, works today (${off.length})`,off.map(line));part(`DO NOT SEND (${no.length})`,no.length?[no.map(x=>x.id).join(', ')]:[]);
+  part('NOTES',notes.map(x=>`${x.id} (${x.t}): ${st.note[x.id].trim()}`));part('ALSO',st.extra.trim()?[st.extra.trim()]:[]);
+  return out.join('\n');
 }
 function draw(){
-  for(const x of all){const y=on(x);$('t'+x.id).checked=y;$('c'+x.id).classList.toggle('on',y);$('c'+x.id).hidden=!(f==='all'||f===x.c||(f==='on'&&y)||(f==='r'&&x.r))}
+  for(const x of all){const y=on(x);$('t'+x.id).checked=y;$('c'+x.id).classList.toggle('on',y);$('c'+x.id).hidden=!(f==='all'||f===x.c||(f==='on'&&y)||(f==='r'&&x.r)||(f==='live'&&x.st==='live'))}
   for(const e of document.querySelectorAll('.m'))e.hidden=!e.querySelector('.c:not([hidden])');
   let any=0;
   for(const[g]of S){const xs=all.filter(x=>x.g===g),k=xs.filter(on).length,sec=$(g);sec.hidden=!sec.querySelector('.m:not([hidden])');any+=!sec.hidden;$('b-'+g).style.width=k/xs.length*100+'%';$('k-'+g).textContent=`${k} of ${xs.length}`;sec.querySelector('[data-all]').textContent=k===xs.length?'Untick all here':'Tick all here'}
   $('none').hidden=!!any;
-  const y=all.filter(on),e=y.filter(x=>x.c==='e').length;$('cnt').textContent=`${e} email${e===1?'':'s'}, ${y.length-e} WhatsApp`;
+  const num=c=>all.filter(x=>x.c===c&&on(x)).length;$('cnt').textContent=`Ticked: ${num('p')} phone, ${num('a')} in-app, ${num('e')} email, ${num('w')} WhatsApp`;
   $('undo').hidden=!undo;$('out').value=text();
   for(const b of document.querySelectorAll('[data-f]'))b.setAttribute('aria-pressed',b.dataset.f===f);
 }
 function fields(){for(const x of all){const v=st.note[x.id]||'',n=$('n'+x.id);n.value=v;if(v)n.closest('details').open=true}$('who').value=st.who;$('extra').value=st.extra}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}window.claude?.hot?.snapshot?.(()=>st)}
 const bulk=(fn,say)=>{undo={...st.on};fn();$('msg').textContent=say;save();draw()};
-document.addEventListener('change',e=>{const i=e.target.dataset?.id;if(!i)return;undo=null;if(e.target.checked)st.on[i]=1;else delete st.on[i];save();draw()});
+document.addEventListener('change',e=>{const i=e.target.dataset?.id;if(!i)return;undo=null;st.on[i]=e.target.checked?1:0;save();draw()});
 document.addEventListener('input',e=>{const t=e.target,n=t.dataset?.n;if(n){if(t.value)st.note[n]=t.value;else delete st.note[n]}else if(t.id==='who'||t.id==='extra')st[t.id]=t.value;else return;save();$('out').value=text()});
 document.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.f){f=b.dataset.f;draw();$('list').scrollIntoView({block:'start'})}
-  else if(b.dataset.all){const xs=all.filter(x=>x.g===b.dataset.all),full=xs.every(on);bulk(()=>xs.forEach(x=>{if(full)delete st.on[x.id];else st.on[x.id]=1}),full?'Stage cleared.':'Whole stage ticked.')}
-  else if(b.id==='sug')bulk(()=>all.forEach(x=>{if(x.r)st.on[x.id]=1}),'Suggested messages ticked. Change any of them.');
-  else if(b.id==='clr')bulk(()=>{st.on={}},'All ticks cleared.');
+  else if(b.dataset.all){const xs=all.filter(x=>x.g===b.dataset.all),full=xs.every(on);bulk(()=>xs.forEach(x=>{st.on[x.id]=full?0:1}),full?'Stage cleared.':'Whole stage ticked.')}
+  else if(b.id==='sug')bulk(()=>all.forEach(x=>{if(x.r||x.st==='live')st.on[x.id]=1}),'Suggested messages ticked. Change any of them.');
+  else if(b.id==='clr')bulk(()=>all.forEach(x=>{st.on[x.id]=0}),'All cleared, also what works today.');
   else if(b.id==='undo'){st.on=undo;undo=null;$('msg').textContent='Undone.';save();draw()}
   else if(b.id==='copy'){const o=$('out');try{await navigator.clipboard.writeText(text());$('msg').textContent='Copied. Now paste it in a chat or email and send it.'}catch{o.scrollIntoView({block:'center'});o.focus();o.select();$('msg').textContent='Your browser blocked copying. The text is selected: copy it by hand.'}}
 });
