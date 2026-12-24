@@ -7,16 +7,16 @@ import Sources from '../components/Sources.astro';
 import { SOURCES } from '../lib/club';
 import { DROP } from '../lib/loom';
 
-const mission = [
-  ['Empower', 'patients and caregivers with access to nearby blood donors.'],
-  ['Enable', 'donors to respond swiftly, safely and meaningfully.'],
-  ['Engage', 'hospitals, blood banks and communities to build a responsive donor network.'],
-  ['Encourage', 'responsible repeat donation, with reminders and time to rest.'],
+const mission: [end: string, rest: string][] = [
+  ['mpower', 'families to reach donors nearby.'],
+  ['nable', 'donors to respond quickly and safely.'],
+  ['ngage', 'hospitals, blood banks and communities.'],
+  ['ncourage', 'people to give again, after a rest.'],
 ];
 const fresh = [
-  ['The first yes ends the search', 'A forwarded message never stops. Here the request locks when one donor accepts, so nobody travels for nothing.'],
-  ['Strangers, but not exposed', 'Two matched people chat and call inside the app. Neither sees the other’s number unless it is shared.'],
-  ['It remembers that you gave', 'After a donation your alerts go quiet for 90 days, so the same kind people are not asked again and again.'],
+  ['A forward that never dies', 'The first yes ends the search'],
+  ['Your number in every group', 'Two people, one private chat'],
+  ['The same donor, asked again', 'Quiet while they recover'],
 ];
 ---
 
@@ -36,40 +36,40 @@ const fresh = [
 
   <section class="section">
     <div class="wrap">
-      <h2 class="display">Our mission has four parts</h2>
-      <ul class="four">
-        {mission.map(([verb, rest]) => <li><h3>{verb}</h3><p>{rest}</p></li>)}
-      </ul>
+      <h2 class="small">Our mission</h2>
+      <div class="mission">
+        <span class="e" aria-hidden="true">E</span>
+        <ul class="four">
+          {mission.map(([end, rest]) => <li><h3><span class="sr-only">E{end}</span><span aria-hidden="true">{end}</span></h3><p>{rest}</p></li>)}
+        </ul>
+      </div>
     </div>
   </section>
 
   <section class="section red">
     <div class="wrap">
-      <h2 class="display">Why it matters</h2>
-      <p class="big">About one unit in four still has to come from the patient’s own family and friends.</p>
+      <h2 class="big">One unit in four still has to come from the patient’s own family and friends.</h2>
       <svg class="drops" viewBox="0 0 220 50" aria-hidden="true">
         {[0, 1, 2, 3].map((i) => <path class:list={{ family: i === 3 }} transform={`translate(${i * 60} 0)`} d={DROP} />)}
       </svg>
-      <p class="note">India needs about 14.6 million units of blood a year. Roughly three quarters come from volunteers. The rest is found by relatives, often on the worst day of their lives. More regular donors means fewer families searching.</p>
+      <p class="note">India needs about 14.6 million units a year. Relatives find what volunteers do not, often on the worst day of their lives.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
       <h2 class="display">What is new here</h2>
-      <dl>
-        {fresh.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
-      </dl>
+      <table>
+        <thead><tr><th scope="col">Before</th><th scope="col">Now</th></tr></thead>
+        <tbody>{fresh.map(([old, now]) => <tr><td>{old}</td><td>{now}</td></tr>)}</tbody>
+      </table>
     </div>
   </section>
 
   <section class="section sand">
     <div class="wrap rotary">
-      <h2 class="display">An old promise, a new tool</h2>
-      <div>
-        <p>Rotary’s message for 2026-27 is “Create Lasting Impact”. A camp helps on the day it is held. A network of donors is still there next month, at two in the morning.</p>
-        <p>That is why the club, under <a href="/club">Rtn. CA Adarsh Betala</a>, put technology into its service this year: this app for blood, and space science for school students, both part of <a href="/mission-35">Mission 35</a>.</p>
-      </div>
+      <h2 class="display">Create lasting impact</h2>
+      <p>That is Rotary’s message for 2026-27. A camp helps for a day. A network of donors is still there next month, at two in the morning. <a href="/club">Rtn. CA Adarsh Betala</a> made it part of the club’s <a href="/mission-35">Mission 35</a>.</p>
     </div>
   </section>
 
@@ -81,17 +81,45 @@ const fresh = [
       SOURCES.mission,
     ]}
   />
-  <Next href="/club" title="The club" text="A vision needs people. Meet the ones in Chennai who carry this." />
+  <Next href="/club" title="The club" />
 </Base>
 
 <style>
-  .four {
-    margin-top: 36px;
+  .mission {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px;
+    margin-top: 44px;
   }
 
-  .four li {
-    padding-block: 24px;
-    border-top: 1px solid var(--border);
+  /* One capital E begins all four words. */
+  .e {
+    color: var(--red);
+    font: 600 clamp(20rem, 112vw, 27rem) / 0.68 var(--serif);
+    position: relative;
+    top: 0.25em;
+    transform: scaleX(0.5);
+    transform-origin: 0 0;
+    margin-right: -0.3em;
+  }
+
+  .four {
+    display: grid;
+    align-content: space-between;
+    gap: 18px;
+    min-width: 0;
+  }
+
+  h3 {
+    font: 600 clamp(2rem, 7.6vw, 6.5rem) / 0.9 var(--serif);
+    letter-spacing: -0.035em;
+  }
+
+  .four p {
+    max-width: 30ch;
+    margin-top: 6px;
+    color: var(--ink-2);
+    line-height: 1.35;
   }
 
   .drops {
@@ -103,56 +131,59 @@ const fresh = [
     fill: var(--gold);
   }
 
-  h3 {
-    font: 600 clamp(2.5rem, 9vw, 7.25rem) / 0.95 var(--serif);
-    letter-spacing: -0.035em;
-  }
-
-  .four p {
-    max-width: 34ch;
-    margin-top: 8px;
-    color: var(--ink-2);
-    font-size: 1.1875rem;
-    line-height: 1.4;
-  }
-
   .red {
     background: var(--red);
     color: var(--on-ember);
   }
 
   .big {
-    max-width: 18em;
-    margin-block: 20px 48px;
-    font: 500 clamp(1.625rem, 3.4vw, 2.75rem) / 1.2 var(--serif);
-    letter-spacing: -0.015em;
+    max-width: 13em;
+    margin-bottom: 56px;
+    font-size: clamp(2.25rem, 5.6vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.028em;
   }
 
   .note {
-    max-width: 52ch;
+    max-width: 46ch;
     margin-top: 44px;
     font-size: 1.1875rem;
   }
 
-  dl {
-    margin-top: 36px;
+  table {
+    width: 100%;
+    margin-top: 32px;
+    border-collapse: collapse;
+    font: 600 clamp(1.25rem, 2.9vw, 2.375rem) / 1.12 var(--serif);
+    letter-spacing: -0.015em;
+    text-align: left;
   }
 
-  dl div {
-    padding-block: 26px;
-    border-top: 1px solid var(--border);
-  }
-
-  dt {
-    font: 600 clamp(1.75rem, 3.6vw, 3rem) / 1.08 var(--serif);
-    letter-spacing: -0.02em;
-  }
-
-  dd {
-    max-width: 42ch;
-    margin-top: 8px;
+  th {
+    padding-bottom: 14px;
     color: var(--ink-2);
-    font-size: 1.125rem;
+    font: 500 1rem/1.4 var(--sans);
+    letter-spacing: 0;
+  }
+
+  td {
+    width: 50%;
+    padding: 18px 20px 18px 0;
+    vertical-align: top;
+  }
+
+  td:first-child {
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+
+  td:last-child {
+    padding-inline: 20px;
+    border-left: var(--thread) solid var(--red);
+  }
+
+  th:last-child {
+    padding-left: 23px;
   }
 
   .rotary p {
@@ -167,18 +198,39 @@ const fresh = [
   }
 
   @media (min-width: 900px) {
-    .four li {
-      display: grid;
-      grid-template-columns: 7fr 4fr;
-      align-items: center;
-      gap: 40px;
+    .four {
+      gap: 0;
     }
 
-    dl div {
+    .e {
+      margin-right: 0.02em;
+      top: 0.13em;
+      font-size: clamp(30rem, 40vw, 35rem);
+      transform: none;
+    }
+
+    .four li {
       display: grid;
-      grid-template-columns: 6fr 5fr;
-      align-items: baseline;
-      gap: 72px;
+      grid-template-columns: 1fr 12rem;
+      align-items: end;
+      gap: 24px;
+    }
+
+    .four p {
+      margin: 0 0 0.5em;
+      font-size: 1.1875rem;
+    }
+
+    td {
+      padding-block: 26px;
+    }
+
+    td:last-child {
+      padding-left: 40px;
+    }
+
+    th:last-child {
+      padding-left: 43px;
     }
 
     .rotary {

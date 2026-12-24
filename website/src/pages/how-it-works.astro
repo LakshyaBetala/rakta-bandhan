@@ -7,24 +7,11 @@ import Tags from '../components/Tags.astro';
 import Next from '../components/Next.astro';
 import { APP_IS_LIVE, appLink } from '../lib/site';
 
-// One request, seen from both ends. An empty side means that person has nothing to do yet.
-const story: [when: string, ask: string, give: string][] = [
-  ['It starts', 'You enter the blood group, the units, how urgent it is and the hospital.', 'Your phone is quiet.'],
-  ['A minute later', 'You see that donors nearby have been alerted.', 'You get an alert, because your group fits and you are close.'],
-  ['Someone says yes', 'You get a name, and the request locks.', 'You tap accept. Nobody else is asked to come.'],
-  ['You make a plan', 'You chat or call inside the app.', 'You agree when to meet at the blood bank.'],
-  ['Afterwards', 'You confirm that the donation happened.', 'You confirm too, get a certificate, and rest for 90 days.'],
-];
-const limits = [
-  ['It is not a blood bank.', 'We do not collect, store, test or sell blood. The hospital does the testing and makes the final match.'],
-  ['It cannot promise a donor.', 'Each person decides for themselves. Ask the hospital and your own contacts at the same time.'],
-  ['It never costs money.', 'If anyone asks you to pay for blood through Rakta Bandhan, report them in the app.'],
-];
 ---
 
 <Base
   title="How the Rakta Bandhan blood donor app works"
-  description="One blood request, seen from both ends: what the family does, what the donor does, what stays private, and what the app cannot do."
+  description="One blood request in five steps, what stays private, and what the app cannot do."
   crumbs={[['How it works', '/how-it-works']]}
 >
   <PageHero
@@ -33,45 +20,25 @@ const limits = [
     title="From one request to one donor"
   >
     <div>
-      <p class="lead">Someone needs blood. Someone nearby can give it. The app is the thread between them, and it lets go when the job is done.</p>
+      <p class="lead">Someone needs blood. Someone nearby can give it. The app is the thread between them.</p>
       <a class="btn light" href={appLink.href}>{appLink.label}</a>
-      {!APP_IS_LIVE && <p class="soon">The Android app is being prepared for Google Play. Chennai comes first.</p>}
+      {!APP_IS_LIVE && <p>Android first, starting in Chennai.</p>}
     </div>
-    <Thread slot="art" name="tie" caption="One person needs blood, the other gives it. Each loop between them is a step in the app." />
+    <Thread slot="art" name="tie" caption="Five loops between two people, one for each step below." />
   </PageHero>
 
   <Steps />
-
-  <section class="section ember">
-    <div class="wrap">
-      <h2 class="display">The same hour, at both ends</h2>
-      <div class="ends" aria-hidden="true"><span>The family</span><span>The donor</span></div>
-      <ol class="both">
-        {
-          story.map(([when, ask, give]) => (
-            <li>
-              <h3>{when}</h3>
-              <p><span class="who">The family: </span>{ask}</p>
-              <p><span class="who">The donor: </span>{give}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
 
   <Tags />
 
   <section class="section sand">
     <div class="wrap limits">
-      <h2 class="display">What it will not do</h2>
-      <dl>
-        {limits.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
-      </dl>
+      <h2>It is not a blood bank. It cannot promise a donor. It never costs money.</h2>
+      <p>The hospital does the testing and makes the final match. Each donor decides for themselves, so ask your own contacts too. If anyone asks you to pay, report them in the app.</p>
     </div>
   </section>
 
-  <Next href="/donate" title="Give blood" text="None of this works without people who say yes. This is what it asks of you." />
+  <Next href="/donate" title="Give blood" />
 </Base>
 
 <style>
@@ -84,165 +51,16 @@ const limits = [
     margin-block: 26px 12px;
   }
 
-  .ember {
-    background: var(--ember);
-    color: var(--on-ember);
+  .limits h2 {
+    max-width: 14em;
+    font-size: clamp(2.25rem, 5.4vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.028em;
   }
 
-  .ends {
-    display: none;
-  }
-
-  .both {
-    margin-top: 44px;
-    padding: 0;
-    list-style: none;
-  }
-
-  /* Phones: one gold thread with a knot at each moment. */
-  .both li {
-    position: relative;
-    display: grid;
-    gap: 12px;
-    padding: 0 0 40px 34px;
-  }
-
-  .both li::before {
-    content: '';
-    position: absolute;
-    top: 14px;
-    bottom: -14px;
-    left: 7px;
-    width: var(--thread);
-    background: var(--gold);
-  }
-
-  .both li:last-child::before {
-    display: none;
-  }
-
-  h3::before {
-    content: '';
-    position: absolute;
-    top: 7px;
-    left: 0;
-    width: 17px;
-    height: 17px;
-    border: var(--thread) solid var(--gold);
-    border-radius: 50%;
-    background: #5b110a;
-  }
-
-  h3 {
-    font: 600 1.75rem/1.15 var(--serif);
-  }
-
-  .both p {
-    max-width: 36ch;
-    font-size: 1.125rem;
-    line-height: 1.45;
-  }
-
-  .who {
-    color: var(--gold);
-    font-weight: 600;
-  }
-
-  .limits dl {
-    display: grid;
-    gap: 30px;
-    margin-top: 40px;
-  }
-
-  dt {
-    font: 600 clamp(1.5rem, 2.8vw, 2.25rem) / 1.15 var(--serif);
-    letter-spacing: -0.015em;
-  }
-
-  dd {
-    max-width: 48ch;
-    margin-top: 6px;
-    color: var(--ink-2);
-  }
-
-  @media (min-width: 900px) {
-    .ends,
-    .both li {
-      display: grid;
-      grid-template-columns: 1fr 260px 1fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .ends {
-      margin-top: 64px;
-      color: var(--gold);
-      font: 600 1.5rem/1 var(--serif);
-    }
-
-    .ends span:first-child {
-      text-align: right;
-    }
-
-    .ends span:last-child {
-      grid-column: 3;
-    }
-
-    .both {
-      margin-top: 12px;
-    }
-
-    .both li {
-      padding: 30px 0;
-    }
-
-    /* Desktop: the thread runs down the middle, between the two of them. */
-    .both li::before {
-      top: 0;
-      bottom: 0;
-      left: calc(50% - 1.5px);
-      display: block !important;
-    }
-
-    h3 {
-      position: relative;
-      grid-column: 2;
-      grid-row: 1;
-      padding-block: 6px;
-      background: #4a0d08;
-      text-align: center;
-    }
-
-    h3::before,
-    .who {
-      display: none;
-    }
-
-    .both p {
-      grid-row: 1;
-      font-size: 1.375rem;
-    }
-
-    .both p:nth-of-type(1) {
-      grid-column: 1;
-      justify-self: end;
-      max-width: 22ch;
-      text-align: right;
-    }
-
-    .both p:nth-of-type(2) {
-      grid-column: 3;
-      max-width: 22ch;
-    }
-
-    .limits {
-      display: grid;
-      grid-template-columns: 5fr 6fr;
-      gap: 72px;
-    }
-
-    .limits dl {
-      margin-top: 8px;
-    }
+  .limits p {
+    max-width: 52ch;
+    margin-top: 26px;
+    font-size: 1.1875rem;
   }
 </style>

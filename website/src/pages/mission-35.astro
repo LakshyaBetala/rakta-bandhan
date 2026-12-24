@@ -6,11 +6,11 @@ import Sources from '../components/Sources.astro';
 import { SOURCES } from '../lib/club';
 
 const heroes: [name: string, what: string, by: string][] = [
-  ['Rakta Bandhan', 'Connects people who give blood with patients who need it. You are on its website.', 'With Madras Cosmos Charitable Trust'],
-  ['Pink Power', 'Breast cancer awareness, screening and early detection for women.', ''],
-  ['Milestone', 'Artificial limbs, so that people can walk, work and live on their own terms again.', 'With BMVSS Jaipur Foot'],
-  ['Sahara', 'Trains nursing assistants and home healthcare workers, and helps them into jobs.', ''],
-  ['ShaktiSat', 'Space science and satellite technology for school students.', 'With Space Kidz India'],
+  ['Rakta Bandhan', 'People who give blood, meet people who need it.', 'With Madras Cosmos Charitable Trust'],
+  ['Pink Power', 'Breast cancer, found early.', ''],
+  ['Milestone', 'Artificial limbs, so people can walk and work again.', 'With BMVSS Jaipur Foot'],
+  ['Sahara', 'Training for nursing assistants, and help into jobs.', ''],
+  ['ShaktiSat', 'Space science for school students.', 'With Space Kidz India'],
 ];
 ---
 
@@ -26,102 +26,121 @@ const heroes: [name: string, what: string, by: string][] = [
     gold={[3, 13, 15, 26, 30]}
     caption="Thirty-five dots, one line. The five in gold lead the year."
   >
-    <p class="lead">In July 2026 the Rotary Club of Madras Cosmos began its 35th year. Its president, <a href="/club"><strong>Rtn. CA Adarsh Betala</strong></a>, marked it with a promise to match: Mission 35.</p>
+    <p class="lead">The Rotary Club of Madras Cosmos is in its 35th year. Its president, <a href="/club"><strong>Rtn. CA Adarsh Betala</strong></a>, set a goal to match.</p>
   </PageHero>
 
-  <section class="section">
-    <div class="wrap">
-      <h2 class="display">Five that lead the year</h2>
-      <ul class="heroes">
-        {
-          heroes.map(([name, what, by], i) => (
-            <li class:list={{ us: i === 0 }}>
-              <h3>{name}</h3>
-              <div>
-                <p>{what}</p>
-                {by && <p class="by">{by}</p>}
-              </div>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+  <section class="section deck">
+    <h2 class="wrap display">Five that lead the year</h2>
+    <ul class="wrap heroes">
+      {
+        heroes.map(([name, what, by]) => (
+          <li>
+            <h3>{name}</h3>
+            <p>{what}</p>
+            {by && <p class="by">{by}</p>}
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
-  <section class="section sand">
-    <div class="wrap rest">
-      <h2 class="display">And thirty more</h2>
-      <p>They cover healthcare, education, women’s empowerment, youth, the environment, community welfare and work with Rotary clubs in other countries. The year’s motto is “Creating Impact. Changing Lives.”</p>
-    </div>
+  <section class="wrap rest">
+    <h2 class="display">And thirty more</h2>
+    <p>In healthcare, education, women’s empowerment, youth, the environment and community welfare.</p>
   </section>
 
   <Sources list={[SOURCES.mission, SOURCES.club]} />
-  <Next href="/partner" title="Join in" text="Hospitals, clubs, colleges and companies can each take one end of the thread." />
+  <Next href="/partner" title="Join in" />
 </Base>
 
 <style>
-  .lead {
-    max-width: 36ch;
-    margin-top: 22px;
-    color: inherit;
-    font-size: 1.25rem;
-  }
-
   .lead a {
     text-decoration-color: var(--gold);
   }
 
+  /* Five cards, dealt onto a pile as you scroll. */
   .heroes {
+    display: grid;
+    gap: 28px;
     margin-top: 40px;
   }
 
-  .heroes li {
-    display: grid;
-    gap: 8px;
-    padding-block: 26px;
-    border-top: 1px solid var(--border);
+  li {
+    position: sticky;
+    top: calc(84px + var(--n) * 12px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: min(62svh, 460px);
+    padding: clamp(24px, 4vw, 52px);
+    border-radius: clamp(20px, 3vw, 36px);
+    background: var(--card);
+    color: var(--on-ember);
+    rotate: var(--tilt);
+  }
+
+  li:nth-child(1) {
+    --n: 0;
+    --card: var(--red);
+    --tilt: -0.8deg;
+  }
+
+  li:nth-child(2) {
+    --n: 1;
+    --card: #f3b9ad;
+    --tilt: 0.9deg;
+    color: var(--ink);
+  }
+
+  li:nth-child(3) {
+    --n: 2;
+    --card: var(--gold);
+    --tilt: -0.5deg;
+    color: var(--ink);
+  }
+
+  li:nth-child(4) {
+    --n: 3;
+    --card: #6d130b;
+    --tilt: 0.7deg;
+  }
+
+  li:nth-child(5) {
+    --n: 4;
+    --card: #1e0705;
+    --tilt: 0deg;
   }
 
   h3 {
-    font: 600 clamp(2.5rem, 7vw, 5.75rem) / 1 var(--serif);
-    letter-spacing: -0.03em;
+    font: 600 clamp(3.25rem, 12.4vw, 10.5rem) / 0.88 var(--serif);
+    letter-spacing: -0.045em;
+    text-wrap: balance;
   }
 
-  .us h3 {
-    color: var(--red);
+  li p {
+    max-width: 22ch;
+    margin-top: auto;
+    font: 500 clamp(1.5rem, 2.8vw, 2.25rem) / 1.15 var(--serif);
   }
 
-  .heroes p {
-    max-width: 34ch;
-    font-size: 1.1875rem;
-    line-height: 1.45;
+  li .by {
+    max-width: none;
+    margin-top: 12px;
+    font: 500 1rem/1.4 var(--sans);
   }
 
-  .heroes .by {
-    margin-top: 6px;
-    color: var(--ink-2);
-    font-size: 1rem;
+  .rest {
+    padding-block: 12px 72px;
   }
 
   .rest p {
-    max-width: 46ch;
-    margin-top: 18px;
+    max-width: 40ch;
+    margin-top: 16px;
     font-size: 1.25rem;
     line-height: 1.5;
   }
 
-  .sand {
-    margin-bottom: 48px;
-  }
-
   @media (min-width: 900px) {
-    .heroes li {
-      grid-template-columns: 7fr 4fr;
-      align-items: center;
-      gap: 56px;
-      padding-block: 30px;
-    }
-
     .rest {
       display: grid;
       grid-template-columns: 5fr 6fr;

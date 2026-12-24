@@ -1,0 +1,210 @@
+---
+import { GROUPS, answer, say, show } from '../lib/blood';
+import { flatSkein } from '../lib/skein';
+---
+
+<div class="skein" id="skein">
+  <div class="drop" aria-hidden="true">
+    <svg viewBox="0 0 400 420"><path d="M200 -400V44" />{flatSkein().map((d) => <path d={d} />)}</svg>
+    <canvas></canvas>
+  </div>
+  <div class="words">
+    <slot />
+    <form>
+      <fieldset class="sides">
+        <legend class="sr-only">What do you want to see?</legend>
+        <label><input type="radio" name="side" value="need" checked /><span>I need</span></label>
+        <label><input type="radio" name="side" value="give" /><span>I can give</span></label>
+      </fieldset>
+      <fieldset class="groups">
+        <legend class="sr-only">Blood group</legend>
+        {
+          GROUPS.map((g) => (
+            <label data-group={g}>
+              <input type="radio" name="group" value={g} aria-label={say(g)} />
+              <span>{show(g)}</span>
+            </label>
+          ))
+        }
+      </fieldset>
+    </form>
+    <p class="answer" id="skein-answer" aria-live="polite">Pick a group. Its matches pull tight.</p>
+    <noscript><p>{answer('need', 'AB+')} {answer('give', 'O-')}</p></noscript>
+    <slot name="after" />
+  </div>
+</div>
+
+<script>
+  import '../scripts/skein';
+</script>
+
+<style>
+  .skein {
+    display: grid;
+  }
+
+  .drop {
+    position: relative;
+    height: min(76vw, 40svh);
+    margin-top: -8px;
+  }
+
+  canvas,
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  canvas {
+    opacity: 0;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  canvas:active {
+    cursor: grabbing;
+  }
+
+  svg {
+    fill: none;
+    stroke: var(--red);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: wait 1.4s step-end;
+  }
+
+  /* Nobody sees the flat drawing while the real one is on its way. */
+  @keyframes wait {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .live canvas {
+    opacity: 1;
+  }
+
+  .live svg {
+    display: none;
+  }
+
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  .sides {
+    display: flex;
+    gap: 22px;
+  }
+
+  .sides span {
+    display: block;
+    padding-block: 8px;
+    border-bottom: var(--thread) solid transparent;
+    color: var(--ink-2);
+    font-weight: 600;
+  }
+
+  .sides :checked + span {
+    border-color: var(--red);
+    color: var(--ink);
+  }
+
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    margin-top: 10px;
+  }
+
+  .groups span {
+    display: grid;
+    place-items: center;
+    height: 48px;
+    border-radius: 24px;
+    font: 600 1.25rem/1 var(--serif);
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .groups .on span {
+    color: var(--red);
+  }
+
+  .groups :checked + span {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  input:focus-visible + span {
+    outline: 3px solid var(--red);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .groups label:hover :not(:checked) + span {
+      background: var(--red-tint);
+    }
+  }
+
+  .answer {
+    min-height: 2.6em;
+    margin-top: 12px;
+    font: 500 1.3125rem/1.3 var(--serif);
+  }
+
+  @media (min-width: 900px) {
+    .skein {
+      grid-template-columns: 7fr 5fr;
+      align-items: center;
+      min-height: min(100svh - 76px, 820px);
+    }
+
+    .words {
+      grid-area: 1 / 1;
+      position: relative;
+      padding-block: 32px;
+    }
+
+    .drop {
+      grid-area: 1 / 2;
+      align-self: stretch;
+      height: auto;
+      margin: 0 -130px 0 -110px;
+    }
+
+    .groups {
+      width: min(100%, 560px);
+    }
+
+    .groups span {
+      height: 58px;
+      border-radius: 29px;
+      font-size: 1.625rem;
+    }
+
+    .answer {
+      margin-top: 18px;
+      font-size: 1.75rem;
+    }
+  }
+</style>

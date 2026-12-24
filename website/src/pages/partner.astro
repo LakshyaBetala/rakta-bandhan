@@ -2,13 +2,13 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Thread from '../components/Thread.astro';
-import { APP_IS_LIVE, mailto } from '../lib/site';
+import { mailto } from '../lib/site';
 
 const ways = [
-  ['Hospitals and blood banks', 'Tell families about the app at the moment they need it, and tell us what your team needs from a donor who walks in.', 'Hospital or blood bank'],
-  ['Rotary clubs and other groups', 'Open Rakta Bandhan in your city. You bring the members and the camps. The app is ready to use.', 'Club or group'],
-  ['Colleges and offices', 'Sign up donors on one day, so that a whole campus or office can be asked when someone nearby needs blood.', 'College or office'],
-  ['Companies and CSR teams', 'Pay for donation drives, donor certificates or running costs. Your name never appears on a blood request or in an emergency.', 'Company or CSR'],
+  ['Hospitals and blood banks', 'Tell families about the app at the moment they need it.', 'Hospital or blood bank'],
+  ['Rotary clubs and other groups', 'Open Rakta Bandhan in your city. You bring the members and the camps.', 'Club or group'],
+  ['Colleges and offices', 'Sign up a whole campus or office in one day.', 'College or office'],
+  ['Companies and CSR teams', 'Pay for drives, certificates or running costs. Your name never appears on a blood request.', 'Company or CSR'],
 ];
 ---
 
@@ -20,7 +20,7 @@ const ways = [
   <PageHero
     tone="ember"
     title="Help more people find a donor"
-    lead="A donor app works when enough people nearby have joined. That takes hospitals, clubs, colleges and companies."
+    lead="It works when enough people nearby have joined. You can bring them."
     compact
   >
     <Thread slot="art" name="rope" />
@@ -41,13 +41,10 @@ const ways = [
       <h2>How it starts</h2>
       <div>
         <ol>
-          <li><strong>You write to us.</strong> Tell us your city, your organisation and what you have in mind. Two lines are enough.</li>
-          <li><strong>We talk.</strong> We agree what each side will do, who the contact person is and when to begin.</li>
-          <li><strong>We put it in writing.</strong> We use your name or logo only after that, and only the way you agreed.</li>
+          <li><strong>You write to us.</strong> Two lines are enough.</li>
+          <li><strong>We talk.</strong> Who does what, and when to begin.</li>
+          <li><strong>We put it in writing.</strong> We use your name or logo only after that.</li>
         </ol>
-        <p>
-          We are starting in Chennai, and the Android app {APP_IS_LIVE ? 'is on Google Play' : 'is being prepared for Google Play'}. If you are in another city, write anyway, because a club or hospital that is ready to help is how we choose where to open next.
-        </p>
         <p>
           Planning a donation camp? <a href="/blog/organise-blood-donation-camp">This guide</a> explains who can hold one, what the blood centre brings and what you arrange. If you run a blood centre in Chennai, please check your entry in <a href="/blood-banks-chennai">our list of blood banks</a>.
         </p>

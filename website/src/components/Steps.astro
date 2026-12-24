@@ -7,18 +7,17 @@ import talk from '../assets/screens/chat.png';
 import confirm from '../assets/screens/thank_you.png';
 
 const steps = [
-  { img: ask, title: 'Ask', text: 'Give the blood group, units, how urgent it is and the hospital.', alt: 'A new request in the app: blood group A+, urgent, with the hospital location filled in.' },
-  { img: alert, title: 'Alert', text: 'Available donors nearby with a compatible group get an alert.', alt: 'A donor sees an urgent A+ request close by, with a button to see it and help.' },
-  { img: accept, title: 'Accept', text: 'The first donor to accept is your match. The request locks to them.', alt: 'The app shows that the donor and the family are now connected.' },
-  { img: talk, title: 'Talk', text: 'Chat or call inside the app to agree when and where to meet.', alt: 'A short chat between the donor and the family about meeting at the blood bank.' },
-  { img: confirm, title: 'Confirm', text: 'You both confirm the donation. The donor gets a certificate, then rests.', alt: 'The app thanks the donor for giving blood.' },
+  { img: ask, title: 'Ask', text: 'Blood group, units, how urgent, which hospital.', alt: 'A new request in the app: blood group A+, urgent, with the hospital location filled in.' },
+  { img: alert, title: 'Alert', text: 'Only donors nearby who match get a message.', alt: 'A donor sees an urgent A+ request close by, with a button to see it and help.' },
+  { img: accept, title: 'Accept', text: 'The first yes ends the search.', alt: 'The app shows that the donor and the family are now connected.' },
+  { img: talk, title: 'Talk', text: 'Chat or call in the app, then meet at the blood bank.', alt: 'A short chat between the donor and the family about meeting at the blood bank.' },
+  { img: confirm, title: 'Confirm', text: 'You both confirm. The donor gets a certificate and time to rest.', alt: 'The app thanks the donor for giving blood.' },
 ];
 ---
 
 <section class="section" id="how">
   <div class="wrap">
     <h2>One request, five steps</h2>
-    <p class="lead">From asking for blood to thanking the person who gave it.</p>
   </div>
   <div class="line" role="region" aria-label="The five steps, with app screens" tabindex="0">
     <ol class="steps">
@@ -40,15 +39,10 @@ const steps = [
       }
     </ol>
   </div>
-  <div class="wrap more"><slot /></div>
   <p class="wrap small note">Real screens from the app, with made-up names. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
 </section>
 
 <style>
-  .lead {
-    margin-top: 14px;
-  }
-
   /* The five screens hang from one thread. On a phone you swipe along it. */
   .line {
     margin-top: 28px;
@@ -165,7 +159,7 @@ const steps = [
       --tall: min(100svh - 132px, 740px);
       position: relative;
       grid-auto-flow: row;
-      grid-template: repeat(5, 86svh) / 7fr 5fr;
+      grid-template: repeat(5, 72svh) / 7fr 5fr;
       width: 100%;
       max-width: calc(1168px + 2 * var(--gutter));
       margin-inline: auto;

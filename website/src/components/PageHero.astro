@@ -88,6 +88,10 @@ const { title, lead, tone = 'paper', shape = 'side', compact = false, grid, gold
     line-height: 1.5;
   }
 
+  :is(.ember, .red) .words :global(.lead) {
+    color: inherit;
+  }
+
   .words :global(.actions) {
     margin-top: 28px;
   }

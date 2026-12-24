@@ -1,21 +1,13 @@
 ---
 import { Forward } from '@lucide/astro';
 import { DROP } from '../lib/loom';
-
-const replies = [
-  ['Is this still needed?', 'A request locks when a donor accepts and closes after six hours, so an old one stops travelling.'],
-  ['I am B+. Can I help?', 'Only donors nearby with a compatible group are alerted. Other phones stay quiet.'],
-  ['Whose number is this?', 'Nobody has to post one. You chat and call inside the app.'],
-];
 ---
 
 <section class="section sand">
   <div class="wrap">
     <div class="head">
       <h2>You have seen this message</h2>
-      <p class="lead">
-        It reaches hundreds of people who cannot help, and keeps travelling long after the patient has gone home. Then the questions start.
-      </p>
+      <p class="lead">It keeps travelling long after the patient has gone home. We send only the line that matters, only to people who can help.</p>
     </div>
 
     <figure class="message" id="forward">
@@ -29,15 +21,6 @@ const replies = [
       <svg class="survivor" viewBox="0 0 40 48" aria-hidden="true"><path d={DROP} /><text x="20" y="36.5">O+</text></svg>
       <figcaption class="sr-only">An example of a forwarded blood request. Everything is struck out except the blood group and the units.</figcaption>
     </figure>
-
-    <dl>
-      {replies.map(([q, a]) => (
-        <div>
-          <dt>{q}</dt>
-          <dd>{a}</dd>
-        </div>
-      ))}
-    </dl>
   </div>
 </section>
 
@@ -64,7 +47,7 @@ const replies = [
 
   .message {
     position: relative;
-    margin-top: 36px;
+    margin: 36px 0 28px;
     padding: 22px 20px 120px;
     border-radius: 28px 28px 28px 0;
     background: var(--white);
@@ -128,39 +111,6 @@ const replies = [
     text-anchor: middle;
   }
 
-  dl {
-    display: grid;
-    gap: 26px;
-    margin-top: 72px;
-  }
-
-  dl > div {
-    display: grid;
-    gap: 8px;
-  }
-
-  dt,
-  dd {
-    width: fit-content;
-    padding: 14px 20px;
-    font-size: 1.125rem;
-    line-height: 1.45;
-  }
-
-  dt {
-    border-radius: 22px 22px 22px 0;
-    background: var(--white);
-    font-weight: 600;
-  }
-
-  dd {
-    max-width: min(34em, 88%);
-    margin-left: auto;
-    border-radius: 22px 22px 0 22px;
-    background: var(--red);
-    color: var(--white);
-  }
-
   @media (min-width: 900px) {
     .head {
       display: grid;
@@ -177,6 +127,7 @@ const replies = [
 
     .message {
       margin-top: 52px;
+      margin-bottom: 40px;
       padding: 40px 48px 52px;
       border-radius: 40px 40px 40px 0;
     }
@@ -185,21 +136,6 @@ const replies = [
       right: 40px;
       bottom: -72px;
       height: 78%;
-    }
-
-    dl {
-      width: 82%;
-      margin: 96px auto 0;
-    }
-
-    dt,
-    dd {
-      padding: 18px 26px;
-      font-size: 1.3125rem;
-    }
-
-    dd {
-      max-width: 27em;
     }
   }
 </style>

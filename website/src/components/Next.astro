@@ -3,14 +3,12 @@
 interface Props {
   href: string;
   title: string;
-  text: string;
 }
-const { href, title, text } = Astro.props;
+const { href, title } = Astro.props;
 ---
 
 <a class="next" href={href}>
   <span class="wrap">
-    <span class="text">{text}</span>
     <span class="row">
       <span class="title">{title}</span>
       <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20C25 20 30 34 50 27S80 20 100 20" /></svg>
@@ -22,7 +20,7 @@ const { href, title, text } = Astro.props;
 <style>
   .next {
     display: block;
-    padding-block: clamp(52px, 7vw, 96px);
+    padding-block: clamp(36px, 4.4vw, 60px);
     background: var(--red);
     color: var(--on-ember);
     text-decoration: none;
@@ -33,21 +31,13 @@ const { href, title, text } = Astro.props;
     outline-offset: -8px;
   }
 
-  .wrap,
-  .text {
+  .wrap {
     display: block;
-  }
-
-  .text {
-    max-width: 40ch;
-    font-size: 1.1875rem;
-    line-height: 1.45;
   }
 
   .row {
     display: flex;
     align-items: center;
-    margin-top: 14px;
   }
 
   .title {

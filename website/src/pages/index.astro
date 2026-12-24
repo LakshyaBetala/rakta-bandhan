@@ -1,18 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import Loom from '../components/Loom.astro';
-import Slogan from '../components/Slogan.astro';
+import Skein from '../components/Skein.astro';
 import Forward from '../components/Forward.astro';
-import Steps from '../components/Steps.astro';
-import Knot from '../components/Knot.astro';
+import Short from '../components/Short.astro';
+import Slogan from '../components/Slogan.astro';
 import Who from '../components/Who.astro';
-import PostList from '../components/PostList.astro';
 import Opens from '../components/Opens.astro';
-import { APP_IS_LIVE, appLink } from '../lib/site';
-import { getPosts } from '../lib/posts';
-
-const posts = await getPosts();
-const picks = [...posts.filter((p) => p.data.featured), ...posts.filter((p) => !p.data.featured)].slice(0, 3);
+import { APP_IS_LIVE } from '../lib/site';
 ---
 
 <Base
@@ -21,108 +15,60 @@ const picks = [...posts.filter((p) => p.data.featured), ...posts.filter((p) => !
 >
   <section class="hero">
     <div class="wrap">
-      <div class="top">
-        <h1>Need blood? See who can give.</h1>
-        <p class="lead">
-          Rakta Bandhan is a free app that alerts compatible donors near the hospital.{' '}
-          {APP_IS_LIVE ? 'It works in Chennai today.' : 'It is not out yet, and Chennai comes first.'}
-        </p>
-      </div>
-      <Loom />
-      <div class="foot">
-        <div class="actions">
-          <a class="btn" href="/need-blood#write" data-write>Write a blood request</a>
-          <a class="btn quiet" href={APP_IS_LIVE ? appLink.href : '#opens'}>{appLink.label}</a>
-        </div>
+    <Skein>
+      <h1>Need blood? See who can give.</h1>
+      <p class="lead">
+        A free app that alerts matching donors near the hospital. {APP_IS_LIVE ? 'Now in Chennai.' : 'Opening first in Chennai.'}
+      </p>
+      <div slot="after">
+        <a class="btn" href="/need-blood#write" data-write>Write a blood request</a>
         <p class="small">For whole blood and red cells. The hospital always makes the final match.</p>
       </div>
+    </Skein>
     </div>
   </section>
-  <Slogan />
   <Forward />
-  <Steps><a class="btn quiet" href="/how-it-works">See it from both ends</a></Steps>
-  <Knot />
+  <Short />
+  <Slogan />
   <Who />
-  <section class="section">
-    <div class="wrap">
-      <div class="blog-head">
-        <h2>Read this before you need it</h2>
-        <a href="/blog">All articles</a>
-      </div>
-      <PostList posts={picks} />
-    </div>
-  </section>
   <Opens />
 </Base>
 
 <style>
   .hero {
-    padding-block: 28px 64px;
-  }
-
-  .top {
-    margin-bottom: 26px;
+    overflow: clip;
   }
 
   h1 {
-    font-size: clamp(3rem, 7vw, 6.5rem);
-    line-height: 0.96;
-    letter-spacing: -0.035em;
+    font-size: clamp(2.875rem, 7.6vw, 7rem);
+    line-height: 0.94;
+    letter-spacing: -0.038em;
   }
 
-  .top .lead {
-    margin-top: 14px;
-    max-width: 38ch;
+  .lead {
+    max-width: 34ch;
+    margin-block: 14px 12px;
   }
 
-  .foot {
-    display: grid;
-    gap: 14px;
-    margin-top: 14px;
-  }
-
-  .blog-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px 32px;
-    margin-bottom: 36px;
-  }
-
-  .blog-head a {
-    padding-block: 10px;
-    font-weight: 600;
+  .small {
+    margin-top: 12px;
   }
 
   @media (max-width: 479px) {
-    .hero .btn {
-      flex: 1 1 100%;
+    .btn {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .hero {
+      padding-bottom: 48px;
     }
   }
 
   @media (min-width: 900px) {
-    .hero {
-      padding-block: 32px 80px;
-    }
-
-    .top {
-      display: grid;
-      grid-template-columns: 8fr 4fr;
-      align-items: end;
-      gap: 56px;
-      margin-bottom: 24px;
-    }
-
-    .top .lead {
-      margin: 0 0 10px;
-    }
-
-    .foot {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
+    .lead {
+      margin-block: 24px 26px;
     }
   }
 </style>

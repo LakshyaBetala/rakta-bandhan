@@ -1,0 +1,141 @@
+---
+import { Image } from 'astro:assets';
+import ask from '../assets/screens/new_request.png';
+import accept from '../assets/screens/accepted.png';
+import confirm from '../assets/screens/thank_you.png';
+
+const acts = [
+  { img: ask, title: 'You ask once', text: 'Blood group, units, hospital.', alt: 'The app’s request screen, filled in for A+ blood.' },
+  { img: accept, title: 'One donor says yes', text: 'The search ends for everyone else.', alt: 'The app shows that a donor and a family are connected.' },
+  { img: confirm, title: 'You both confirm', text: 'The donor gets a thank you, and time to rest.', alt: 'The app thanks the donor for giving blood.' },
+];
+---
+
+<section class="section" id="how">
+  <div class="wrap">
+    <h2 class="display">Ask once. Meet one person.</h2>
+    <ol class="acts">
+      {
+        acts.map((a) => (
+          <li>
+            <div class="phone"><Image src={a.img} alt={a.alt} widths={[240, 360, 540]} sizes="(min-width: 900px) 270px, 150px" quality={82} /></div>
+            <div>
+              <h3>{a.title}</h3>
+              <p>{a.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <a class="btn quiet" href="/how-it-works">See all five steps</a>
+  </div>
+</section>
+
+<style>
+  .section {
+    overflow: clip;
+  }
+
+  .acts {
+    display: grid;
+    gap: 36px;
+    margin-block: 40px;
+    view-timeline: --acts block;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 132px 1fr;
+    align-items: center;
+    gap: 28px;
+  }
+
+  /* Alternate sides, so the eye swings down the page. */
+  li:nth-child(2) {
+    grid-template-columns: 1fr 132px;
+    text-align: right;
+  }
+
+  li:nth-child(2) .phone {
+    order: 1;
+  }
+
+  .phone {
+    --turn: 24deg;
+    perspective: 900px;
+  }
+
+  li:nth-child(2) .phone {
+    --turn: -24deg;
+  }
+
+  img {
+    width: 100%;
+    border: 1px solid #d9c7b1;
+    border-radius: 16px;
+    background: var(--ground);
+    box-shadow: 0 22px 40px -18px rgb(74 13 8 / 0.42);
+    transform: rotateY(var(--turn));
+  }
+
+  h3 {
+    font: 600 clamp(1.625rem, 2.7vw, 2.25rem) / 1.08 var(--serif);
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    margin-top: 8px;
+    color: var(--ink-2);
+  }
+
+  @media (min-width: 900px) {
+    /* Three phones stand in a half circle and swing round to face you. */
+    .acts {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-block: 64px 48px;
+    }
+
+    li,
+    li:nth-child(2) {
+      display: block;
+      text-align: center;
+    }
+
+    .phone {
+      width: 270px;
+      margin: 0 auto 32px;
+      perspective: 1300px;
+    }
+
+    li:nth-child(2) .phone {
+      --turn: 0deg;
+      margin-top: -44px;
+      margin-bottom: 76px;
+    }
+
+    li:nth-child(3) .phone {
+      --turn: -24deg;
+    }
+
+    img {
+      border-radius: 28px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      img {
+        animation: face linear both;
+        animation-timeline: --acts;
+        animation-range: entry 0% cover 60%;
+      }
+    }
+
+    @keyframes face {
+      from {
+        transform: translateY(70px) rotateY(calc(var(--turn) * 2.6)) rotateX(12deg);
+      }
+    }
+  }
+</style>

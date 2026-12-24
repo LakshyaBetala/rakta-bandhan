@@ -6,18 +6,11 @@ import Next from '../components/Next.astro';
 import Sources from '../components/Sources.astro';
 import { appLink } from '../lib/site';
 
-const basics = [
-  ['18 to 65', 'years old. If it is your first time, not over 60.'],
-  ['45 kg', 'or more in weight.'],
-  ['12.5 g/dl', 'of haemoglobin or more. They check it on the spot.'],
-  ['350 ml', 'is what they take. It may be 450 if you weigh 55 kg or more.'],
-  ['10 minutes', 'at most, usually, with the needle in.'],
-];
 const day = [
-  ['Eat first', 'Have a proper meal and drink water. Never donate while fasting.'],
-  ['Answer honestly', 'They ask everyone the same health questions. Your answers are private.'],
-  ['Get checked', 'Weight, blood pressure, pulse and one drop of blood.'],
-  ['Give', 'You lie back and feel a pinch. Then you wait.'],
+  ['Eat first', 'A proper meal and plenty of water.'],
+  ['Answer honestly', 'Everyone gets the same health questions.'],
+  ['Get checked', 'Weight, blood pressure, pulse, one drop of blood.'],
+  ['Give', 'A pinch, then about ten minutes.'],
   ['Stay a while', 'Have the snack, even if you feel fine.'],
 ];
 ---
@@ -29,26 +22,37 @@ const day = [
 >
   <div class="page wrap intro">
     <h1>Someone out there needs your group</h1>
-    <p class="lead">Tap your drop in the top row. The threads that pull tight lead to everyone who could receive your red cells.</p>
+    <p class="lead">Tap your drop in the top row. The tight threads lead to everyone you could help.</p>
   </div>
   <div class="wrap loom-wrap"><Loom /></div>
 
   <section class="section sand">
     <div class="wrap">
       <h2 class="display">Can you give?</h2>
-      <dl class="basics">
-        {basics.map(([n, t]) => <div><dt>{n}</dt><dd>{t}</dd></div>)}
-      </dl>
-      <p class="more">A cold, a new tattoo or a recent vaccine can mean waiting. <a href="/blog/can-i-donate-blood-india">See every rule in plain words</a>. The doctor at the blood centre makes the final decision.</p>
+      <p class="rule">You are <b>18 to 65</b>. You weigh <b>45 kg</b> or more. Your haemoglobin is at least <b>12.5 g/dl</b>.</p>
+      <p class="more">First time? Not over 60. A cold, a new tattoo or a recent vaccine can mean waiting. The doctor at the blood centre decides. <a href="/blog/can-i-donate-blood-india">See every rule</a></p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap day">
-      <h2 class="display">What the day is like</h2>
-      <ol>
-        {day.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
-      </ol>
+      <figure>
+        <svg viewBox="0 0 200 300" role="img" aria-label="A blood bag filling up">
+          <defs><clipPath id="bag"><path d="M44 40H156Q176 40 176 62V190Q176 236 128 244H72Q24 236 24 190V62Q24 40 44 40Z" /></clipPath></defs>
+          <g clip-path="url(#bag)">
+            <rect class="empty" width="200" height="300" />
+            <path class="blood" d="M-200 78Q-175 66 -150 78T-100 78T-50 78T0 78T50 78T100 78T150 78T200 78V300H-200Z" />
+          </g>
+          <path class="edge" d="M84 40V18H116V40M44 40H156Q176 40 176 62V190Q176 236 128 244H72Q24 236 24 190V62Q24 40 44 40ZM100 244V296" />
+        </svg>
+        <figcaption><strong>350 ml</strong> is what they take. It may be 450 if you weigh 55 kg or more.</figcaption>
+      </figure>
+      <div>
+        <h2 class="display">What the day is like</h2>
+        <ol>
+          {day.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -56,13 +60,13 @@ const day = [
     <div class="wrap rest">
       <div>
         <h2 class="display">Then you rest</h2>
-        <p>Men can give again after <strong>90 days</strong>. Women should wait <strong>120</strong>. Your body needs that time to make new red cells, and <a href="/blog/how-often-can-you-donate-blood">this is why the gap differs</a>.</p>
+        <p>Men can give again after <strong>90 days</strong>. Women should wait <strong>120</strong>. <a href="/blog/how-often-can-you-donate-blood">Why the gap differs</a></p>
         <div class="actions">
           <a class="btn light" href="/blood-banks-chennai#donate">Where to give in Chennai</a>
           <a class="btn line" href={appLink.href}>{appLink.label}</a>
         </div>
       </div>
-      <Thread name="coil" caption="Ninety beads for ninety days. On the gold one, you can give again." scroll />
+      <Thread name="coil" caption="Ninety beads, ninety days. Women wait thirty more." scroll />
     </div>
   </section>
 
@@ -72,7 +76,7 @@ const day = [
       { name: 'CDSCO, donor criteria, G.S.R. 166(E), 11 March 2020', url: 'https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadBloodBank/Guidelines_for_blood_bank-merged-with-GSR-166E-dated-11.03.2020.pdf' },
     ]}
   />
-  <Next href="/club" title="The club" text="An app does not run itself. These are the people in Chennai who look after it." />
+  <Next href="/club" title="The club" />
 </Base>
 
 <style>
@@ -92,67 +96,116 @@ const day = [
     padding-bottom: 56px;
   }
 
-  .basics {
-    margin-top: 44px;
+  .rule {
+    max-width: 17em;
+    margin-top: 28px;
+    font: 600 clamp(2.125rem, 6.6vw, 5.75rem) / 1.04 var(--serif);
+    letter-spacing: -0.03em;
   }
 
-  .basics div {
-    padding-block: 18px;
-    border-top: 1px solid #dccbb5;
-  }
-
-  dt {
+  b {
     color: var(--red);
-    font: 600 clamp(3rem, 9vw, 7.5rem) / 0.95 var(--serif);
-    letter-spacing: -0.035em;
+    font-weight: inherit;
     white-space: nowrap;
   }
 
-  dd {
-    max-width: 30ch;
-    margin-top: 6px;
-    font-size: 1.1875rem;
-    line-height: 1.4;
+  .more {
+    max-width: 60ch;
+    margin-top: 32px;
   }
 
-  .more {
-    max-width: 56ch;
-    margin-top: 28px;
+  .day {
+    display: grid;
+    gap: 48px;
+  }
+
+  figure {
+    display: grid;
+    grid-template-columns: 116px 1fr;
+    align-items: center;
+    gap: 24px;
+    max-width: 440px;
+  }
+
+  figure svg {
+    width: 100%;
+    overflow: visible;
+  }
+
+  .empty {
+    fill: var(--red-tint);
+  }
+
+  .blood {
+    fill: var(--red);
+  }
+
+  .edge {
+    fill: none;
+    stroke: var(--red-dark);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  figcaption {
+    line-height: 1.45;
+  }
+
+  figcaption strong {
+    display: block;
+    color: var(--red);
+    font: 600 2.5rem/1 var(--serif);
   }
 
   .day ol {
     display: grid;
-    gap: 28px;
-    margin-top: 36px;
-    padding: 0 0 0 30px;
-    border-left: var(--thread) solid var(--red);
+    gap: 22px;
+    margin-top: 32px;
+    padding: 0;
     list-style: none;
   }
 
   h3 {
-    position: relative;
-    font: 600 clamp(1.625rem, 3.2vw, 2.5rem) / 1.15 var(--serif);
+    font: 600 clamp(1.5rem, 2.6vw, 2.125rem) / 1.15 var(--serif);
     letter-spacing: -0.015em;
   }
 
-  /* A knot on the thread. */
-  h3::before {
-    content: '';
-    position: absolute;
-    top: 0.32em;
-    left: -40px;
-    width: 17px;
-    height: 17px;
-    border: var(--thread) solid var(--red);
-    border-radius: 50%;
-    background: var(--ground);
-  }
-
-  .day p {
-    max-width: 44ch;
-    margin-top: 4px;
+  .day li p {
     color: var(--ink-2);
     font-size: 1.125rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .blood {
+      animation: slosh 5s linear infinite;
+    }
+
+    @supports (animation-timeline: view()) {
+      .day {
+        view-timeline: --day block;
+      }
+
+      .blood {
+        animation:
+          slosh 5s linear infinite,
+          fill linear both;
+        animation-timeline: auto, --day;
+        animation-range: normal, entry 50% exit 10%;
+      }
+    }
+
+    @keyframes slosh {
+      to {
+        transform: translateX(100px);
+      }
+    }
+
+    @keyframes fill {
+      from {
+        translate: 0 170px;
+      }
+    }
   }
 
   .rest {
@@ -192,15 +245,6 @@ const day = [
       align-items: end;
     }
 
-    .basics div {
-      display: grid;
-      grid-template-columns: 7fr 4fr;
-      align-items: baseline;
-      gap: 56px;
-      padding-block: 14px 22px;
-    }
-
-    .day,
     .rest {
       display: grid;
       grid-template-columns: 5fr 6fr;
@@ -212,14 +256,31 @@ const day = [
       align-items: center;
     }
 
-    .day h2 {
+    .day {
+      grid-template-columns: 5fr 6fr;
+      gap: 72px;
+    }
+
+    figure {
       position: sticky;
-      top: 130px;
+      top: 120px;
+      display: block;
+      align-self: start;
+      width: 260px;
+      margin-inline: auto;
+    }
+
+    figcaption {
+      position: relative;
+      width: fit-content;
+      margin-top: 12px;
+      padding-block: 10px;
+      background: var(--ground);
     }
 
     .day ol {
-      gap: 48px;
-      margin-top: 10px;
+      gap: 40px;
+      margin-top: 48px;
     }
 
     .rest p {

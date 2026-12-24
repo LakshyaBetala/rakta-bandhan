@@ -8,16 +8,14 @@ const groups = [
       ['Need blood now', '/need-blood'],
       ['Give blood', '/donate'],
       ['Blood banks in Chennai', '/blood-banks-chennai'],
-      ['Who can give blood to whom', '/blog/who-can-give-blood-to-whom'],
-      ['Who can donate blood', '/blog/can-i-donate-blood-india'],
-      ['All articles', '/blog'],
+      ['How it works', '/how-it-works'],
+      ['Articles', '/blog'],
     ],
   },
   {
     title: 'Rakta Bandhan',
     links: [
       ['About', '/about'],
-      ['How it works', '/how-it-works'],
       ['Vision and mission', '/vision'],
       ['The club', '/club'],
       ['Mission 35', '/mission-35'],
@@ -26,7 +24,7 @@ const groups = [
     ],
   },
   {
-    title: 'Your data and our rules',
+    title: 'Rules',
     links: [
       ['Privacy policy', '/legal/privacy'],
       ['Terms of use', '/legal/terms'],
@@ -40,7 +38,7 @@ const groups = [
 <footer class="site-footer">
   <div class="wrap">
     <p class="emergency">
-      Rakta Bandhan is not a blood bank or a medical service. In an emergency, call <a href="tel:108">108</a> or <a href="tel:112">112</a> and speak to the hospital.
+      In an emergency, call <a href="tel:108">108</a> or <a href="tel:112">112</a>.
     </p>
     <div class="groups">
       {
@@ -59,7 +57,7 @@ const groups = [
       }
     </div>
     <p class="small">
-      A service project of Madras Cosmos Charitable Trust, Chennai, managed by Rotary Club of Madras Cosmos, with support from Rotary International District 3233. Write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+      Rakta Bandhan is not a blood bank or a medical service. It is a project of Madras Cosmos Charitable Trust, Chennai, managed by Rotary Club of Madras Cosmos, with support from Rotary International District 3233. Write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
     </p>
   </div>
   <p class="wordmark" aria-hidden="true">Rakta Bandhan</p>
@@ -67,7 +65,7 @@ const groups = [
 
 <style>
   .site-footer {
-    padding-top: clamp(56px, 8vw, 104px);
+    padding-top: clamp(48px, 5vw, 72px);
     overflow: clip;
     background: var(--ember);
     color: var(--on-ember);
@@ -95,7 +93,7 @@ const groups = [
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 36px 20px;
-    margin-block: clamp(48px, 7vw, 88px) 44px;
+    margin-block: 36px;
   }
 
   h2 {
@@ -125,7 +123,7 @@ const groups = [
 
   /* The name, edge to edge, standing on the bottom of the page. */
   .wordmark {
-    margin-top: clamp(40px, 6vw, 72px);
+    margin-top: 40px;
     color: var(--gold);
     font: 600 14.2vw/0.76 var(--serif);
     letter-spacing: -0.04em;

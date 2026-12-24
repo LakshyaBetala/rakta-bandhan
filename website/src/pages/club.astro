@@ -7,16 +7,15 @@ import Next from '../components/Next.astro';
 import Sources from '../components/Sources.astro';
 import { CLUB_URL, SOURCES } from '../lib/club';
 
-const years: [when: string, what: string, more: string][] = [
-  ['1992', 'The club is chartered', 'It has met in Chennai ever since, and is part of Rotary International District 3233.'],
-  ['July 2024', 'Its first woman president', 'Rtn. Radhika Dhruv is installed as the 33rd president. On the same evening 41 people join, and a club of 10 becomes a club of 51.'],
-  ['January 2025', 'Carry your own cloth bag', 'On Republic Day, thousands of school students in T. Nagar take a pledge with the club to give up plastic bags.'],
-  ['July 2026', 'Its youngest president', 'Rtn. CA Adarsh Betala takes office at 27 and opens the 35th year with 35 service projects. Rakta Bandhan is one of the five that lead it.'],
+const years: { n: number; when: string; what: string; more: string }[] = [
+  { n: 1, when: '1992', what: 'The club begins', more: 'Chartered in Chennai, and still meeting here.' },
+  { n: 33, when: '2024', what: 'Its first woman president', more: 'Rtn. Radhika Dhruv takes office. In one evening a club of 10 becomes a club of 51.' },
+  { n: 35, when: '2026', what: 'Its youngest president', more: 'Rtn. CA Adarsh Betala, 27, opens the 35th year with 35 projects.' },
 ];
 const people = [
-  ['Rtn. Bindhya S', 'Club Secretary, 2026-27'],
-  ['PHF Rtn. Radhika Dhruv', '33rd president of the club. Rakta Bandhan was her idea'],
-  ['Rtn. Shriram Duvvuri', 'District Governor, Rotary International District 3233'],
+  ['Rtn. Bindhya S', 'Club secretary'],
+  ['PHF Rtn. Radhika Dhruv', 'Rakta Bandhan was her idea'],
+  ['Rtn. Shriram Duvvuri', 'District Governor, District 3233'],
 ];
 ---
 
@@ -29,9 +28,9 @@ const people = [
   <PageHero
     tone="ember"
     title="Rotary Club of Madras Cosmos"
-    lead="Friends and neighbours in Chennai who give their time to other people’s problems. They have done it since 1992, and they manage Rakta Bandhan."
+    lead="Friends and neighbours in Chennai who have worked on other people’s problems since 1992."
   >
-    <Thread slot="art" name="stars" caption="51 stars for the 51 people in the club in July 2024. Join some of them and they make a drop. The gold one is its president, Rtn. CA Adarsh Betala." />
+    <Thread slot="art" name="stars" caption="51 stars for the 51 people in the club in July 2024. The gold one is its president, Rtn. CA Adarsh Betala." />
   </PageHero>
 
   <President />
@@ -45,17 +44,12 @@ const people = [
 
   <section class="section sand">
     <div class="wrap">
-      <h2 class="display">Thirty-five years on one thread</h2>
+      <h2 class="display">Thirty-five years, thirty-five threads</h2>
+      <svg class="warp" viewBox="0 0 1050 200" preserveAspectRatio="none" aria-hidden="true">
+        {Array.from({ length: 35 }, (_, i) => <path class:list={{ on: years.some((y) => y.n === i + 1) }} style={`--i:${i}`} d={`M${15 + i * 30} 0V200`} />)}
+      </svg>
       <ol class="years">
-        {years.map(([when, what, more]) => (
-          <li>
-            <p class="when">{when}</p>
-            <div>
-              <h3>{what}</h3>
-              <p>{more}</p>
-            </div>
-          </li>
-        ))}
+        {years.map((y) => <li><p class="when">{y.when}</p><h3>{y.what}</h3><p>{y.more}</p></li>)}
       </ol>
     </div>
   </section>
@@ -64,8 +58,7 @@ const people = [
     <div class="wrap join">
       <h2 class="display">Come to a meeting</h2>
       <div>
-        <p>The club meets on Thursdays at 7 pm in Mahalingapuram, near Nungambakkam. Check <a href={CLUB_URL} rel="noopener">the club’s own page</a> for the address and any change before you travel.</p>
-        <p>Rotary is a worldwide network of clubs like this one. Its motto is Service Above Self, and you do not need to be a member to help.</p>
+        <p>Thursdays, 7 pm, Mahalingapuram, near Nungambakkam. Check <a href={CLUB_URL} rel="noopener">the club’s page</a> before you travel. You do not need to be a member to help.</p>
         <div class="actions">
           <a class="btn" href="/partner">Work with us</a>
           <a class="btn quiet" href={SOURCES.instagram.url} rel="noopener">See the club on Instagram</a>
@@ -74,26 +67,19 @@ const people = [
     </div>
   </section>
 
-  <Sources list={[SOURCES.club, SOURCES.mission, SOURCES.radhika, SOURCES.bags, SOURCES.instagram]} />
-  <Next href="/mission-35" title="Mission 35" text="One year, thirty-five projects. See where Rakta Bandhan sits among them." />
+  <Sources list={[SOURCES.club, SOURCES.mission, SOURCES.radhika, SOURCES.instagram]} />
+  <Next href="/mission-35" title="Mission 35" />
 </Base>
 
 <style>
-  .people h2 {
-    margin-bottom: 12px;
-  }
-
   .others {
-    margin-top: 20px;
-  }
-
-  .others li {
-    padding-block: 20px;
-    border-bottom: 1px solid var(--border);
+    display: grid;
+    gap: 24px 40px;
+    margin-top: 32px;
   }
 
   h3 {
-    font: 600 clamp(1.5rem, 3.2vw, 2.5rem) / 1.15 var(--serif);
+    font: 600 clamp(1.5rem, 2.4vw, 1.875rem) / 1.15 var(--serif);
     letter-spacing: -0.015em;
   }
 
@@ -102,70 +88,51 @@ const people = [
     color: var(--ink-2);
   }
 
+  /* A loom strung with one thread for each year. */
+  .warp {
+    width: 100%;
+    max-width: none;
+    height: clamp(120px, 20vw, 260px);
+    margin-top: 44px;
+    overflow: visible;
+  }
+
+  .warp path {
+    fill: none;
+    stroke: #d3bfa6;
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .warp .on {
+    stroke: var(--red);
+    stroke-width: 5;
+  }
+
   .years {
     display: grid;
-    gap: 40px;
-    margin-top: 48px;
+    gap: 32px;
+    margin-top: 28px;
     padding: 0;
     list-style: none;
   }
 
-  .years li {
-    position: relative;
-    padding-left: 34px;
-  }
-
-  .years li::before {
-    content: '';
-    position: absolute;
-    top: 20px;
-    bottom: -60px;
-    left: 7px;
-    width: var(--thread);
-    background: var(--red);
-  }
-
-  .years li:last-child::before {
-    display: none;
-  }
-
-  .years li::after {
-    content: '';
-    position: absolute;
-    top: 14px;
-    left: 0;
-    width: 17px;
-    height: 17px;
-    border: var(--thread) solid var(--red);
-    border-radius: 50%;
-    background: var(--sand);
-  }
-
-  .years li:last-child::after {
-    background: var(--red);
-  }
-
   .when {
     color: var(--red);
-    font: 600 clamp(2.25rem, 5.4vw, 4.5rem) / 1.05 var(--serif);
+    font: 600 clamp(3rem, 6vw, 5rem) / 1 var(--serif);
     letter-spacing: -0.03em;
   }
 
-  .years div {
-    margin-top: 6px;
-  }
-
-  .years div p {
-    max-width: 48ch;
+  .years p:last-child {
+    max-width: 30ch;
     margin-top: 6px;
     color: var(--ink-2);
-    font-size: 1.125rem;
   }
 
   .join p {
-    max-width: 48ch;
+    max-width: 44ch;
     margin-top: 16px;
-    font-size: 1.1875rem;
+    font-size: 1.25rem;
   }
 
   .actions {
@@ -173,32 +140,19 @@ const people = [
   }
 
   @media (min-width: 900px) {
-    .others li {
-      display: grid;
-      grid-template-columns: 7fr 5fr;
-      align-items: baseline;
-      gap: 40px;
+    .others {
+      grid-template-columns: repeat(3, auto);
+      justify-content: space-between;
     }
 
+    /* The last two years sit under their own threads. */
     .years {
-      gap: 64px;
-      margin-top: 72px;
+      grid-template-columns: 1fr auto auto;
+      gap: 56px;
     }
 
-    .years li {
-      display: grid;
-      grid-template-columns: 5fr 6fr;
-      gap: 72px;
-      padding-left: 56px;
-    }
-
-    .years li::before {
-      top: 34px;
-      bottom: -100px;
-    }
-
-    .years li::after {
-      top: 26px;
+    .years li:nth-child(n + 2) {
+      width: 270px;
     }
 
     .join {
@@ -209,6 +163,26 @@ const people = [
 
     .join p:first-child {
       margin-top: 6px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .warp {
+        view-timeline: --warp block;
+      }
+
+      .warp path {
+        animation: drop linear both;
+        animation-timeline: --warp;
+        animation-range: entry calc(var(--i) * 1.4%) cover calc(26% + var(--i) * 0.6%);
+      }
+    }
+
+    @keyframes drop {
+      from {
+        transform: scaleY(0);
+      }
     }
   }
 </style>
