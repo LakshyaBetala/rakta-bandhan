@@ -1,0 +1,23 @@
+---
+import { cover, picture, type Picture } from '../lib/art';
+
+/** A still drawing: a named picture, or the cover of an article. */
+interface Props {
+  name?: Picture;
+  post?: string;
+  /** The small square ones have no background of their own. */
+  small?: boolean;
+  class?: string;
+}
+const { name, post = '', small = false, class: className } = Astro.props;
+---
+
+<svg class={className} viewBox={small ? '0 0 200 200' : '0 0 400 300'} preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={name ? picture(name) : cover(post)} />
+
+<style>
+  svg {
+    width: 100%;
+    font-family: var(--serif);
+    font-weight: 600;
+  }
+</style>

@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
+import { COVERS } from '../src/lib/art.ts';
 import { CENTRES } from '../src/lib/blood-centres.ts';
 
 const at = (path) => new URL(`../${path}`, import.meta.url);
@@ -11,6 +12,10 @@ const articles = readdirSync(at('src/content/blog'))
 
 test('every article has its own link preview', () => {
   for (const { id } of articles) assert.ok(existsSync(at(`public/og/blog-${id}.png`)), `${id}: run python tool/make_website_assets.py`);
+});
+
+test('every article has its own drawing', () => {
+  for (const { id } of articles) assert.ok(COVERS[id], `${id}: add a cover to src/lib/art.ts`);
 });
 
 test('90 days for men never appears without 120 for women', () => {

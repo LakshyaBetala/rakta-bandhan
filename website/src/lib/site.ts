@@ -19,11 +19,12 @@ export const appLink = APP_IS_LIVE
     };
 
 export const nav = [
-  { label: 'How it works', href: '/how-it-works' },
   { label: 'Give blood', href: '/donate' },
   { label: 'Blood banks', href: '/blood-banks-chennai' },
-  { label: 'The club', href: '/club' },
   { label: 'About', href: '/about' },
+  { label: 'The club', href: '/club' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Help', href: '/support' },
 ];
 
 export const formatDate = (d: Date) =>

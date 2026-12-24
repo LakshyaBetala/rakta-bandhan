@@ -1,0 +1,66 @@
+---
+import { DROP } from '../lib/loom';
+---
+
+<section class="section">
+  <div class="wrap">
+    <h2>About one unit in four still has to come from the patient’s own family and friends.</h2>
+    <svg viewBox="0 0 220 50" aria-hidden="true">
+      {[0, 1, 2, 3].map((i) => <path class:list={{ family: i === 3 }} transform={`translate(${i * 60} 0)`} d={DROP} />)}
+    </svg>
+    <div class="foot">
+      <p>More people giving regularly means fewer families searching. <a href="https://www.who.int/news-room/feature-stories/detail/india-strengthens-blood-safety-for-universal-access-and-quality-assured-blood-services" rel="noopener">Source: WHO</a></p>
+      <a class="btn light" href="/donate">Can I give blood?</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    background: var(--red);
+    color: var(--on-ember);
+  }
+
+  h2 {
+    max-width: 13em;
+    font-size: clamp(2.25rem, 5.4vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.028em;
+  }
+
+  svg {
+    width: 100%;
+    margin-block: 48px;
+    fill: var(--on-ember);
+  }
+
+  .family {
+    fill: var(--gold);
+  }
+
+  .foot {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+  }
+
+  p {
+    max-width: 44ch;
+    font-size: 1.1875rem;
+  }
+
+  p a {
+    text-decoration-color: var(--gold);
+  }
+
+  @media (min-width: 900px) {
+    svg {
+      margin-block: 64px;
+    }
+
+    .foot {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+  }
+</style>

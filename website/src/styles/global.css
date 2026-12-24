@@ -9,6 +9,7 @@
   --red-dark: #8e170f;
   --red-tint: #fcebe6;
   --gold: #e0a030;
+  --blush: #f3c3b3;
   --white: #fff;
   --success: #3f6b34;
   --success-tint: #e8f0df;
@@ -23,7 +24,7 @@
   --radius-lg: 20px;
   --thread: 3px;
   --gutter: 20px;
-  --section: clamp(72px, 10vw, 128px);
+  --section: clamp(56px, 10vw, 128px);
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -330,6 +331,11 @@ select {
 .page h1 {
   max-width: 15em;
   font-size: clamp(2.625rem, 6.2vw, 5rem);
+}
+
+/* A drawing in a rounded frame. */
+.frame {
+  border-radius: var(--radius-lg);
 }
 
 /* The large heading of a section. */

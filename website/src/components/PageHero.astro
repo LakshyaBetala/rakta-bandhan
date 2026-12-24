@@ -1,38 +1,23 @@
 ---
-import Kolam from './Kolam.astro';
-
-/** The opening of an inner page: its promise in large type, and a drawing in the art slot, or a kolam. */
+/** The opening of an inner page: its promise in large type, and at most one picture in the art slot. */
 interface Props {
   title: string;
   lead?: string;
   tone?: 'ember' | 'red' | 'paper';
-  /** wide runs edge to edge under the words. side stands beside them. */
-  shape?: 'wide' | 'side';
   /** For pages people come to for a task: smaller, so the task is on the first screen. */
   compact?: boolean;
-  grid?: [cols: number, rows: number];
-  gold?: number[];
-  /** What the dots stand for. */
-  caption?: string;
 }
-const { title, lead, tone = 'paper', shape = 'side', compact = false, grid, gold, caption } = Astro.props;
+const { title, lead, tone = 'paper', compact = false } = Astro.props;
+const art = Astro.slots.has('art');
 ---
 
-<section class:list={['page-hero', tone, shape, { compact }]}>
+<section class:list={['page-hero', tone, { compact, art }]}>
   <div class="inner">
     <div class="words">
       <h1>{title}</h1>
       {lead && <p class="lead">{lead}</p>}
       <slot />
     </div>
-    {
-      grid && (
-        <figure>
-          <Kolam cols={grid[0]} rows={grid[1]} gold={gold} />
-          {caption && <figcaption>{caption}</figcaption>}
-        </figure>
-      )
-    }
     <slot name="art" />
   </div>
 </section>
@@ -44,14 +29,11 @@ const { title, lead, tone = 'paper', shape = 'side', compact = false, grid, gold
 
   .ember,
   .red {
-    --kolam: #f0705f;
-    --dot: var(--on-ember);
     background: var(--ember);
     color: var(--on-ember);
   }
 
   .red {
-    --kolam: var(--on-ember);
     background: var(--red);
   }
 
@@ -88,19 +70,25 @@ const { title, lead, tone = 'paper', shape = 'side', compact = false, grid, gold
     line-height: 1.5;
   }
 
+  :is(.ember, .red) .words :global(.lead) {
+    color: inherit;
+  }
+
+  /* A drawing runs to the edges on a phone and to the edge of the band on a large screen. */
+  .inner > :global(svg.fill) {
+    width: calc(100% + 2 * var(--gutter));
+    max-width: none;
+    margin: 0 calc(-1 * var(--gutter)) -36px;
+  }
+
+  .inner > :global(svg.book) {
+    aspect-ratio: 5 / 4;
+    width: 62%;
+    margin: -28px auto;
+  }
+
   .words :global(.actions) {
     margin-top: 28px;
-  }
-
-  figcaption {
-    max-width: 44ch;
-    margin-top: 18px;
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-
-  .paper figcaption {
-    color: var(--ink-2);
   }
 
   .compact .inner {
@@ -122,29 +110,20 @@ const { title, lead, tone = 'paper', shape = 'side', compact = false, grid, gold
       font-size: clamp(4.5rem, 8.2vw, 7.5rem);
     }
 
-    .side .inner {
+    .art .inner {
       grid-template-columns: 6fr 5fr;
       align-items: center;
     }
 
-    .ember.side:not(.compact) .inner {
-      min-height: min(100svh - 76px, 860px);
+    .inner > :global(svg.book) {
+      width: 100%;
     }
 
-    .wide .words {
-      display: grid;
-      grid-template-columns: 8fr 4fr;
-      align-items: end;
-      gap: 56px;
-    }
-
-    .wide .lead {
-      margin: 0 0 12px;
-    }
-
-    .wide:not(.compact) .inner {
-      gap: 44px;
-      padding-block: 52px 48px;
+    .inner > :global(svg.fill) {
+      align-self: stretch;
+      width: calc(100% + max(var(--gutter), (100vw - 1168px) / 2));
+      height: calc(100% + 100px);
+      margin: -52px 0 -48px;
     }
 
     .compact .inner {
@@ -155,7 +134,7 @@ const { title, lead, tone = 'paper', shape = 'side', compact = false, grid, gold
       font-size: clamp(4rem, 6.6vw, 6.25rem);
     }
 
-    .compact.side .inner {
+    .compact.art .inner {
       grid-template-columns: 7fr 4fr;
     }
   }

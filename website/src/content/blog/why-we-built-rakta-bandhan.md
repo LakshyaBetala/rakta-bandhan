@@ -35,4 +35,4 @@ We also need enough people. An app like this is only useful in a city where many
 
 *Rakta* is blood. *Bandhan* is a bond. For one donation, two people who have never met are tied together. We think that is worth building for.
 
-If your hospital, club, college or company wants to help, [write to us](/partner).
+If your hospital, club, college or company wants to help, [write to us](/support#partner).

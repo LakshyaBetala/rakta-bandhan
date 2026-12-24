@@ -63,4 +63,4 @@ Expect some people to be turned away on the day, often for low haemoglobin. Than
 
 Thank everyone, share how many units were collected, and set the next date. Men can give again after 90 days and women after 120, so a camp every four months suits everybody.
 
-If you are in Chennai and want help reaching donors, [write to us](/partner).
+If you are in Chennai and want help reaching donors, [write to us](/support#partner).

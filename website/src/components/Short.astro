@@ -1,0 +1,114 @@
+---
+import { Image } from 'astro:assets';
+import ask from '../assets/screens/new_request.png';
+import accept from '../assets/screens/accepted.png';
+import confirm from '../assets/screens/thank_you.png';
+
+const acts = [
+  { img: ask, title: 'You ask once', text: 'Blood group, units, hospital.', alt: 'The app’s request screen, filled in for A+ blood.' },
+  { img: accept, title: 'One donor says yes', text: 'The search ends for everyone else.', alt: 'The app shows that a donor and a family are connected.' },
+  { img: confirm, title: 'You both confirm', text: 'The donor gets a thank you, and time to rest.', alt: 'The app thanks the donor for giving blood.' },
+];
+---
+
+<section class="section" id="how">
+  <div class="wrap">
+    <h2 class="display">Ask once. Meet one person.</h2>
+    <ol class="acts">
+      {
+        acts.map((a) => (
+          <li>
+            <div class="phone"><Image src={a.img} alt={a.alt} widths={[240, 360, 540]} sizes="(min-width: 900px) 256px, 148px" quality={82} /></div>
+            <div>
+              <h3>{a.title}</h3>
+              <p>{a.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <a class="btn quiet" href="/about#how">See how it works</a>
+  </div>
+</section>
+
+<style>
+  .acts {
+    display: grid;
+    gap: 16px;
+    margin-block: 36px;
+  }
+
+  /* Each step is a colour, with the phone standing on the edge of its card. */
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(148px, 38vw);
+    gap: 20px;
+    height: 232px;
+    padding: 24px 20px 0;
+    overflow: clip;
+    border-radius: var(--radius-lg);
+    background: var(--red);
+    color: var(--on-ember);
+  }
+
+  li:nth-child(2) {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  li:nth-child(3) {
+    background: var(--blush);
+    color: var(--ink);
+  }
+
+  .phone {
+    order: 1;
+  }
+
+  img {
+    width: 100%;
+    border-radius: 18px;
+    box-shadow: 0 0 0 5px var(--ink);
+  }
+
+  h3 {
+    font: 600 clamp(1.75rem, 2.9vw, 2.5rem) / 1.02 var(--serif);
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+
+  li p {
+    margin-top: 10px;
+    line-height: 1.4;
+  }
+
+  @media (min-width: 900px) {
+    .acts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin-block: 56px 40px;
+    }
+
+    li {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      gap: 32px;
+      height: 600px;
+      padding: 32px 32px 0;
+    }
+
+    li p {
+      font-size: 1.125rem;
+    }
+
+    .phone {
+      width: min(256px, 100%);
+      margin-inline: auto;
+    }
+
+    img {
+      border-radius: 32px;
+      box-shadow: 0 0 0 8px var(--ink);
+    }
+  }
+</style>

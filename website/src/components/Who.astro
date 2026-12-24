@@ -1,122 +1,71 @@
 ---
-const people = [
-  ['The idea', 'PHF Rtn. Radhika Dhruv'],
-  ['A service project of', 'Madras Cosmos Charitable Trust'],
-  ['Managed by', 'Rotary Club of Madras Cosmos'],
-  ['With support from', 'Rotary International District 3233'],
-];
+import Art from './Art.astro';
+import { PRESIDENT } from '../lib/club';
 ---
 
-<section class="section sand">
+<section class="section">
   <div class="wrap">
-    <h2 class="sr-only">Who is behind Rakta Bandhan</h2>
-    <blockquote>When food and groceries can be delivered in minutes, finding a blood donor should not take hours.</blockquote>
-    <dl>
-      <div class="lead-name">
-        <dt>Led by the club’s president for <span>2026-27</span></dt>
-        <dd><a href="/club">Rtn. CA Adarsh Betala</a></dd>
-      </div>
-      {people.map(([label, name]) => (
-        <div>
-          <dt>{label}</dt>
-          <dd>{name}</dd>
-        </div>
-      ))}
-    </dl>
-    <div class="back">
-      <p>Free for everyone who asks and everyone who gives. The trust and its supporters pay the costs. Blood is never bought or sold here.</p>
-      <div>
-        <p>Do you run a hospital, a club or a company? Help us bring it to your city.</p>
-        <a class="btn quiet" href="/partner">Partner with us</a>
-      </div>
+    <Art name="rakhi" class="frame" />
+    <div>
+      <h2>Run by the <a href="/club">Rotary Club of Madras Cosmos</a></h2>
+      <p>
+        Free for everyone who asks and everyone who gives. President, 2026-27: <span>{PRESIDENT}</span>.
+      </p>
+      <a class="btn quiet" href="/about">About Rakta Bandhan</a>
     </div>
   </div>
 </section>
 
 <style>
-  blockquote {
-    max-width: 14em;
-    font: 600 clamp(2.25rem, 6.2vw, 5rem) / 1.05 var(--serif);
-    letter-spacing: -0.025em;
-    text-wrap: balance;
+  section {
+    background: var(--blush);
   }
 
-  dl {
+  .wrap {
     display: grid;
-    gap: 22px;
-    margin-block: clamp(56px, 8vw, 104px) clamp(48px, 6vw, 80px);
+    align-items: center;
+    gap: 28px 72px;
   }
 
-  dt {
-    color: var(--ink-2);
+  .wrap > :global(svg) {
+    aspect-ratio: 2;
   }
 
-  dd {
-    font: 600 clamp(1.5rem, 3.2vw, 2.5rem) / 1.15 var(--serif);
-    letter-spacing: -0.015em;
-  }
-
-  .lead-name {
-    margin-bottom: 14px;
-  }
-
-  .lead-name span {
+  span {
     white-space: nowrap;
   }
 
-  .lead-name dd {
-    font-size: clamp(2.125rem, 5.4vw, 4.5rem);
-    line-height: 1.02;
-    letter-spacing: -0.03em;
+  h2 {
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.032em;
   }
 
-  .lead-name a {
-    color: var(--red);
-    text-decoration: underline transparent 3px;
-    text-underline-offset: 0.12em;
-    transition: text-decoration-color 200ms ease;
-  }
-
-  .lead-name a:hover {
+  h2 a {
+    color: var(--red-dark);
     text-decoration-color: var(--gold);
+    text-decoration-thickness: 0.045em;
+    text-underline-offset: 0.1em;
   }
 
-  .back {
-    display: grid;
-    gap: 24px 72px;
-  }
-
-  .back p {
-    max-width: 44ch;
+  p {
+    max-width: 40ch;
+    margin-block: 24px 26px;
+    font-size: 1.1875rem;
   }
 
   .btn {
-    margin-top: 18px;
+    border-color: var(--red-dark);
+    color: var(--red-dark);
   }
 
-  /* Set like the credits of a film: the part on the left, the name on the right. */
   @media (min-width: 900px) {
-    dl > div,
-    .back {
-      display: grid;
-      grid-template-columns: 4fr 7fr;
-      align-items: baseline;
-      gap: 40px;
+    .wrap {
+      grid-template-columns: 1fr 1fr;
     }
 
-    dl {
-      gap: 14px;
-    }
-
-    dt {
-      max-width: 15em;
-      justify-self: end;
-      text-align: right;
-      line-height: 1.35;
-    }
-
-    .back {
-      align-items: start;
+    .wrap > :global(svg) {
+      aspect-ratio: 4 / 3;
     }
   }
 </style>

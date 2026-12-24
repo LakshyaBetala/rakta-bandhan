@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Art from '../components/Art.astro';
 import { APP_IS_LIVE, EMAIL, mailto } from '../lib/site';
 
 const questions: [string, string][] = [
@@ -17,13 +18,14 @@ const questions: [string, string][] = [
 ---
 
 <Base
-  title="Help and contact | Rakta Bandhan"
-  description="Answers about the Rakta Bandhan blood donor app: cost, privacy, alerts, deleting your account, and how to reach the team by email."
+  title="Help, contact and partners | Rakta Bandhan"
+  description="Answers about the Rakta Bandhan blood donor app: cost, privacy, alerts, deleting your account, how to reach the team, and how to partner with us."
   type="ContactPage"
   crumbs={[['Help and contact', '/support']]}
 >
-  <PageHero title="Help and contact" compact>
+  <PageHero title="Help and contact" tone="ember" compact>
     <p class="lead">For blood in an emergency, go to <a href="/need-blood">Need blood now</a>. For everything else, start here.</p>
+    <Art slot="art" name="talk" class="fill" />
   </PageHero>
   <div class="page wrap after">
 
@@ -50,6 +52,17 @@ const questions: [string, string][] = [
       </aside>
     </div>
   </div>
+  <section class="section sand" id="partner">
+    <div class="wrap partner">
+      <Art name="partners" class="frame" />
+      <div>
+        <h2 class="display">Partner with us</h2>
+        <p>Hospitals can tell families about the app. Colleges, offices and clubs can sign up donors. Companies can pay for donation drives. If you are outside Chennai, write anyway.</p>
+        <p>Partners never see phone numbers or addresses, and we name a partner only once they agree in writing. Planning a camp? <a href="/blog/organise-blood-donation-camp">Read this guide</a></p>
+        <a class="btn" href={mailto('Partner with Rakta Bandhan', 'Organisation: \nCity: \nYour name: \nWhat you have in mind: \n')}>Write to us about partnering</a>
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -128,7 +141,27 @@ const questions: [string, string][] = [
     overflow-wrap: anywhere;
   }
 
+  .partner {
+    display: grid;
+    align-items: center;
+    gap: 32px 72px;
+  }
+
+  .partner h2 {
+    margin-bottom: 22px;
+  }
+
+  .partner p {
+    max-width: 54ch;
+    margin-bottom: 18px;
+    font-size: 1.1875rem;
+  }
+
   @media (min-width: 900px) {
+    .partner {
+      grid-template-columns: 1fr 1fr;
+    }
+
     .grid {
       grid-template-columns: 7fr 4fr;
     }

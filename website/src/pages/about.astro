@@ -2,64 +2,58 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import Portrait from '../components/Portrait.astro';
-import Next from '../components/Next.astro';
+import Steps from '../components/Steps.astro';
+import Art from '../components/Art.astro';
+import Opens from '../components/Opens.astro';
+import { PRESIDENT } from '../lib/club';
 import hands from '../assets/hands.png';
 ---
 
 <Base
-  title="About Rakta Bandhan, a Rotary club project in Chennai"
-  description="Why a Rotary club in Chennai built a free blood donor app, who leads it, who pays for it, and what the name means."
+  title="About Rakta Bandhan, the blood donor app from Chennai"
+  description="What Rakta Bandhan is, how the app works in five steps, what stays private, and who runs it."
   type="AboutPage"
   crumbs={[['About', '/about']]}
 >
-  <PageHero title="Two strangers, one bond">
-    <p class="lead"><em>Rakta</em> means blood. <em>Bandhan</em> means bond. When you give blood to someone you have never met, that is the bond we mean.</p>
+  <PageHero title="A bond of humanity, tied by blood">
+    <p class="lead"><em>Rakta</em> means blood. <em>Bandhan</em> means bond. It is a free app that helps people who need blood find someone nearby who can give it.</p>
     <Image slot="art" src={hands} alt="Two hands joined by a red thread that forms a heart" width={620} densities={[1, 2]} loading="eager" />
   </PageHero>
 
-  <section class="section sand">
-    <div class="wrap story">
-      <h2 class="display">It began with a delivery</h2>
-      <div>
-        <p class="big">Food and groceries arrive in minutes. A family looking for a blood donor can still spend hours forwarding messages and calling numbers that no longer work.</p>
-        <p>PHF Rtn. Radhika Dhruv, Immediate Past President of Rotary Club of Madras Cosmos, thought reaching a donor should be faster than that. The idea became Rakta Bandhan. She has also paid for most of the app’s development.</p>
-        <p>So you ask once. Available donors near the hospital with a compatible group are alerted, and the first to accept is your match.</p>
-      </div>
-    </div>
-  </section>
+  <Steps />
 
-  <section class="wrap leads">
-    <h2 class="display">Who leads it now</h2>
-    <Portrait />
+  <section class="section sand">
+    <div class="wrap two private">
+      <div>
+        <h2 class="display">Your number stays yours</h2>
+        <p class="big">You chat and call inside the app. Other users see your phone number only if you share it.</p>
+        <p>Others see your first name, username, blood group, neighbourhood, and your location to about 1&nbsp;km. <a href="/legal/privacy">Read the privacy policy</a></p>
+      </div>
+      <Art name="hidden" class="frame" />
+    </div>
   </section>
 
   <section class="section">
-    <div class="wrap story">
-      <h2 class="display">Run for people, not for money</h2>
-      <div>
-        <p class="big">There are no paid requests and no paid donors. It is free for people who need blood and people who give it.</p>
-        <p>Rakta Bandhan is a not-for-profit service project of Madras Cosmos Charitable Trust in Chennai. It is managed by <a href="/club">Rotary Club of Madras Cosmos</a>, with support from Rotary International District 3233. It is one of the five projects that lead the club’s <a href="/mission-35">Mission 35</a>.</p>
-        <p>It does not replace the hospital. We do not collect, store, test or sell blood, and we cannot promise that a donor will accept.</p>
-        <p>The Android app is being prepared for Google Play. We start in Chennai, then open in other cities as clubs and hospitals join. An iPhone app follows later.</p>
-        <div class="actions">
-          <a class="btn" href="/partner">Partner with us</a>
-          <a class="btn quiet" href="/support">Ask us something</a>
+    <div class="wrap">
+      <div class="two">
+        <h2 class="display">Who runs it</h2>
+        <div>
+          <p class="big">A Rotary club in Chennai. No paid requests, no paid donors, free for everyone.</p>
+          <p>It was the idea of PHF Rtn. Radhika Dhruv, who has also paid for most of the app’s development. It belongs to Madras Cosmos Charitable Trust and is managed by <a href="/club">Rotary Club of Madras Cosmos</a>, with support from Rotary International District 3233.</p>
         </div>
       </div>
+      <dl>
+        <div><dt>The idea</dt><dd>PHF Rtn. Radhika Dhruv</dd></div>
+        <div><dt>The club</dt><dd><a href="/club">Rotary Club of Madras Cosmos</a></dd></div>
+        <div><dt>President, 2026-27</dt><dd>{PRESIDENT}</dd></div>
+      </dl>
     </div>
   </section>
 
-  <Next href="/vision" title="Our vision" text="That is how it began. This is where it is going." />
+  <Opens />
 </Base>
 
 <style>
-  .lead {
-    max-width: 36ch;
-    margin-top: 22px;
-    font-size: 1.25rem;
-  }
-
   img {
     width: 100%;
     max-width: 620px;
@@ -67,51 +61,81 @@ import hands from '../assets/hands.png';
     mix-blend-mode: multiply;
   }
 
-  .leads {
-    padding-top: var(--section);
-  }
-
-  .leads h2 {
-    margin-bottom: 32px;
-  }
-
-  .story > div {
+  .two {
     display: grid;
-    gap: 18px;
-    margin-top: 24px;
+    gap: 24px 72px;
   }
 
-  .story p {
+  .private {
+    align-items: center;
+  }
+
+  .private .big {
+    margin-top: 22px;
+  }
+
+  dl {
+    display: grid;
+    gap: 14px;
+    margin-top: 44px;
+  }
+
+  dl div {
+    padding: 24px 26px 28px;
+    border-radius: var(--radius-lg);
+    background: var(--gold);
+  }
+
+  dl div:nth-child(2) {
+    background: var(--red);
+    color: var(--on-ember);
+  }
+
+  dl div:nth-child(3) {
+    background: var(--blush);
+  }
+
+  dd {
+    margin-top: 6px;
+    font: 600 1.875rem/1.08 var(--serif);
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+  }
+
+  dd a {
+    text-decoration-color: var(--gold);
+  }
+
+  .two p {
     max-width: 54ch;
     font-size: 1.125rem;
   }
 
-  .story .big {
-    max-width: 26em;
-    margin-bottom: 8px;
+  .two .big {
+    margin-bottom: 18px;
     font: 500 clamp(1.5rem, 2.6vw, 2.125rem) / 1.3 var(--serif);
     letter-spacing: -0.01em;
   }
 
-  .actions {
-    margin-top: 12px;
-  }
-
   @media (min-width: 900px) {
-    .story {
-      display: grid;
+    .two {
       grid-template-columns: 5fr 6fr;
-      gap: 72px;
-      align-items: start;
     }
 
-    .story h2 {
-      position: sticky;
-      top: 120px;
+    .private {
+      grid-template-columns: 1fr 1fr;
     }
 
-    .story > div {
-      margin-top: 8px;
+    dl {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    dl div {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 220px;
     }
   }
 </style>

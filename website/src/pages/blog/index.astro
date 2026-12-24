@@ -2,10 +2,24 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import PostList from '../../components/PostList.astro';
+import Art from '../../components/Art.astro';
 import { getPosts } from '../../lib/posts';
 import { EMAIL } from '../../lib/site';
 
 const posts = await getPosts();
+const groups = (
+  [
+    ['need', 'When you need blood', 'Emergencies'],
+    ['give', 'When you want to give', 'Donating'],
+    ['groups', 'Know your group', 'Blood groups'],
+    ['us', 'Why we do this', 'Our work'],
+  ] as const
+)
+  .map(([id, title, topic]) => {
+    const all = posts.filter((p) => p.data.topic === topic);
+    return { id, title, posts: [...all.filter((p) => p.data.featured), ...all.filter((p) => !p.data.featured)] };
+  })
+  .filter((g) => g.posts.length > 0);
 ---
 
 <Base
@@ -14,29 +28,72 @@ const posts = await getPosts();
   type="CollectionPage"
   crumbs={[['Blog', '/blog']]}
 >
-  <PageHero
-    shape="wide"
-    title="Read this before you need it"
-    lead="Short, plain answers about giving and finding blood in India. Every health fact links to where it came from."
-    compact
-  />
-  <div class="page wrap after">
-    <div class="list"><PostList posts={posts} level="h2" /></div>
+  <PageHero tone="ember" title="Read this before you need it" lead="Short, plain answers about giving and finding blood in India.">
+    <ul class="jump">
+      {groups.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}
+    </ul>
+    <Art slot="art" name="book" class="book" />
+  </PageHero>
+
+  {
+    groups.map((g, i) => (
+      <section class:list={['section', { sand: i % 2 }]} id={g.id}>
+        <div class="wrap">
+          <h2 class="display">{g.title}</h2>
+          <PostList posts={g.posts} lead={g.posts.length % 3 === 2} />
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="wrap how">
     <h2>How we write these</h2>
-    <p class="how">
+    <p>
       We work from Indian government rules, hospital guidelines and published studies, and list them under each article. This is general information, not medical advice, so the doctor in front of you always has the last word. Seen a mistake? <a href={`mailto:${EMAIL}`}>Tell us</a> and we will correct it.
     </p>
-  </div>
+  </section>
 </Base>
 
 <style>
-  .list {
-    margin-block: clamp(36px, 5vw, 60px);
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .jump a {
+    display: block;
+    padding: 10px 18px;
+    border: 1.5px solid var(--on-ember-2);
+    border-radius: 99px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .jump a:hover {
+    background: var(--on-ember);
+    color: var(--red-dark);
+  }
+
+  .display {
+    margin-bottom: clamp(28px, 4vw, 52px);
   }
 
   .how {
+    display: grid;
+    gap: 14px 72px;
+    padding-block: 64px;
+  }
+
+  .how p {
     max-width: 62ch;
-    margin-top: 14px;
     color: var(--ink-2);
+  }
+
+  @media (min-width: 900px) {
+    .how {
+      grid-template-columns: 5fr 7fr;
+    }
   }
 </style>

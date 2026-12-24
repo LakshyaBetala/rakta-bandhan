@@ -1,25 +1,27 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatDate } from '../lib/site';
+import Art from './Art.astro';
 
 interface Props {
   posts: CollectionEntry<'blog'>[];
   /** Heading level of each title. */
   level?: 'h2' | 'h3';
+  /** The first card is twice as wide. */
+  lead?: boolean;
 }
-const { posts, level: Title = 'h3' } = Astro.props;
+const { posts, level: Title = 'h3', lead = false } = Astro.props;
 ---
 
-<ul class="posts">
+<ul class:list={['posts', { 'wide-first': lead, solo: posts.length === 1 }]}>
   {
     posts.map((p) => (
       <li>
         <a href={`/blog/${p.id}`}>
-          <Title class="title">{p.data.title}</Title>
-          <p>{p.data.description}</p>
-          <p class="small">
-            {p.data.topic}, <time datetime={p.data.published.toISOString().slice(0, 10)}>{formatDate(p.data.published)}</time>
-          </p>
+          <div class="cover"><Art post={p.id} /></div>
+          <div class="words">
+            <Title class="title">{p.data.title}</Title>
+            <p>{p.data.description}</p>
+          </div>
         </a>
       </li>
     ))
@@ -27,23 +29,36 @@ const { posts, level: Title = 'h3' } = Astro.props;
 </ul>
 
 <style>
-  li {
-    border-top: 1px solid var(--border);
-  }
-
-  li:last-child {
-    border-bottom: 1px solid var(--border);
+  .posts {
+    display: grid;
+    gap: 20px;
   }
 
   a {
     display: grid;
-    gap: 6px 48px;
-    padding-block: 26px;
+    grid-template-columns: 128px 1fr;
+    align-items: center;
+    gap: 18px;
     text-decoration: none;
   }
 
+  .cover {
+    aspect-ratio: 1;
+    overflow: clip;
+    border-radius: 16px;
+  }
+
+  .cover :global(svg) {
+    height: 100%;
+    transition: scale 500ms var(--ease);
+  }
+
+  a:hover .cover :global(svg) {
+    scale: 1.05;
+  }
+
   .title {
-    font: 600 clamp(1.5rem, 2.7vw, 2rem) / 1.2 var(--serif);
+    font: 600 1.375rem/1.16 var(--serif);
     letter-spacing: -0.012em;
     text-wrap: balance;
     text-decoration: underline transparent 2px;
@@ -56,18 +71,86 @@ const { posts, level: Title = 'h3' } = Astro.props;
   }
 
   p {
-    max-width: 52ch;
+    display: none;
+    margin-top: 8px;
     color: var(--ink-2);
   }
 
-  @media (min-width: 900px) {
+  /* On a phone the first card of a list is a picture, the rest are rows. */
+  @media (max-width: 719px) {
+    li:first-child a {
+      grid-template-columns: 1fr;
+      margin-bottom: 8px;
+    }
+
+    li:first-child .cover {
+      aspect-ratio: 3 / 2;
+      border-radius: var(--radius-lg);
+    }
+
+    li:first-child .title {
+      font-size: 1.75rem;
+    }
+
+    li:first-child p {
+      display: block;
+    }
+  }
+
+  @media (min-width: 720px) {
+    .posts {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 48px 32px;
+    }
+
     a {
-      grid-template-columns: 6fr 5fr;
-      padding-block: 32px;
+      display: block;
+    }
+
+    .cover {
+      aspect-ratio: 4 / 3;
+      margin-bottom: 20px;
+      border-radius: var(--radius-lg);
     }
 
     .title {
-      grid-row: span 2;
+      font-size: 1.625rem;
+    }
+
+    p {
+      display: block;
+      max-width: 44ch;
+    }
+
+    .solo a {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .solo .cover {
+      margin: 0;
+    }
+
+    .solo .title {
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      line-height: 1.05;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .wide-first li:first-child {
+      grid-column: span 2;
+    }
+
+    /* As tall as its neighbour. */
+    .wide-first li:first-child .cover {
+      aspect-ratio: 2.72;
+    }
+
+    .wide-first li:first-child .title {
+      font-size: 2.25rem;
     }
   }
 </style>

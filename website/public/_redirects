@@ -2,4 +2,8 @@
 /app/* / 301
 /faq /support 301
 /contact /support 301
-/partners /partner 301
+/partners /support#partner 301
+/partner /support#partner 301
+/how-it-works /about#how 301
+/vision /about 301
+/mission-35 /club 301

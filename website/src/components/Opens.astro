@@ -1,75 +1,38 @@
 ---
-import { Image } from 'astro:assets';
-import mark from '../assets/mark.png';
 import { APP_IS_LIVE, appLink } from '../lib/site';
 ---
 
-<section id="opens">
-  <div class="wrap grid">
-    <div class="hang"><Image src={mark} alt="" height={400} /></div>
-    <div class="words">
-      <h2>{APP_IS_LIVE ? 'Find your Bloodmate here' : 'We will write once, when it opens'}</h2>
-      <p class="lead">
-        {
-          APP_IS_LIVE
-            ? 'Rakta Bandhan is on Google Play. It is free for everyone. iPhone comes later.'
-            : 'Rakta Bandhan is not on Google Play yet. Android comes first, starting in Chennai. iPhone comes later.'
-        }
-      </p>
-      <a class="btn" href={appLink.href}>{appLink.label}</a>
-      {!APP_IS_LIVE && <p class="small">This opens your email with the message ready. Press send and you are on the list.</p>}
+<section class="section" id="opens">
+  <div class="wrap">
+    <h2>{APP_IS_LIVE ? 'Find your Bloodmate' : 'One email, the day it opens'}</h2>
+    <div>
+      <a class="btn light" href={appLink.href}>{appLink.label}</a>
+      <p>{APP_IS_LIVE ? 'Free on Google Play. iPhone comes later.' : 'Android first, starting in Chennai. The button opens an email that is already written.'}</p>
     </div>
   </div>
 </section>
 
 <style>
   section {
-    overflow: clip;
-  }
-
-  .grid {
-    display: grid;
-    gap: 36px;
-    padding-bottom: var(--section);
-  }
-
-  /* The mark hangs from a thread and swings a little. */
-  .hang {
-    display: grid;
-    align-content: start;
-    justify-items: center;
-    width: fit-content;
-    margin-left: 12px;
-    transform-origin: 50% 0;
-  }
-
-  .hang::before {
-    content: '';
-    width: var(--thread);
-    height: 110px;
     background: var(--red);
+    color: var(--on-ember);
   }
 
-  .hang img {
-    width: auto;
-    height: 190px;
+  .wrap {
+    display: grid;
+    gap: 32px;
   }
 
   h2 {
-    max-width: 8em;
-    font-size: clamp(2.75rem, 7.6vw, 6.25rem);
-    line-height: 1;
-    letter-spacing: -0.03em;
+    max-width: 7em;
+    font-size: clamp(3rem, 8.4vw, 7.25rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
   }
 
-  .lead {
-    max-width: 34ch;
-    margin-block: 20px 28px;
-  }
-
-  .small {
-    margin-top: 14px;
-    max-width: 40ch;
+  p {
+    max-width: 32ch;
+    margin-top: 16px;
   }
 
   @media (max-width: 479px) {
@@ -79,42 +42,9 @@ import { APP_IS_LIVE, appLink } from '../lib/site';
   }
 
   @media (min-width: 900px) {
-    .grid {
-      grid-template-columns: 8fr 3fr;
-    }
-
-    .words {
-      grid-area: 1 / 1;
-      padding-top: var(--section);
-    }
-
-    .hang {
-      grid-area: 1 / 2;
-      justify-self: center;
-      margin: 0;
-    }
-
-    .hang::before {
-      height: 150px;
-    }
-
-    .hang img {
-      height: 380px;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .hang {
-      animation: swing 3.4s ease-in-out infinite alternate;
-    }
-
-    @keyframes swing {
-      from {
-        transform: rotate(-2.4deg);
-      }
-      to {
-        transform: rotate(2.4deg);
-      }
+    .wrap {
+      grid-template-columns: 1fr auto;
+      align-items: end;
     }
   }
 </style>

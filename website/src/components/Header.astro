@@ -6,13 +6,6 @@ import { nav } from '../lib/site';
 
 const here = Astro.url.pathname.replace(/\.html$/, '');
 const isCurrent = (href: string) => here === href || here.startsWith(`${href}/`);
-const more = [
-  { label: 'Vision and mission', href: '/vision' },
-  { label: 'Mission 35', href: '/mission-35' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Partner with us', href: '/partner' },
-  { label: 'Help and contact', href: '/support' },
-];
 ---
 
 <header class="site-header">
@@ -30,7 +23,7 @@ const more = [
 
   <div id="menu" popover aria-label="Menu">
     <nav aria-label="Menu">
-      {[...nav, ...more].map((l) => <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>)}
+      {nav.map((l) => <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>)}
     </nav>
     <div class="calls">
       <a class="btn" href="tel:108"><Phone size={18} aria-hidden="true" />Ambulance 108</a>

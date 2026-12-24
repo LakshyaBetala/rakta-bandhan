@@ -162,13 +162,22 @@ Blood is never bought or sold.</p>
   }
 
   .steps h2 {
-    font-size: clamp(1.625rem, 2.8vw, 2.125rem);
+    font-size: clamp(1.875rem, 3.2vw, 2.5rem);
     line-height: 1.15;
   }
 
   .steps h2::before {
-    content: counter(step) '. ';
-    color: var(--red);
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 72px;
+    margin-bottom: 14px;
+    padding-top: 18px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3 1 34 46'%3E%3Cpath fill='%23b81e14' d='M20 1C26 13 37 21 37 32A17 15 0 0 1 3 32C3 21 14 13 20 1Z'/%3E%3C/svg%3E") no-repeat center / contain;
+    color: var(--on-ember);
+    font-size: 1.75rem;
+    line-height: 1;
   }
 
   .steps p {
@@ -205,8 +214,24 @@ Blood is never bought or sold.</p>
     grid-column: 1 / -1;
   }
 
+  .write {
+    padding: 24px 20px 20px;
+    border-radius: var(--radius-lg);
+    background: var(--gold);
+  }
+
+  .write :global(small),
+  .write .small {
+    color: var(--ink);
+  }
+
   .result {
     margin-top: 32px;
+  }
+
+  .write .quiet {
+    border-color: var(--red-dark);
+    background: var(--white);
   }
 
   .bubble {
@@ -239,6 +264,10 @@ Blood is never bought or sold.</p>
   }
 
   @media (min-width: 900px) {
+    .write {
+      padding: 36px;
+    }
+
     .steps > li {
       grid-template-columns: 4fr 7fr;
       padding-block: 48px;

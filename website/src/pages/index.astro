@@ -1,15 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import Loom from '../components/Loom.astro';
-import Slogan from '../components/Slogan.astro';
-import Forward from '../components/Forward.astro';
-import Steps from '../components/Steps.astro';
-import Knot from '../components/Knot.astro';
-import Who from '../components/Who.astro';
+import Short from '../components/Short.astro';
+import Need from '../components/Need.astro';
 import PostList from '../components/PostList.astro';
+import Who from '../components/Who.astro';
 import Opens from '../components/Opens.astro';
-import { APP_IS_LIVE, appLink } from '../lib/site';
 import { getPosts } from '../lib/posts';
+import { APP_IS_LIVE, appLink } from '../lib/site';
 
 const posts = await getPosts();
 const picks = [...posts.filter((p) => p.data.featured), ...posts.filter((p) => !p.data.featured)].slice(0, 3);
@@ -38,24 +36,24 @@ const picks = [...posts.filter((p) => p.data.featured), ...posts.filter((p) => !
       </div>
     </div>
   </section>
-  <Slogan />
-  <Forward />
-  <Steps><a class="btn quiet" href="/how-it-works">See it from both ends</a></Steps>
-  <Knot />
-  <Who />
+  <Short />
+  <Need />
   <section class="section">
     <div class="wrap">
-      <div class="blog-head">
-        <h2>Read this before you need it</h2>
-        <a href="/blog">All articles</a>
-      </div>
-      <PostList posts={picks} />
+      <h2 class="display">Good to know</h2>
+      <div class="posts"><PostList posts={picks} /></div>
+      <a class="btn quiet" href="/blog">All articles</a>
     </div>
   </section>
+  <Who />
   <Opens />
 </Base>
 
 <style>
+  .posts {
+    margin-block: 36px;
+  }
+
   .hero {
     padding-block: 28px 64px;
   }
@@ -79,20 +77,6 @@ const picks = [...posts.filter((p) => p.data.featured), ...posts.filter((p) => !
     display: grid;
     gap: 14px;
     margin-top: 14px;
-  }
-
-  .blog-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px 32px;
-    margin-bottom: 36px;
-  }
-
-  .blog-head a {
-    padding-block: 10px;
-    font-weight: 600;
   }
 
   @media (max-width: 479px) {
