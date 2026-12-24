@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Kolam from '../components/Kolam.astro';
+import Thread from '../components/Thread.astro';
 import Loom from '../components/Loom.astro';
 import Next from '../components/Next.astro';
 import Sources from '../components/Sources.astro';
@@ -62,10 +62,7 @@ const day = [
           <a class="btn line" href={appLink.href}>{appLink.label}</a>
         </div>
       </div>
-      <figure>
-        <Kolam cols={10} rows={9} gold={[89]} scroll />
-        <figcaption>Ninety dots for ninety days. On the gold one, you can give again.</figcaption>
-      </figure>
+      <Thread name="coil" caption="Ninety beads for ninety days. On the gold one, you can give again." scroll />
     </div>
   </section>
 
@@ -161,10 +158,6 @@ const day = [
   .rest {
     display: grid;
     gap: 48px;
-  }
-
-  figcaption {
-    margin-top: 16px;
   }
 
   .ember {

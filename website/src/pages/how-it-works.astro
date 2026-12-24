@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Thread from '../components/Thread.astro';
 import Steps from '../components/Steps.astro';
 import Tags from '../components/Tags.astro';
 import Next from '../components/Next.astro';
@@ -30,15 +31,13 @@ const limits = [
     tone="red"
     shape="wide"
     title="From one request to one donor"
-    grid={[5, 1]}
-    gold={[4]}
-    caption="Five steps on one thread. The last is the donation."
   >
     <div>
       <p class="lead">Someone needs blood. Someone nearby can give it. The app is the thread between them, and it lets go when the job is done.</p>
       <a class="btn light" href={appLink.href}>{appLink.label}</a>
       {!APP_IS_LIVE && <p class="soon">The Android app is being prepared for Google Play. Chennai comes first.</p>}
     </div>
+    <Thread slot="art" name="tie" caption="One person needs blood, the other gives it. Each loop between them is a step in the app." />
   </PageHero>
 
   <Steps />

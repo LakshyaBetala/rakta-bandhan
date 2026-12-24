@@ -20,7 +20,7 @@ const day = CHECKED.toISOString().slice(0, 10);
   description={`${CENTRES.length} blood banks in Chennai by area, with phone numbers from the government’s list. What to ask when you call, what it costs, and where to donate.`}
   crumbs={[['Need blood now', '/need-blood'], ['Blood banks in Chennai', '/blood-banks-chennai']]}
 >
-  <PageHero title="Blood banks in Chennai" grid={[5, 4]} compact>
+  <PageHero title="Blood banks in Chennai" compact>
     <p class="lead">
       {CENTRES.length} centres, {CENTRES.filter((c) => c.phones.length > 0).length} of them with a phone number. The list comes from <a class="whole" href="https://eraktkosh.mohfw.gov.in/" rel="noopener">e-RaktKosh</a>, the health ministry’s service, as it stood on <time datetime={day}>{formatDate(CHECKED)}</time>.
     </p>

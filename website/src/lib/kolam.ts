@@ -21,7 +21,9 @@ export function kolam(cols: number, rows: number): Knot[] {
   return knots;
 }
 
-const n = (v: number) => +v.toFixed(3);
+/** One cell is 100 units wide: browsers measure tiny curves too roughly, and the line would not close. */
+export const CELL = 100;
+const n = (v: number) => +(v * CELL).toFixed(1);
 
 /** The line as an SVG path. move shifts each knot by [x, y]. */
 export function kolamPath(knots: Knot[], move: (k: Knot) => [number, number] = () => [0, 0]): string {

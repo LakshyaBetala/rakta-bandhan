@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import Kolam from '../components/Kolam.astro';
+import Thread from '../components/Thread.astro';
 import Next from '../components/Next.astro';
 import Sources from '../components/Sources.astro';
 import { SOURCES } from '../lib/club';
+import { DROP } from '../lib/loom';
 
 const mission = [
   ['Empower', 'patients and caregivers with access to nearby blood donors.'],
@@ -29,20 +30,16 @@ const fresh = [
     tone="ember"
     title="As quick as ordering a meal"
     lead="Our vision is a future where a blood donor is that easy to find, powered by technology, humanity and trust."
-    grid={[8, 5]}
-    gold={[18]}
-    caption="Many people, one line. Someone in gold needs blood tonight."
-  />
+  >
+    <Thread slot="art" name="route" caption="A request leaves one phone. The thread ends where the blood is needed." />
+  </PageHero>
 
   <section class="section">
     <div class="wrap">
       <h2 class="display">Our mission has four parts</h2>
-      <div class="mission">
-        <Kolam cols={1} rows={4} scroll stretch />
-        <ul class="four">
-          {mission.map(([verb, rest]) => <li><h3>{verb}</h3><p>{rest}</p></li>)}
-        </ul>
-      </div>
+      <ul class="four">
+        {mission.map(([verb, rest]) => <li><h3>{verb}</h3><p>{rest}</p></li>)}
+      </ul>
     </div>
   </section>
 
@@ -50,7 +47,9 @@ const fresh = [
     <div class="wrap">
       <h2 class="display">Why it matters</h2>
       <p class="big">About one unit in four still has to come from the patient’s own family and friends.</p>
-      <Kolam cols={4} rows={1} gold={[3]} scroll />
+      <svg class="drops" viewBox="0 0 220 50" aria-hidden="true">
+        {[0, 1, 2, 3].map((i) => <path class:list={{ family: i === 3 }} transform={`translate(${i * 60} 0)`} d={DROP} />)}
+      </svg>
       <p class="note">India needs about 14.6 million units of blood a year. Roughly three quarters come from volunteers. The rest is found by relatives, often on the worst day of their lives. More regular donors means fewer families searching.</p>
     </div>
   </section>
@@ -86,32 +85,22 @@ const fresh = [
 </Base>
 
 <style>
-  .mission {
-    display: grid;
-    grid-template-columns: 64px 1fr;
-    gap: 22px;
-    margin-top: 44px;
-  }
-
-  /* The braid stretches so that each word has its own dot. */
-  .mission :global(svg) {
-    height: 100%;
-  }
-
-  .mission :global(.kolam) {
-    height: 100%;
-    min-height: 0;
-    contain: size;
-  }
-
   .four {
-    display: grid;
-    grid-auto-rows: 1fr;
+    margin-top: 36px;
   }
 
   .four li {
-    align-self: center;
-    padding-block: 18px;
+    padding-block: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .drops {
+    width: min(100%, 760px);
+    fill: var(--on-ember);
+  }
+
+  .family {
+    fill: var(--gold);
   }
 
   h3 {
@@ -128,8 +117,6 @@ const fresh = [
   }
 
   .red {
-    --kolam: var(--on-ember);
-    --dot: var(--on-ember);
     background: var(--red);
     color: var(--on-ember);
   }
@@ -180,17 +167,11 @@ const fresh = [
   }
 
   @media (min-width: 900px) {
-    .mission {
-      grid-template-columns: 170px 1fr;
-      gap: 64px;
-    }
-
     .four li {
       display: grid;
       grid-template-columns: 7fr 4fr;
       align-items: center;
       gap: 40px;
-      min-height: 170px;
     }
 
     dl div {

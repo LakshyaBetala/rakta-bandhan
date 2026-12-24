@@ -1,13 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Thread from '../components/Thread.astro';
 ---
 
 <Base title="Page not found | Rakta Bandhan" description="This page does not exist." noindex>
-  <PageHero tone="ember" title="This thread leads nowhere" lead="The page you wanted is not here. If you need blood now, we can still help." grid={[5, 4]} loose>
+  <PageHero tone="ember" title="This thread leads nowhere" lead="The page you wanted is not here. If you need blood now, we can still help.">
     <div class="actions">
       <a class="btn light" href="/need-blood">Need blood now</a>
       <a class="btn line" href="/">Go to the home page</a>
     </div>
+    <Thread slot="art" name="snap" />
   </PageHero>
 </Base>

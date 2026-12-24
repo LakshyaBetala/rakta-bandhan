@@ -1,0 +1,161 @@
+---
+import { DRAWINGS } from '../lib/threads';
+
+interface Props {
+  name: keyof typeof DRAWINGS;
+  caption?: string;
+  /** Draw it as the page scrolls, not when it loads. */
+  scroll?: boolean;
+}
+const { name, caption, scroll = false } = Astro.props;
+const { box, lines, dots = [], fill } = DRAWINGS[name];
+---
+
+<figure class:list={['thread', name, { scroll }]}>
+  <svg viewBox={`-8 -8 ${box[0] + 16} ${box[1] + 16}`} aria-hidden="true">
+    {fill && <path class="fill" d={fill} />}
+    {lines.map((l) => <path class:list={['line', l.tone]} d={l.d} pathLength="1" />)}
+    {(name === 'route' || name === 'tie') && <path class="pulse" d={lines[0].d} pathLength="1" />}
+    {dots.map((p) => <circle class:list={{ gold: p.gold }} cx={p.x} cy={p.y} r={p.r} />)}
+  </svg>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .thread {
+    --stroke: 5;
+    view-timeline: --thread-in block;
+  }
+
+  .tie {
+    --stroke: 7;
+  }
+
+  .coil {
+    max-width: 440px;
+    --stroke: 2.5;
+  }
+
+  .stars {
+    --stroke: 2.5;
+  }
+
+  svg {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    overflow: visible;
+  }
+
+  .snap svg {
+    overflow: hidden;
+  }
+
+  .line,
+  .pulse {
+    fill: none;
+    stroke: var(--kolam, var(--red));
+    stroke-width: var(--stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1 1;
+  }
+
+  .light {
+    stroke: var(--on-ember);
+  }
+
+  .gold,
+  .pulse {
+    stroke: var(--gold);
+  }
+
+  .pink {
+    stroke: var(--on-ember-2);
+  }
+
+  .pulse {
+    display: none;
+    stroke-dasharray: 0.04 0.96;
+  }
+
+  .fill,
+  circle.gold {
+    fill: var(--gold);
+    stroke: none;
+  }
+
+  circle {
+    fill: var(--dot, var(--red));
+  }
+
+  figcaption {
+    max-width: 44ch;
+    margin-top: 22px;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* The small stars twinkle. The ones on the thread hold still. */
+    .stars circle:nth-of-type(n + 13) {
+      animation: twinkle 3.6s ease-in-out infinite alternate;
+    }
+
+    .stars circle:nth-of-type(3n) {
+      animation-delay: -1.3s;
+    }
+
+    .stars circle:nth-of-type(5n) {
+      animation-delay: -2.6s;
+    }
+
+    @keyframes twinkle {
+      to {
+        opacity: 0.4;
+      }
+    }
+
+    .line {
+      animation: tie 2.4s cubic-bezier(0.5, 0, 0.15, 1) both;
+    }
+
+    .fill {
+      animation: arrive 500ms 2s ease both;
+    }
+
+    .pulse {
+      display: block;
+      animation: beat 9s 2.4s linear infinite both;
+    }
+
+    @supports (animation-timeline: view()) {
+      .scroll .line {
+        animation: tie linear both;
+        animation-timeline: --thread-in;
+        animation-range: entry 40% cover 55%;
+      }
+    }
+
+    @keyframes tie {
+      from {
+        stroke-dashoffset: 1;
+      }
+    }
+
+    @keyframes arrive {
+      from {
+        opacity: 0;
+      }
+    }
+
+    @keyframes beat {
+      from {
+        stroke-dashoffset: 0.04;
+      }
+      to {
+        stroke-dashoffset: -0.96;
+      }
+    }
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Thread from '../components/Thread.astro';
 import President from '../components/President.astro';
 import Next from '../components/Next.astro';
 import Sources from '../components/Sources.astro';
@@ -27,13 +28,11 @@ const people = [
 >
   <PageHero
     tone="ember"
-    shape="wide"
     title="Rotary Club of Madras Cosmos"
     lead="Friends and neighbours in Chennai who give their time to other people’s problems. They have done it since 1992, and they manage Rakta Bandhan."
-    grid={[17, 3]}
-    gold={[25]}
-    caption="In July 2024 the club grew to 51 people, so here are 51 dots on one line. The gold one stands for its president, Rtn. CA Adarsh Betala."
-  />
+  >
+    <Thread slot="art" name="stars" caption="51 stars for the 51 people in the club in July 2024. Join some of them and they make a drop. The gold one is its president, Rtn. CA Adarsh Betala." />
+  </PageHero>
 
   <President />
 

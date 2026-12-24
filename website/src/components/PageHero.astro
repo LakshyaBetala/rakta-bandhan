@@ -1,7 +1,7 @@
 ---
 import Kolam from './Kolam.astro';
 
-/** The opening of an inner page: its promise in large type, and its own kolam. */
+/** The opening of an inner page: its promise in large type, and a drawing in the art slot, or a kolam. */
 interface Props {
   title: string;
   lead?: string;
@@ -14,12 +14,11 @@ interface Props {
   gold?: number[];
   /** What the dots stand for. */
   caption?: string;
-  loose?: boolean;
 }
-const { title, lead, tone = 'paper', shape = 'side', compact = false, grid, gold, caption, loose } = Astro.props;
+const { title, lead, tone = 'paper', shape = 'side', compact = false, grid, gold, caption } = Astro.props;
 ---
 
-<section class:list={['page-hero', tone, shape, { compact, long: grid && grid[0] > 8 }]}>
+<section class:list={['page-hero', tone, shape, { compact }]}>
   <div class="inner">
     <div class="words">
       <h1>{title}</h1>
@@ -29,7 +28,7 @@ const { title, lead, tone = 'paper', shape = 'side', compact = false, grid, gold
     {
       grid && (
         <figure>
-          <Kolam cols={grid[0]} rows={grid[1]} gold={gold} loose={loose} />
+          <Kolam cols={grid[0]} rows={grid[1]} gold={gold} />
           {caption && <figcaption>{caption}</figcaption>}
         </figure>
       )
@@ -82,6 +81,13 @@ const { title, lead, tone = 'paper', shape = 'side', compact = false, grid, gold
     color: inherit;
   }
 
+  .words :global(.lead) {
+    max-width: 36ch;
+    margin-top: 22px;
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+
   .words :global(.actions) {
     margin-top: 28px;
   }
@@ -97,11 +103,6 @@ const { title, lead, tone = 'paper', shape = 'side', compact = false, grid, gold
     color: var(--ink-2);
   }
 
-  /* On a phone a long kolam runs off the right edge: the thread carries on. */
-  .long :global(.kolam) {
-    width: max(100%, 620px);
-  }
-
   .compact .inner {
     gap: 28px;
     padding-block: 32px 36px;
@@ -109,14 +110,6 @@ const { title, lead, tone = 'paper', shape = 'side', compact = false, grid, gold
 
   .compact h1 {
     font-size: clamp(2.75rem, 11.5vw, 4.5rem);
-  }
-
-  .compact figure {
-    max-width: 210px;
-  }
-
-  .compact.wide figure {
-    max-width: none;
   }
 
   @media (min-width: 900px) {
@@ -163,13 +156,7 @@ const { title, lead, tone = 'paper', shape = 'side', compact = false, grid, gold
     }
 
     .compact.side .inner {
-      grid-template-columns: 8fr 3fr;
-    }
-
-    .compact figure {
-      width: 100%;
-      max-width: 340px;
-      justify-self: end;
+      grid-template-columns: 7fr 4fr;
     }
   }
 </style>

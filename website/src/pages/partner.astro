@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Thread from '../components/Thread.astro';
 import { APP_IS_LIVE, mailto } from '../lib/site';
 
 const ways = [
@@ -20,9 +21,10 @@ const ways = [
     tone="ember"
     title="Help more people find a donor"
     lead="A donor app works when enough people nearby have joined. That takes hospitals, clubs, colleges and companies."
-    grid={[4, 3]}
     compact
-  />
+  >
+    <Thread slot="art" name="rope" />
+  </PageHero>
   <div class="page wrap">
     <ul class="ways">
       {

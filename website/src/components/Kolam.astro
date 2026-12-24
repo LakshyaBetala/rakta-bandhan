@@ -1,5 +1,5 @@
 ---
-import { kolam, kolamPath } from '../lib/kolam';
+import { CELL, kolam, kolamPath } from '../lib/kolam';
 
 /** One red thread around every dot. The number of dots always means something: say what next to it. */
 interface Props {
@@ -11,23 +11,19 @@ interface Props {
   labels?: string[];
   /** Draw it as the page scrolls, not when it loads. */
   scroll?: boolean;
-  /** Leave the line unfinished. */
-  loose?: boolean;
-  /** Fill the height it is given. */
-  stretch?: boolean;
 }
-const { cols, rows, gold = [], labels, scroll = false, loose = false, stretch = false } = Astro.props;
+const { cols, rows, gold = [], labels, scroll = false } = Astro.props;
 const d = kolamPath(kolam(cols, rows));
-const dots = Array.from({ length: cols * rows }, (_, i) => ({ x: (i % cols) + 0.5, y: Math.floor(i / cols) + 0.5, on: gold.includes(i) }));
+const dots = Array.from({ length: cols * rows }, (_, i) => ({ x: ((i % cols) + 0.5) * CELL, y: (Math.floor(i / cols) + 0.5) * CELL, on: gold.includes(i) }));
 ---
 
-<div class:list={['kolam', { scroll, loose }]}>
-  <svg viewBox={`-0.1 -0.1 ${cols + 0.2} ${rows + 0.2}`} data-kolam={`${cols} ${rows}`} preserveAspectRatio={stretch ? 'none' : undefined} aria-hidden="true">
+<div class:list={['kolam', { scroll }]}>
+  <svg viewBox={`-10 -10 ${cols * CELL + 20} ${rows * CELL + 20}`} data-kolam={`${cols} ${rows}`} aria-hidden="true">
     {dots.map((p, i) => labels
-      ? <text x={p.x} y={p.y + 0.09}>{labels[i]}</text>
-      : <circle class:list={{ on: p.on }} cx={p.x} cy={p.y} r={p.on ? 0.17 : 0.08} />)}
+      ? <text x={p.x} y={p.y + 9}>{labels[i]}</text>
+      : <circle class:list={{ on: p.on }} cx={p.x} cy={p.y} r={p.on ? 17 : 8} />)}
     <path class="line" d={d} pathLength="1" />
-    {!loose && <path class="pulse" d={d} pathLength="1" style={`animation-duration:${Math.round(6 + cols * rows * 0.5)}s`} />}
+    <path class="pulse" d={d} pathLength="1" style={`animation-duration:${Math.round(6 + cols * rows * 0.5)}s`} />
   </svg>
 </div>
 
@@ -55,18 +51,14 @@ const dots = Array.from({ length: cols * rows }, (_, i) => ({ x: (i % cols) + 0.
 
   .line {
     stroke: var(--kolam, var(--red));
-    stroke-width: 0.06;
+    stroke-width: 6;
     stroke-dasharray: 1 1;
-  }
-
-  .loose .line {
-    stroke-dasharray: 0.72 1;
   }
 
   .pulse {
     display: none;
     stroke: var(--gold);
-    stroke-width: 0.075;
+    stroke-width: 7.5;
     stroke-dasharray: 0.035 0.965;
   }
 
@@ -80,7 +72,7 @@ const dots = Array.from({ length: cols * rows }, (_, i) => ({ x: (i % cols) + 0.
 
   text {
     fill: var(--dot, var(--red));
-    font: 600 0.27px var(--serif);
+    font: 600 27px var(--serif);
     text-anchor: middle;
   }
 
